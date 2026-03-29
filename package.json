@@ -1,0 +1,22 @@
+{
+  "name": "nn-monorepo",
+  "private": true,
+  "packageManager": "pnpm@10.7.1",
+  "scripts": {
+    "api:dev": "corepack pnpm --filter @nn/api-worker dev",
+    "api:deploy": "corepack pnpm --filter @nn/api-worker deploy",
+    "api:deploy:staging": "corepack pnpm --filter @nn/api-worker deploy:staging",
+    "api:deploy:production": "corepack pnpm --filter @nn/api-worker deploy:production",
+    "api:typecheck": "corepack pnpm --filter @nn/api-worker typecheck",
+    "api:d1:schema:local": "corepack pnpm --filter @nn/api-worker d1:schema:local",
+    "api:d1:seed:local": "corepack pnpm --filter @nn/api-worker d1:seed:local",
+    "api:d1:schema:staging": "corepack pnpm --filter @nn/api-worker d1:schema:staging",
+    "api:d1:seed:staging": "corepack pnpm --filter @nn/api-worker d1:seed:staging",
+    "api:d1:schema:production": "corepack pnpm --filter @nn/api-worker d1:schema:production",
+    "api:d1:seed:production": "corepack pnpm --filter @nn/api-worker d1:seed:production",
+    "api:r2:sync:staging": "corepack pnpm --filter @nn/api-worker r2:sync:staging",
+    "api:r2:sync:production": "corepack pnpm --filter @nn/api-worker r2:sync:production",
+    "api:release:staging": "bash ./scripts/release-api.sh staging",
+    "api:release:production": "bash ./scripts/release-api.sh production"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "@nn/api-worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "deploy:staging": "wrangler deploy --env staging",
+    "deploy:production": "wrangler deploy --env production",
+    "typecheck": "tsc --noEmit",
+    "d1:schema:local": "node ./scripts/apply-d1-files.mjs --dir ./migrations --database nn-api --local",
+    "d1:seed:local": "node ./scripts/apply-d1-files.mjs --dir ../../build/api-snapshot/sql --database nn-api --local",
+    "d1:schema:staging": "node ./scripts/apply-d1-files.mjs --dir ./migrations --database ${NN_D1_DATABASE_STAGING:-nn-api-staging} --remote --env staging",
+    "d1:seed:staging": "node ./scripts/apply-d1-files.mjs --dir ../../build/api-snapshot/sql --database ${NN_D1_DATABASE_STAGING:-nn-api-staging} --remote --env staging",
+    "d1:schema:production": "node ./scripts/apply-d1-files.mjs --dir ./migrations --database ${NN_D1_DATABASE_PRODUCTION:-nn-api-production} --remote --env production",
+    "d1:seed:production": "node ./scripts/apply-d1-files.mjs --dir ../../build/api-snapshot/sql --database ${NN_D1_DATABASE_PRODUCTION:-nn-api-production} --remote --env production",
+    "r2:sync:staging": "node ./scripts/sync-r2-files.mjs --bucket ${NN_R2_BUCKET_STAGING:-nn-raw-staging} --env staging --concurrency ${NN_R2_SYNC_CONCURRENCY:-16}",
+    "r2:sync:production": "node ./scripts/sync-r2-files.mjs --bucket ${NN_R2_BUCKET_PRODUCTION:-nn-raw-production} --env production --concurrency ${NN_R2_SYNC_CONCURRENCY:-16}"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250320.0",
+    "typescript": "^5.8.2",
+    "wrangler": "^4.10.0"
+  }
+}
