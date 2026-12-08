@@ -1,0 +1,213 @@
+# Limits of the proof plugin: small scopes with a known defect
+
+> Include: ../catala/zakon_posebni_porezi.catala_en
+
+```catala
+## A conflict of two exceptions. Inputs are booleans only.
+declaration scope T01ConflictBool:
+  input is_new content boolean
+  input large content boolean
+  output tax content money
+
+scope T01ConflictBool:
+  label table_amount
+  definition tax equals $100.00
+
+  exception table_amount
+  definition tax under condition not is_new consequence equals $150.00
+
+  exception table_amount
+  definition tax under condition large consequence equals $200.00
+```
+
+```catala
+## An assertion on an input that can be false.
+declaration scope T02AssertionInput:
+  input x content money
+  output y content money
+
+scope T02AssertionInput:
+  assertion x >= $5.00
+  definition y equals 2 * x
+```
+
+```catala
+## A gap, with an optional input that the rules do not use.
+declaration scope T03GapWithOptionalInput:
+  input seats content integer
+  input note content optional of money
+  output tax content money
+
+scope T03GapWithOptionalInput:
+  definition tax under condition 1 < seats consequence equals $7,000.00
+```
+
+```catala
+## A gap that depends on a duration in months, and one that depends on a duration in days.
+declaration scope T04GapMonthDuration:
+  input first_purchase content date
+  input import_day content date
+  output is_new content boolean
+
+scope T04GapMonthDuration:
+  definition is_new under condition import_day <= first_purchase + 12 month consequence equals true
+
+declaration scope T05GapDayDuration:
+  input purchase content date
+  input report content date
+  output on_time condition
+
+scope T05GapDayDuration:
+  rule on_time under condition report <= purchase + 15 day consequence fulfilled
+```
+
+```catala
+## A gap with a structure input that has no optional field, and with an enumeration.
+declaration structure Plane:
+  data seats content integer
+  data price content money
+
+declaration scope T06GapWithStruct:
+  input plane content Plane
+  output tax content money
+
+scope T06GapWithStruct:
+  definition tax under condition 1 < plane.seats consequence equals $7,000.00
+
+declaration scope T07GapWithEnum:
+  input kind content RoadVehicleKind
+  input displacement content integer
+  output large content boolean
+  output tax content money
+
+scope T07GapWithEnum:
+  definition large equals match kind with pattern
+    -- Car : 1600 < displacement
+    -- Motorcycle : 250 < displacement
+  definition tax under condition large consequence equals $7,000.00
+```
+
+```catala
+## A gap that comes from a called scope (an aircraft with no seat).
+declaration scope T09GapViaCall:
+  input seats content integer
+  output tax content money
+
+scope T09GapViaCall:
+  definition tax equals (output of AircraftTax with { -- seats: seats }).tax
+```
+
+```catala
+## An assertion on a value that a called scope computes: the fine range.
+declaration scope T10AssertionOnCall:
+  input base content money
+  output ok content boolean
+
+scope T10AssertionOnCall:
+  definition ok equals (output of UsedTradeFine with { -- base: base }).fine_to >= $500.00
+  assertion ok
+```
+
+```catala
+## A rule with one consequence, no duration. It has no value when the input is false.
+declaration scope T11RuleOneConsequence:
+  input flag content boolean
+  output ok condition
+
+scope T11RuleOneConsequence:
+  rule ok under condition flag consequence fulfilled
+```
+
+```catala
+## A definition with a gap that depends on a duration in days.
+declaration scope T12GapDayDuration:
+  input purchase content date
+  input report content date
+  output tax content money
+
+scope T12GapDayDuration:
+  definition tax under condition report <= purchase + 15 day consequence equals $1.00
+```
+
+```catala
+## A rule with a duration in days and both consequences. It has no defect.
+declaration scope T13RuleComplete:
+  input purchase content date
+  input report content date
+  output ok condition
+
+scope T13RuleComplete:
+  rule ok under condition report <= purchase + 15 day consequence fulfilled
+  rule ok under condition purchase + 15 day < report consequence not fulfilled
+```
+
+```catala
+## A call to a scope that has no gap. It has no defect.
+declaration scope T14CallTotalCallee:
+  input base content money
+  output fine content money
+
+scope T14CallTotalCallee:
+  definition fine equals (output of UsedTradeFine with { -- base: base }).fine_to
+```
+
+```catala
+## A structure with an optional field, used in a match.
+declaration structure WithOptionalField:
+  data price content money
+  data customs content optional of money
+
+declaration scope T16OptionalField:
+  input v content WithOptionalField
+  output base content money
+
+scope T16OptionalField:
+  definition base equals match v.customs with pattern
+    -- Absent : v.price
+    -- Present content c : c
+```
+
+```catala
+## An optional input used in a match, and two exceptions that overlap.
+declaration scope T17ConflictWithOptionalInput:
+  input estimate content optional of money
+  input a content boolean
+  input b content boolean
+  output tax content money
+
+scope T17ConflictWithOptionalInput:
+  label base
+  definition tax equals match estimate with pattern
+    -- Absent : $100.00
+    -- Present content e : e
+
+  exception base
+  definition tax under condition a consequence equals $1.00
+
+  exception base
+  definition tax under condition b consequence equals $2.00
+```
+
+```catala
+## Two exceptions that overlap, and a structure with an optional field in the conditions.
+declaration scope T18ConflictWithOptionalField:
+  input v content WithOptionalField
+  input a content boolean
+  input b content boolean
+  output tax content money
+
+scope T18ConflictWithOptionalField:
+  label base
+  definition tax equals v.price
+
+  exception base
+  definition tax equals match v.customs with pattern
+    -- Absent : $1.00
+    -- Present content c : c
+
+  exception base
+  definition tax under condition a consequence equals $2.00
+
+  exception base
+  definition tax under condition b consequence equals $3.00
+```

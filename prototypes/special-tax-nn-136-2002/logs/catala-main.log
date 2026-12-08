@@ -1,0 +1,88 @@
+┌─[RESULT]─ TestNewVehicle ─
+│ never_driven = true
+│ used = false
+│ used_within_12_months = true
+│ used_after_12_months = false
+└─
+┌─[RESULT]─ TestCarTax ─
+│ base_40_000 = $4,000.00
+│ base_60_000 = $6,500.00
+│ base_100_000 = $12,500.00
+│ base_125_000 = $17,500.00
+│ base_250_000 = $50,000.00
+│ base_350_000 = $87,500.00
+│ base_500_000 = $155,000.00
+└─
+┌─[RESULT]─ TestVersions ─
+│ august_2000 = $2,000.00
+│ june_2001 = $7,500.00
+│ june_2002 = $12,500.00
+└─
+┌─[RESULT]─ TestIncrease ─
+│ new_small_car = $6,500.00
+│ used_small_car = $9,750.00
+│ used_large_car = $13,000.00
+│ used_large_motorcycle = $13,000.00
+└─
+┌─[RESULT]─ TestVesselTax ─
+│ nine_m_no_cabin = $6,000.00
+│ nine_m_cabin = $15,000.00
+│ thirteen_m_no_cabin = $18,000.00
+│ twenty_m_cabin = $150,000.00
+│ seven_m_no_cabin_40_kw = $6,000.00
+│ seven_m_cabin_40_kw = $15,000.00
+│ seven_m_cabin_30_kw = $0.00
+│ seven_m_cabin_40_kw_fishing = $0.00
+│ eight_m_cabin_40_kw = $15,000.00
+│ twelve_m_no_cabin = $6,000.00
+└─
+┌─[RESULT]─ TestAircraftTax ─
+│ one_seat = $7,000.00
+│ four_seats = $7,000.00
+│ five_seats = $70,000.00
+│ twelve_seats = $70,000.00
+│ thirteen_seats = $140,000.00
+│ fifty_seats = $140,000.00
+│ fifty_one_seats = $300,000.00
+└─
+┌─[RESULT]─ TestUsedVehicleTax ─
+│ ordinary = $1,000.00
+│ taxed_by_vat = $0.00
+│ first_order_successor = $0.00
+│ mission = $0.00
+│ estimated_value = $1,250.00
+│ odd_value = $1,000.06
+└─
+┌─[RESULT]─ TestDeadlines ─
+│ on_time =
+│   UsedTradeDeadlines {
+│     -- liability_date: |2002-12-02|
+│     -- report_deadline: |2002-12-17|
+│     -- payment_deadline: |2002-12-17|
+│     -- report_on_time: true
+│     -- payment_on_time: true
+│   }
+│ late =
+│   UsedTradeDeadlines {
+│     -- liability_date: |2002-12-02|
+│     -- report_deadline: |2002-12-17|
+│     -- payment_deadline: |2002-12-17|
+│     -- report_on_time: false
+│     -- payment_on_time: false
+│   }
+└─
+┌─[RESULT]─ TestFine ─
+│ base_20_000 =
+│   UsedTradeFine {
+│     -- fine_from: $500.00
+│     -- fine_to: $4,000.00
+│   }
+│ base_1_000 = UsedTradeFine {
+│                -- fine_from: $500.00
+│                -- fine_to: $200.00
+│              }
+│ base_2_500 = UsedTradeFine {
+│                -- fine_from: $500.00
+│                -- fine_to: $500.00
+│              }
+└─

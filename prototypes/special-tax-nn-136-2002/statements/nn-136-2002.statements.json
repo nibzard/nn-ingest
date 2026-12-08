@@ -1,0 +1,2743 @@
+{
+ "act": "NN 136/2002, act 2196",
+ "statements": [
+  {
+   "id": "preamble.adoption",
+   "range_id": "preamble.adoption",
+   "article": null,
+   "part": null,
+   "lines": [
+    24,
+    28
+   ],
+   "text": "Na temelju članka 59. Poslovnika Hrvatskoga sabora, Odbor za zakonodavstvo Hrvatskog sabora na 89. sjednici održanoj 14. studenoga 2002. godine, utvrdio je pročišćeni tekst Zakona o posebnim porezima na osobne automobile, ostala motorna vozila, plovila i zrakoplove.",
+   "record": {
+    "kind": "meta",
+    "actor": "Odbor za zakonodavstvo Hrvatskoga sabora",
+    "modality": "NONE",
+    "action": "utvrdio je pročišćeni tekst",
+    "object": "Zakon o posebnim porezima na osobne automobile, ostala motorna vozila, plovila i zrakoplove",
+    "conditions": [
+     {
+      "text": "na temelju članka 59. Poslovnika Hrvatskoga sabora",
+      "source": "other_law",
+      "open": false
+     }
+    ],
+    "exceptions": [],
+    "time": "session of 14 November 2002",
+    "effect": null,
+    "links": [
+     {
+      "target": "Poslovnik Hrvatskoga sabora, Art. 59",
+      "external": true
+     }
+    ],
+    "evaluation": "not_evaluable",
+    "issues": [],
+    "note": "A fact about the making of the text. It is not a norm.",
+    "classification": "no_rule"
+   }
+  },
+  {
+   "id": "preamble.includes",
+   "range_id": "preamble.includes",
+   "article": null,
+   "part": null,
+   "lines": [
+    30,
+    35
+   ],
+   "text": "Pročišćeni tekst Zakona o posebnim porezima na osobne automobile, ostala motorna vozila, plovila i zrakoplove obuhvaća Zakon o posebnim porezima na osobne automobile, ostala motorna vozila, plovila i zrakoplove (»Narodne novine«, br. 139/97.) te njegove izmjene i dopune objavljene u »Narodnim novinama« br. 105/99., 55/00., 127/00. i 107/01. u kojima je naznačeno vrijeme njihova stupanja na snagu.",
+   "record": {
+    "kind": "meta",
+    "actor": null,
+    "modality": "NONE",
+    "action": "obuhvaća",
+    "object": "pročišćeni tekst Zakona",
+    "conditions": [],
+    "exceptions": [],
+    "time": null,
+    "effect": "the Act (NN 139/97) and its amendments (NN 105/99, 55/00, 127/00, 107/01)",
+    "links": [
+     {
+      "target": "NN 139/97",
+      "external": true
+     },
+     {
+      "target": "NN 105/99",
+      "external": true
+     },
+     {
+      "target": "NN 55/00",
+      "external": true
+     },
+     {
+      "target": "NN 127/00",
+      "external": true
+     },
+     {
+      "target": "NN 107/01",
+      "external": true
+     }
+    ],
+    "evaluation": "not_evaluable",
+    "issues": [],
+    "note": "The composition of the text. It is not a norm.",
+    "classification": "no_rule"
+   }
+  },
+  {
+   "id": "art1.p1",
+   "range_id": "art1.p1",
+   "article": 1,
+   "part": "I. TEMELJNE ODREDBE",
+   "lines": [
+    55,
+    57
+   ],
+   "text": "Ovim se Zakonom uređuje plaćanje posebnog poreza na određene osobne automobile, ostala motorna vozila, plovila i zrakoplove koji se uvoze ili proizvode i prodaju u Republici Hrvatskoj.",
+   "record": {
+    "kind": "scope",
+    "actor": null,
+    "modality": "NONE",
+    "action": "uređuje",
+    "object": "plaćanje posebnog poreza na određene osobne automobile, ostala motorna vozila, plovila i zrakoplove",
+    "conditions": [
+     {
+      "text": "the vehicle is imported, or it is produced and sold, in Croatia",
+      "source": "facts",
+      "open": true
+     }
+    ],
+    "exceptions": [],
+    "time": null,
+    "effect": null,
+    "links": [
+     {
+      "target": "Art. 3 (1)",
+      "external": false
+     },
+     {
+      "target": "Art. 8 (1)",
+      "external": false
+     }
+    ],
+    "evaluation": "needs_finding",
+    "issues": [
+     "A1",
+     "U1",
+     "U2"
+    ],
+    "note": null,
+    "classification": "choice"
+   }
+  },
+  {
+   "id": "art1.p2",
+   "range_id": "art1.p2",
+   "article": 1,
+   "part": "I. TEMELJNE ODREDBE",
+   "lines": [
+    59,
+    61
+   ],
+   "text": "Ovim se Zakonom uređuje i plaćanje posebnog poreza na promet upotrebljavanih osobnih automobila, ostalih motornih vozila, plovila i zrakoplova koje kupuju ili stječu pravne ili fizičke osobe.",
+   "record": {
+    "kind": "scope",
+    "actor": null,
+    "modality": "NONE",
+    "action": "uređuje",
+    "object": "plaćanje posebnog poreza na promet upotrebljavanih osobnih automobila, ostalih motornih vozila, plovila i zrakoplova",
+    "conditions": [
+     {
+      "text": "pravne ili fizičke osobe ih kupuju ili stječu",
+      "source": "facts",
+      "open": false
+     }
+    ],
+    "exceptions": [],
+    "time": null,
+    "effect": null,
+    "links": [
+     {
+      "target": "Art. 3 (2)",
+      "external": false
+     }
+    ],
+    "evaluation": "needs_finding",
+    "issues": [
+     "U1"
+    ],
+    "note": null,
+    "classification": "direct"
+   }
+  },
+  {
+   "id": "art1.p3",
+   "range_id": "art1.p3",
+   "article": 1,
+   "part": "I. TEMELJNE ODREDBE",
+   "lines": [
+    63,
+    66
+   ],
+   "text": "Promet upotrebljavanih osobnih automobila, ostalih motornih vozila, plovila i zrakoplova iz stavka 2. ovoga članka oporezuje se po ovom Zakonu, ako se taj promet ili stjecanje ne oporezuju porezom na dodanu vrijednost prema posebnim propisima.",
+   "record": {
+    "kind": "scope",
+    "actor": null,
+    "modality": "STATUS",
+    "action": "oporezuje se",
+    "object": "promet upotrebljavanih osobnih automobila, ostalih motornih vozila, plovila i zrakoplova iz stavka 2.",
+    "conditions": [
+     {
+      "text": "taj promet ili stjecanje ne oporezuje se porezom na dodanu vrijednost prema posebnim propisima",
+      "source": "other_law",
+      "open": false
+     }
+    ],
+    "exceptions": [],
+    "time": null,
+    "effect": null,
+    "links": [
+     {
+      "target": "Art. 1 (2)",
+      "external": false
+     },
+     {
+      "target": "value added tax: separate regulations",
+      "external": true
+     }
+    ],
+    "evaluation": "other_law",
+    "issues": [],
+    "note": null,
+    "classification": "direct"
+   }
+  },
+  {
+   "id": "art2",
+   "range_id": "art2",
+   "article": 2,
+   "part": "I. TEMELJNE ODREDBE",
+   "lines": [
+    70,
+    71
+   ],
+   "text": "Posebni porezi iz članka 1. ovoga Zakona prihodi su državnog proračuna.",
+   "record": {
+    "kind": "status",
+    "actor": null,
+    "modality": "STATUS",
+    "action": "prihodi su",
+    "object": "posebni porezi iz članka 1.",
+    "conditions": [],
+    "exceptions": [],
+    "time": null,
+    "effect": "revenue of the state budget",
+    "links": [
+     {
+      "target": "Art. 1",
+      "external": false
+     }
+    ],
+    "evaluation": "not_evaluable",
+    "issues": [],
+    "note": null,
+    "classification": "direct"
+   }
+  },
+  {
+   "id": "art3.p1",
+   "range_id": "art3.p1",
+   "article": 3,
+   "part": "II. PREDMET OPOREZIVANJA",
+   "lines": [
+    79,
+    82
+   ],
+   "text": "Predmet oporezivanja su određeni osobni automobili, ostala motorna vozila, plovila i zrakoplovi koji se uvoze ili proizvode i prodaju u Republici Hrvatskoj, a u smislu ovoga Zakona pojedini izrazi imaju sljedeća značenja:",
+   "record": {
+    "kind": "scope",
+    "actor": null,
+    "modality": "STATUS",
+    "action": "predmet oporezivanja su",
+    "object": "određeni osobni automobili, ostala motorna vozila, plovila i zrakoplovi",
+    "conditions": [
+     {
+      "text": "the vehicle is imported, or it is produced and sold, in Croatia",
+      "source": "facts",
+      "open": true
+     }
+    ],
+    "exceptions": [],
+    "time": null,
+    "effect": "the expressions in items 1 to 5 have the stated meanings for the purposes of the Act",
+    "links": [],
+    "evaluation": "needs_finding",
+    "issues": [
+     "A1",
+     "U1",
+     "U2"
+    ],
+    "note": null,
+    "classification": "choice"
+   }
+  },
+  {
+   "id": "art3.p1.i1",
+   "range_id": "art3.p1.i1",
+   "article": 3,
+   "part": "II. PREDMET OPOREZIVANJA",
+   "lines": [
+    84,
+    88
+   ],
+   "text": "1. osobni automobil – motorno vozilo namijenjeno prvenstveno za prijevoz putnika s najviše 9 sjedala (uračunano sjedalo vozača), koje može biti izvedeno i tako da ima pojačanu prohodnost ili kao »kombi-vozilo« kojemu se obaranjem ili vađenjem sjedala povećava prostor za utovar stvari, a izvedeno je iz koroserije osobnog automobila,",
+   "record": {
+    "kind": "definition",
+    "actor": null,
+    "modality": "NONE",
+    "action": "osobni automobil",
+    "object": null,
+    "conditions": [
+     {
+      "text": "motorno vozilo namijenjeno prvenstveno za prijevoz putnika",
+      "source": "facts",
+      "open": true
+     },
+     {
+      "text": "najviše 9 sjedala, uračunato sjedalo vozača",
+      "source": "facts",
+      "open": false
+     },
+     {
+      "text": "plain design, or design with pojačana prohodnost, or as a kombi-vozilo with more cargo space by folding or removing seats",
+      "source": "facts",
+      "open": true
+     },
+     {
+      "text": "built on the body of a passenger car (only for the kombi-vozilo design)",
+      "source": "facts",
+      "open": false
+     }
+    ],
+    "exceptions": [],
+    "time": null,
+    "effect": null,
+    "links": [
+     {
+      "target": "Art. 6 (1) item 1",
+      "external": false
+     }
+    ],
+    "evaluation": "needs_finding",
+    "issues": [
+     "A2",
+     "O1"
+    ],
+    "note": null,
+    "classification": "choice"
+   }
+  },
+  {
+   "id": "art3.p1.i2.s1",
+   "range_id": "art3.p1.i2",
+   "article": 3,
+   "part": "II. PREDMET OPOREZIVANJA",
+   "lines": [
+    90,
+    96
+   ],
+   "text": "2. novim osobnim automobilom i motociklom smatra se osobni automobil i motocikl koji nije bio registriran i korišten.",
+   "record": {
+    "kind": "definition",
+    "actor": null,
+    "modality": "NONE",
+    "action": "novi osobni automobil i motocikl",
+    "object": null,
+    "conditions": [
+     {
+      "text": "nije bio registriran",
+      "source": "facts",
+      "open": false
+     },
+     {
+      "text": "nije bio korišten",
+      "source": "facts",
+      "open": false
+     }
+    ],
+    "exceptions": [],
+    "time": null,
+    "effect": null,
+    "links": [
+     {
+      "target": "Art. 6 (2)",
+      "external": false
+     },
+     {
+      "target": "Art. 3 (1) item 2, third sentence",
+      "external": false
+     }
+    ],
+    "evaluation": "computable",
+    "issues": [
+     "A3"
+    ],
+    "note": null,
+    "classification": "choice"
+   }
+  },
+  {
+   "id": "art3.p1.i2.s2",
+   "range_id": "art3.p1.i2",
+   "article": 3,
+   "part": "II. PREDMET OPOREZIVANJA",
+   "lines": [
+    90,
+    96
+   ],
+   "text": "Pod registracijom se razumijeva godišnja registracija.",
+   "record": {
+    "kind": "definition",
+    "actor": null,
+    "modality": "NONE",
+    "action": "registracija",
+    "object": null,
+    "conditions": [],
+    "exceptions": [],
+    "time": null,
+    "effect": "godišnja registracija",
+    "links": [],
+    "evaluation": "computable",
+    "issues": [],
+    "note": null,
+    "classification": "direct"
+   }
+  },
+  {
+   "id": "art3.p1.i2.s3",
+   "range_id": "art3.p1.i2",
+   "article": 3,
+   "part": "II. PREDMET OPOREZIVANJA",
+   "lines": [
+    90,
+    96
+   ],
+   "text": "Novim osobnim automobilom i motociklom, razumijeva se i osobni automobil i motocikl kojem od dana prve nabave novog osobnog automobila i motocikla od proizvođača ili trgovca do dana uvoza u Republiku Hrvatsku nije proteklo više od 12 mjeseci, neovisno je li u tom razdoblju bio registriran ili korišten,",
+   "record": {
+    "kind": "definition",
+    "actor": null,
+    "modality": "NONE",
+    "action": "novi osobni automobil i motocikl",
+    "object": null,
+    "conditions": [
+     {
+      "text": "from the day of the first purchase from the producer or dealer to the day of import into Croatia not more than 12 months passed",
+      "source": "facts",
+      "open": true
+     },
+     {
+      "text": "this holds even if the vehicle was registered or used in that period",
+      "source": "act",
+      "open": false
+     }
+    ],
+    "exceptions": [],
+    "time": null,
+    "effect": "also a car and motorcycle that is new in this second way",
+    "links": [
+     {
+      "target": "Art. 6 (2)",
+      "external": false
+     },
+     {
+      "target": "Art. 3 (1) item 2, first sentence",
+      "external": false
+     }
+    ],
+    "evaluation": "computable",
+    "issues": [
+     "O2"
+    ],
+    "note": null,
+    "classification": "direct"
+   }
+  },
+  {
+   "id": "art3.p1.i3",
+   "range_id": "art3.p1.i3",
+   "article": 3,
+   "part": "II. PREDMET OPOREZIVANJA",
+   "lines": [
+    98,
+    100
+   ],
+   "text": "3. motocikl – motorno vozilo s dva kotača, s bočnom prikolicom i bez nje, i motorno vozilo na tri kotača ako njegova masa nije veća od 400 kg,",
+   "record": {
+    "kind": "definition",
+    "actor": null,
+    "modality": "NONE",
+    "action": "motocikl",
+    "object": null,
+    "conditions": [
+     {
+      "text": "motorno vozilo s dva kotača, s bočnom prikolicom i bez nje",
+      "source": "facts",
+      "open": false
+     },
+     {
+      "text": "or motorno vozilo na tri kotača, if its mass is not more than 400 kg",
+      "source": "facts",
+      "open": true
+     }
+    ],
+    "exceptions": [],
+    "time": null,
+    "effect": null,
+    "links": [
+     {
+      "target": "Art. 6 (1) item 1",
+      "external": false
+     }
+    ],
+    "evaluation": "needs_finding",
+    "issues": [
+     "O3"
+    ],
+    "note": null,
+    "classification": "direct"
+   }
+  },
+  {
+   "id": "art3.p1.i4",
+   "range_id": "art3.p1.i4",
+   "article": 3,
+   "part": "II. PREDMET OPOREZIVANJA",
+   "lines": [
+    102,
+    103
+   ],
+   "text": "4. plovilo – brod ili brodica (jahta) i čamac unutarnje plovidbe koje služi razonodi, športu ili rekreaciji,",
+   "record": {
+    "kind": "definition",
+    "actor": null,
+    "modality": "NONE",
+    "action": "plovilo",
+    "object": null,
+    "conditions": [
+     {
+      "text": "brod ili brodica (jahta), or čamac unutarnje plovidbe",
+      "source": "facts",
+      "open": false
+     },
+     {
+      "text": "služi razonodi, športu ili rekreaciji",
+      "source": "facts",
+      "open": true
+     }
+    ],
+    "exceptions": [],
+    "time": null,
+    "effect": null,
+    "links": [
+     {
+      "target": "Art. 6 (1) item 2",
+      "external": false
+     },
+     {
+      "target": "Art. 6 (3)",
+      "external": false
+     }
+    ],
+    "evaluation": "needs_finding",
+    "issues": [
+     "A4",
+     "O4"
+    ],
+    "note": null,
+    "classification": "choice"
+   }
+  },
+  {
+   "id": "art3.p1.i5",
+   "range_id": "art3.p1.i5",
+   "article": 3,
+   "part": "II. PREDMET OPOREZIVANJA",
+   "lines": [
+    105,
+    107
+   ],
+   "text": "5. zrakoplov – svaka naprava koja se može održavati u atmosferi zbog reakcije zraka, osim reakcije zraka što se odbija od površine zemlje, koja služi za privatne svrhe.",
+   "record": {
+    "kind": "definition",
+    "actor": null,
+    "modality": "NONE",
+    "action": "zrakoplov",
+    "object": null,
+    "conditions": [
+     {
+      "text": "svaka naprava koja se može održavati u atmosferi zbog reakcije zraka, osim reakcije zraka što se odbija od površine zemlje",
+      "source": "facts",
+      "open": false
+     },
+     {
+      "text": "služi za privatne svrhe",
+      "source": "facts",
+      "open": true
+     }
+    ],
+    "exceptions": [],
+    "time": null,
+    "effect": null,
+    "links": [
+     {
+      "target": "Art. 6 (1) item 3",
+      "external": false
+     }
+    ],
+    "evaluation": "needs_finding",
+    "issues": [
+     "O5"
+    ],
+    "note": null,
+    "classification": "direct"
+   }
+  },
+  {
+   "id": "art3.p2",
+   "range_id": "art3.p2",
+   "article": 3,
+   "part": "II. PREDMET OPOREZIVANJA",
+   "lines": [
+    109,
+    111
+   ],
+   "text": "Predmet oporezivanja je promet ili drugi način stjecanja upotrebljavanih osobnih automobila, ostalih motornih vozila, plovila i zrakoplova iz članka 1. stavka 2. ovoga Zakona.",
+   "record": {
+    "kind": "scope",
+    "actor": null,
+    "modality": "STATUS",
+    "action": "predmet oporezivanja je",
+    "object": "promet ili drugi način stjecanja upotrebljavanih osobnih automobila, ostalih motornih vozila, plovila i zrakoplova",
+    "conditions": [
+     {
+      "text": "iz članka 1. stavka 2. ovoga Zakona",
+      "source": "act",
+      "open": false
+     }
+    ],
+    "exceptions": [],
+    "time": null,
+    "effect": null,
+    "links": [
+     {
+      "target": "Art. 1 (2)",
+      "external": false
+     }
+    ],
+    "evaluation": "needs_finding",
+    "issues": [
+     "U1"
+    ],
+    "note": null,
+    "classification": "direct"
+   }
+  },
+  {
+   "id": "art4.p1",
+   "range_id": "art4.p1",
+   "article": 4,
+   "part": "III. POREZNI OBVEZNIK",
+   "lines": [
+    118,
+    119
+   ],
+   "text": "Porezni obveznik posebnih poreza iz članka 1. stavka 1. ovoga Zakona je uvoznik ili proizvođač.",
+   "record": {
+    "kind": "status",
+    "actor": "uvoznik ili proizvođač",
+    "modality": "STATUS",
+    "action": "je porezni obveznik",
+    "object": "posebni porezi iz članka 1. stavka 1.",
+    "conditions": [],
+    "exceptions": [],
+    "time": null,
+    "effect": null,
+    "links": [
+     {
+      "target": "Art. 1 (1)",
+      "external": false
+     },
+     {
+      "target": "who is the importer: customs regulations",
+      "external": true
+     }
+    ],
+    "evaluation": "other_law",
+    "issues": [],
+    "note": null,
+    "classification": "direct"
+   }
+  },
+  {
+   "id": "art4.p2",
+   "range_id": "art4.p2",
+   "article": 4,
+   "part": "III. POREZNI OBVEZNIK",
+   "lines": [
+    121,
+    122
+   ],
+   "text": "Porezni obveznik posebnih poreza iz članka 1. stavka 2. ovoga Zakona je kupac ili stjecatelj.",
+   "record": {
+    "kind": "status",
+    "actor": "kupac ili stjecatelj",
+    "modality": "STATUS",
+    "action": "je porezni obveznik",
+    "object": "posebni porezi iz članka 1. stavka 2.",
+    "conditions": [],
+    "exceptions": [],
+    "time": null,
+    "effect": null,
+    "links": [
+     {
+      "target": "Art. 1 (2)",
+      "external": false
+     }
+    ],
+    "evaluation": "computable",
+    "issues": [],
+    "note": null,
+    "classification": "direct"
+   }
+  },
+  {
+   "id": "art5.p1.i1",
+   "range_id": "art5.p1.i1",
+   "article": 5,
+   "part": "IV. POREZNA OSNOVICA",
+   "lines": [
+    129,
+    131
+   ],
+   "text": "Porezna osnovica posebnog poreza je: 1. prodajna cijena osobnog automobila i motocikla.",
+   "record": {
+    "kind": "definition",
+    "actor": null,
+    "modality": "STATUS",
+    "action": "porezna osnovica",
+    "object": "posebni porez na osobni automobil i motocikl",
+    "conditions": [],
+    "exceptions": [],
+    "time": null,
+    "effect": "prodajna cijena",
+    "links": [
+     {
+      "target": "Art. 5 (1), next sentence: the sale price",
+      "external": false
+     }
+    ],
+    "evaluation": "computable",
+    "issues": [
+     "D1"
+    ],
+    "note": null,
+    "classification": "direct"
+   }
+  },
+  {
+   "id": "art5.p1.price",
+   "range_id": "art5.p1.price",
+   "article": 5,
+   "part": "IV. POREZNA OSNOVICA",
+   "lines": [
+    132,
+    134
+   ],
+   "text": "Prodajna cijena, u smislu ovoga Zakona, je cijena bez poreza na dodanu vrijednost, a pri uvozu porezna osnovica je carinska osnovica uvećana za iznos carine,",
+   "record": {
+    "kind": "definition",
+    "actor": null,
+    "modality": "STATUS",
+    "action": "prodajna cijena; porezna osnovica pri uvozu",
+    "object": null,
+    "conditions": [],
+    "exceptions": [],
+    "time": null,
+    "effect": "sale price: the price without value added tax. On import: the customs value increased by the amount of customs duty.",
+    "links": [
+     {
+      "target": "value added tax: separate regulations",
+      "external": true
+     },
+     {
+      "target": "carinska osnovica and carina: customs regulations",
+      "external": true
+     }
+    ],
+    "evaluation": "other_law",
+    "issues": [
+     "D1"
+    ],
+    "note": null,
+    "classification": "direct"
+   }
+  },
+  {
+   "id": "art5.p1.i2",
+   "range_id": "art5.p1.i2",
+   "article": 5,
+   "part": "IV. POREZNA OSNOVICA",
+   "lines": [
+    136,
+    137
+   ],
+   "text": "2. plovilo ovisno o dužini mjereno u metrima i zrakoplov ovisno o broju sjedala.",
+   "record": {
+    "kind": "definition",
+    "actor": null,
+    "modality": "STATUS",
+    "action": "porezna osnovica",
+    "object": "plovilo; zrakoplov",
+    "conditions": [],
+    "exceptions": [],
+    "time": null,
+    "effect": "plovilo: the length in metres. zrakoplov: the number of seats. The tax is a fixed amount for each bracket (Art. 6 (1) items 2 and 3).",
+    "links": [
+     {
+      "target": "Art. 6 (1) items 2 and 3",
+      "external": false
+     }
+    ],
+    "evaluation": "computable",
+    "issues": [
+     "D1"
+    ],
+    "note": "The sentence does not parse with the stem \"porezna osnovica ... je\". This reading is the only one that fits.",
+    "classification": "direct"
+   }
+  },
+  {
+   "id": "art5.p2.s1",
+   "range_id": "art5.p2",
+   "article": 5,
+   "part": "IV. POREZNA OSNOVICA",
+   "lines": [
+    139,
+    142
+   ],
+   "text": "Porezna osnovica posebnog poreza na promet upotrebljavanih osobnih automobila, ostalih motornih vozila, plovila i zrakoplova je tržišna vrijednost u trenutku nastanka porezne obveze.",
+   "record": {
+    "kind": "definition",
+    "actor": null,
+    "modality": "STATUS",
+    "action": "porezna osnovica",
+    "object": "posebni porez na promet upotrebljavanih osobnih automobila, ostalih motornih vozila, plovila i zrakoplova",
+    "conditions": [
+     {
+      "text": "the value is a market value",
+      "source": "facts",
+      "open": true
+     }
+    ],
+    "exceptions": [],
+    "time": null,
+    "effect": "tržišna vrijednost u trenutku nastanka porezne obveze",
+    "links": [
+     {
+      "target": "Art. 8 (2)",
+      "external": false
+     }
+    ],
+    "evaluation": "needs_finding",
+    "issues": [
+     "O6"
+    ],
+    "note": null,
+    "classification": "direct"
+   }
+  },
+  {
+   "id": "art5.p2.s2",
+   "range_id": "art5.p2",
+   "article": 5,
+   "part": "IV. POREZNA OSNOVICA",
+   "lines": [
+    139,
+    142
+   ],
+   "text": "Tržišna vrijednost utvrđuje se na temelju isprava o stjecanju.",
+   "record": {
+    "kind": "rule",
+    "actor": "not named in the sentence",
+    "modality": "MUST",
+    "action": "utvrditi",
+    "object": "tržišna vrijednost",
+    "conditions": [
+     {
+      "text": "na temelju isprava o stjecanju",
+      "source": "facts",
+      "open": false
+     },
+     {
+      "text": "the value is a market value",
+      "source": "facts",
+      "open": true
+     }
+    ],
+    "exceptions": [],
+    "time": null,
+    "effect": null,
+    "links": [],
+    "evaluation": "needs_finding",
+    "issues": [
+     "O6",
+     "N1"
+    ],
+    "note": null,
+    "classification": "direct"
+   }
+  },
+  {
+   "id": "art5.p3",
+   "range_id": "art5.p3",
+   "article": 5,
+   "part": "IV. POREZNA OSNOVICA",
+   "lines": [
+    144,
+    146
+   ],
+   "text": "Porezna uprava provjerava tržišnu vrijednost iskazanu u ispravama o stjecanju, pa ako utvrdi da ona nije realno iskazana poreznu osnovicu utvrđuje na temelju procjene.",
+   "record": {
+    "kind": "power",
+    "actor": "Porezna uprava",
+    "modality": "POWER",
+    "action": "provjerava",
+    "object": "tržišna vrijednost iskazanu u ispravama o stjecanju",
+    "conditions": [
+     {
+      "text": "utvrdi da vrijednost nije realno iskazana",
+      "source": "facts",
+      "open": true
+     }
+    ],
+    "exceptions": [],
+    "time": null,
+    "effect": "Porezna uprava determines the tax base by an assessment (procjena)",
+    "links": [
+     {
+      "target": "Art. 5 (2)",
+      "external": false
+     }
+    ],
+    "evaluation": "needs_finding",
+    "issues": [
+     "O6",
+     "O7",
+     "C2"
+    ],
+    "note": null,
+    "classification": "direct"
+   }
+  },
+  {
+   "id": "art6.p1.i1",
+   "range_id": "art6.p1.i1",
+   "article": 6,
+   "part": "V. VISINA POREZA",
+   "lines": [
+    154,
+    180
+   ],
+   "text": "Posebni porez plaća se na: 1. osobne automobile i motocikle Osnovica – prodajna cijena Posebni porez preko do 0 50.000,00 10% 50.000,00 100.000,00 5.000,00+15% na iznos preko 50.000,00 100.000,00 150.000,00 12.500,00+20% na iznos preko 100.000,00 150.000,00 200.000,00 22.500,00+25% na iznos preko 150.000,00 200.000,00 250.000,00 35.000,00+30% na iznos preko 200.000,00 250.000,00 300.000,00 50.000,00+35% na iznos preko 250.000,00 300.000,00 350.000,00 67.500,00+40% na iznos preko 300.000,00 350.000,00 87.500,00+45% na iznos preko 350.000,00",
+   "cells": [
+    [
+     "Osnovica – prodajna cijena",
+     "Posebni porez"
+    ],
+    [
+     "preko",
+     "do"
+    ],
+    [
+     "0",
+     "50.000,00",
+     "10%"
+    ],
+    [
+     "50.000,00",
+     "100.000,00",
+     "5.000,00+15% na iznos preko 50.000,00"
+    ],
+    [
+     "100.000,00",
+     "150.000,00",
+     "12.500,00+20% na iznos preko 100.000,00"
+    ],
+    [
+     "150.000,00",
+     "200.000,00",
+     "22.500,00+25% na iznos preko 150.000,00"
+    ],
+    [
+     "200.000,00",
+     "250.000,00",
+     "35.000,00+30% na iznos preko 200.000,00"
+    ],
+    [
+     "250.000,00",
+     "300.000,00",
+     "50.000,00+35% na iznos preko 250.000,00"
+    ],
+    [
+     "300.000,00",
+     "350.000,00",
+     "67.500,00+40% na iznos preko 300.000,00"
+    ],
+    [
+     "350.000,00",
+     "87.500,00+45% na iznos preko 350.000,00"
+    ]
+   ],
+   "record": {
+    "kind": "schedule",
+    "actor": "porezni obveznik (Art. 4 (1))",
+    "modality": "MUST",
+    "action": "platiti",
+    "object": "posebni porez na osobne automobile i motocikle",
+    "conditions": [],
+    "exceptions": [],
+    "time": null,
+    "effect": {
+     "base": "prodajna cijena",
+     "rows": [
+      {
+       "over": 0,
+       "up_to": 50000,
+       "tax": "10 % of the base"
+      },
+      {
+       "over": 50000,
+       "up_to": 100000,
+       "tax": "5,000.00 + 15 % of the base over 50,000.00"
+      },
+      {
+       "over": 100000,
+       "up_to": 150000,
+       "tax": "12,500.00 + 20 % of the base over 100,000.00"
+      },
+      {
+       "over": 150000,
+       "up_to": 200000,
+       "tax": "22,500.00 + 25 % of the base over 150,000.00"
+      },
+      {
+       "over": 200000,
+       "up_to": 250000,
+       "tax": "35,000.00 + 30 % of the base over 200,000.00"
+      },
+      {
+       "over": 250000,
+       "up_to": 300000,
+       "tax": "50,000.00 + 35 % of the base over 250,000.00"
+      },
+      {
+       "over": 300000,
+       "up_to": 350000,
+       "tax": "67,500.00 + 40 % of the base over 300,000.00"
+      },
+      {
+       "over": 350000,
+       "up_to": null,
+       "tax": "87,500.00 + 45 % of the base over 350,000.00"
+      }
+     ]
+    },
+    "links": [
+     {
+      "target": "Art. 4 (1)",
+      "external": false
+     },
+     {
+      "target": "Art. 5 (1)",
+      "external": false
+     }
+    ],
+    "evaluation": "computable",
+    "issues": [
+     "G1",
+     "G2"
+    ],
+    "note": null,
+    "classification": "direct"
+   }
+  },
+  {
+   "id": "art6.p1.i2.1",
+   "range_id": "art6.p1.i2.1",
+   "article": 6,
+   "part": "V. VISINA POREZA",
+   "lines": [
+    182,
+    195
+   ],
+   "text": "2. plovilo 2.1. bez kabine Dužina plovila u metrima Posebni porez preko do u kunama 8 12 6.000,00 12 15 12.000,00 15 24.000,00",
+   "cells": [
+    [
+     "Dužina plovila u metrima",
+     "Posebni porez"
+    ],
+    [
+     "preko",
+     "do",
+     "u kunama"
+    ],
+    [
+     "8",
+     "12",
+     "6.000,00"
+    ],
+    [
+     "12",
+     "15",
+     "12.000,00"
+    ],
+    [
+     "15",
+     "24.000,00"
+    ]
+   ],
+   "record": {
+    "kind": "schedule",
+    "actor": "porezni obveznik (Art. 4 (1))",
+    "modality": "MUST",
+    "action": "platiti",
+    "object": "posebni porez na plovilo bez kabine",
+    "conditions": [],
+    "exceptions": [],
+    "time": null,
+    "effect": {
+     "base": "dužina plovila u metrima",
+     "rows": [
+      {
+       "over": 8,
+       "up_to": 12,
+       "tax": 6000
+      },
+      {
+       "over": 12,
+       "up_to": 15,
+       "tax": 18000
+      },
+      {
+       "over": 15,
+       "up_to": null,
+       "tax": 48000
+      }
+     ]
+    },
+    "links": [
+     {
+      "target": "Art. 6 (3) item 1: vessels up to 8 m",
+      "external": false
+     },
+     {
+      "target": "NN 44/2003, Art. 6 (1) item 2.1",
+      "external": true
+     }
+    ],
+    "evaluation": "computable",
+    "issues": [
+     "S1"
+    ],
+    "note": "NN 136/2002 prints 12,000.00 and 24,000.00. The record has the table of NN 44/2003.",
+    "classification": "choice"
+   }
+  },
+  {
+   "id": "art6.p1.i2.2",
+   "range_id": "art6.p1.i2.2",
+   "article": 6,
+   "part": "V. VISINA POREZA",
+   "lines": [
+    197,
+    207
+   ],
+   "text": "2.2. s kabinom Dužina plovila u metrima Posebni porez preko do u kunama 8 12 15.000,00 12 15 45.000,00 15 90.000,00",
+   "cells": [
+    [
+     "Dužina plovila u metrima",
+     "Posebni porez"
+    ],
+    [
+     "preko",
+     "do",
+     "u kunama"
+    ],
+    [
+     "8",
+     "12",
+     "15.000,00"
+    ],
+    [
+     "12",
+     "15",
+     "45.000,00"
+    ],
+    [
+     "15",
+     "90.000,00"
+    ]
+   ],
+   "record": {
+    "kind": "schedule",
+    "actor": "porezni obveznik (Art. 4 (1))",
+    "modality": "MUST",
+    "action": "platiti",
+    "object": "posebni porez na plovilo s kabinom",
+    "conditions": [],
+    "exceptions": [],
+    "time": null,
+    "effect": {
+     "base": "dužina plovila u metrima",
+     "rows": [
+      {
+       "over": 8,
+       "up_to": 12,
+       "tax": 15000
+      },
+      {
+       "over": 12,
+       "up_to": 15,
+       "tax": 60000
+      },
+      {
+       "over": 15,
+       "up_to": null,
+       "tax": 150000
+      }
+     ]
+    },
+    "links": [
+     {
+      "target": "Art. 6 (3) item 2: vessels up to 8 m",
+      "external": false
+     },
+     {
+      "target": "NN 44/2003, Art. 6 (1) item 2.2",
+      "external": true
+     }
+    ],
+    "evaluation": "computable",
+    "issues": [
+     "S1"
+    ],
+    "note": "NN 136/2002 prints 45,000.00 and 90,000.00. The record has the table of NN 44/2003.",
+    "classification": "choice"
+   }
+  },
+  {
+   "id": "art6.p1.i3",
+   "range_id": "art6.p1.i3",
+   "article": 6,
+   "part": "V. VISINA POREZA",
+   "lines": [
+    209,
+    223
+   ],
+   "text": "3. zrakoplov Broj sjedala Posebni porez preko do u kunama 1 4 7.000,00 5 12 35.000,00 13 50 70.000,00 50 150.000,00",
+   "cells": [
+    [
+     "Broj sjedala",
+     "Posebni porez"
+    ],
+    [
+     "preko",
+     "do",
+     "u kunama"
+    ],
+    [
+     "1",
+     "4",
+     "7.000,00"
+    ],
+    [
+     "5",
+     "12",
+     "35.000,00"
+    ],
+    [
+     "13",
+     "50",
+     "70.000,00"
+    ],
+    [
+     "50",
+     "150.000,00"
+    ]
+   ],
+   "record": {
+    "kind": "schedule",
+    "actor": "porezni obveznik (Art. 4 (1))",
+    "modality": "MUST",
+    "action": "platiti",
+    "object": "posebni porez na zrakoplov",
+    "conditions": [],
+    "exceptions": [],
+    "time": null,
+    "effect": {
+     "base": "broj sjedala",
+     "rows": [
+      {
+       "from": 1,
+       "up_to": 4,
+       "tax": 7000
+      },
+      {
+       "from": 5,
+       "up_to": 12,
+       "tax": 70000
+      },
+      {
+       "from": 13,
+       "up_to": 50,
+       "tax": 140000
+      },
+      {
+       "over": 50,
+       "up_to": null,
+       "tax": 300000
+      }
+     ]
+    },
+    "links": [
+     {
+      "target": "NN 44/2003, Art. 6 (1) item 3",
+      "external": true
+     }
+    ],
+    "evaluation": "computable",
+    "issues": [
+     "S2",
+     "G4"
+    ],
+    "note": "NN 136/2002 prints \"preko\" and 35,000.00, 70,000.00, 150,000.00. The record has the table of NN 44/2003.",
+    "classification": "choice"
+   }
+  },
+  {
+   "id": "art6.p2",
+   "range_id": "art6.p2",
+   "article": 6,
+   "part": "V. VISINA POREZA",
+   "lines": [
+    225,
+    229
+   ],
+   "text": "Posebni porez iz stavka 1. točke 1. ovoga članka na osobne automobile i motocikle koji se ne smatraju novim u smislu članka 3. stavka 1. točke 2. ovoga Zakona povećava se za pedeset posto (50%), a za osobne automobile obujma cilindra preko 1600 cm3 i motocikle obujma cilindra preko 250 cm3 za sto posto (100%).",
+   "record": {
+    "kind": "rule",
+    "actor": "porezni obveznik (Art. 4 (1))",
+    "modality": "MUST",
+    "action": "platiti",
+    "object": "posebni porez iz stavka 1. točke 1.",
+    "conditions": [
+     {
+      "text": "the car or motorcycle is not new (Art. 3 (1) item 2)",
+      "source": "act",
+      "open": false
+     }
+    ],
+    "exceptions": [
+     {
+      "text": "a car with cylinder displacement over 1600 cm3, or a motorcycle with cylinder displacement over 250 cm3: the increase is 100 % instead of 50 %",
+      "source": "act",
+      "open": false
+     }
+    ],
+    "time": null,
+    "effect": "the tax is increased by 50 %",
+    "links": [
+     {
+      "target": "Art. 6 (1) item 1",
+      "external": false
+     },
+     {
+      "target": "Art. 3 (1) item 2",
+      "external": false
+     }
+    ],
+    "evaluation": "computable",
+    "issues": [
+     "A5"
+    ],
+    "note": null,
+    "classification": "choice"
+   }
+  },
+  {
+   "id": "art6.p3.i1",
+   "range_id": "art6.p3.i1",
+   "article": 6,
+   "part": "V. VISINA POREZA",
+   "lines": [
+    231,
+    235
+   ],
+   "text": "Posebni porez plaća se: 1. na plovila bez kabine dužine do osam metara sa snagom motora preko 35 kilovata (kW) 6.000,00 kuna, ako ne služe za gospodarski ribolov,",
+   "record": {
+    "kind": "rule",
+    "actor": "porezni obveznik (Art. 4 (1))",
+    "modality": "MUST",
+    "action": "platiti",
+    "object": "plovila bez kabine dužine do osam metara",
+    "conditions": [
+     {
+      "text": "snaga motora preko 35 kW",
+      "source": "facts",
+      "open": false
+     },
+     {
+      "text": "ne služe za gospodarski ribolov",
+      "source": "facts",
+      "open": true
+     }
+    ],
+    "exceptions": [],
+    "time": null,
+    "effect": "6,000.00 kuna",
+    "links": [
+     {
+      "target": "Art. 6 (1) item 2.1: vessels over 8 m",
+      "external": false
+     }
+    ],
+    "evaluation": "needs_finding",
+    "issues": [
+     "O8"
+    ],
+    "note": null,
+    "classification": "direct"
+   }
+  },
+  {
+   "id": "art6.p3.i2",
+   "range_id": "art6.p3.i2",
+   "article": 6,
+   "part": "V. VISINA POREZA",
+   "lines": [
+    237,
+    239
+   ],
+   "text": "2. na plovila s kabinom dužine do osam metara sa snagom motora preko 35 kilovata (kW) 15.000,00 kuna, ako ne služe za gospodarski ribolov.",
+   "record": {
+    "kind": "rule",
+    "actor": "porezni obveznik (Art. 4 (1))",
+    "modality": "MUST",
+    "action": "platiti",
+    "object": "plovila s kabinom dužine do osam metara",
+    "conditions": [
+     {
+      "text": "snaga motora preko 35 kW",
+      "source": "facts",
+      "open": false
+     },
+     {
+      "text": "ne služe za gospodarski ribolov",
+      "source": "facts",
+      "open": true
+     }
+    ],
+    "exceptions": [],
+    "time": null,
+    "effect": "15,000.00 kuna",
+    "links": [
+     {
+      "target": "Art. 6 (1) item 2.2: vessels over 8 m",
+      "external": false
+     }
+    ],
+    "evaluation": "needs_finding",
+    "issues": [
+     "O8"
+    ],
+    "note": null,
+    "classification": "direct"
+   }
+  },
+  {
+   "id": "art6.p4",
+   "range_id": "art6.p4",
+   "article": 6,
+   "part": "V. VISINA POREZA",
+   "lines": [
+    241,
+    243
+   ],
+   "text": "Posebni porez na promet upotrebljavanih osobnih automobila, ostalih motornih vozila, plovila i zrakoplova plaća se po stopi od pet posto (5%).",
+   "record": {
+    "kind": "rule",
+    "actor": "porezni obveznik (Art. 4 (2))",
+    "modality": "MUST",
+    "action": "platiti",
+    "object": "posebni porez na promet upotrebljavanih osobnih automobila, ostalih motornih vozila, plovila i zrakoplova",
+    "conditions": [],
+    "exceptions": [],
+    "time": null,
+    "effect": "a rate of 5 % of the tax base",
+    "links": [
+     {
+      "target": "Art. 5 (2)",
+      "external": false
+     },
+     {
+      "target": "Art. 4 (2)",
+      "external": false
+     }
+    ],
+    "evaluation": "computable",
+    "issues": [
+     "G2",
+     "U1"
+    ],
+    "note": null,
+    "classification": "direct"
+   }
+  },
+  {
+   "id": "art7.p1",
+   "range_id": "art7.p1",
+   "article": 7,
+   "part": "VI. OSLOBAĐANJE OD PLAĆANJA I POVRAT POSEBNIH POREZA",
+   "lines": [
+    251,
+    252
+   ],
+   "text": "Posebne poreze ne plaćaju diplomatska i konzularna predstavništva na osnovi uzajamnosti.",
+   "record": {
+    "kind": "rule",
+    "actor": "diplomatska i konzularna predstavništva",
+    "modality": "MUST_NOT",
+    "action": "plaćati",
+    "object": "posebni porezi",
+    "conditions": [
+     {
+      "text": "na osnovi uzajamnosti",
+      "source": "facts",
+      "open": true
+     }
+    ],
+    "exceptions": [],
+    "time": null,
+    "effect": "no special tax",
+    "links": [],
+    "evaluation": "needs_finding",
+    "issues": [
+     "O9"
+    ],
+    "note": null,
+    "classification": "direct"
+   }
+  },
+  {
+   "id": "art7.p2",
+   "range_id": "art7.p2",
+   "article": 7,
+   "part": "VI. OSLOBAĐANJE OD PLAĆANJA I POVRAT POSEBNIH POREZA",
+   "lines": [
+    254,
+    257
+   ],
+   "text": "Posebni porez na promet iz članka 1. stavka 2. ovoga Zakona ne plaća daroprimatelj koji je u odnosu prema darovatelju u prvom nasljednom redu i nasljednik koji je u odnosu prema ostavitelju u prvom nasljednom redu.",
+   "record": {
+    "kind": "rule",
+    "actor": "daroprimatelj; nasljednik",
+    "modality": "MUST_NOT",
+    "action": "plaćati",
+    "object": "posebni porez na promet iz članka 1. stavka 2.",
+    "conditions": [
+     {
+      "text": "daroprimatelj koji je u odnosu prema darovatelju u prvom nasljednom redu",
+      "source": "other_law",
+      "open": false
+     },
+     {
+      "text": "or nasljednik koji je u odnosu prema ostavitelju u prvom nasljednom redu",
+      "source": "other_law",
+      "open": false
+     }
+    ],
+    "exceptions": [],
+    "time": null,
+    "effect": "no special tax",
+    "links": [
+     {
+      "target": "Art. 1 (2)",
+      "external": false
+     },
+     {
+      "target": "first inheritance order: Inheritance Act",
+      "external": true
+     }
+    ],
+    "evaluation": "other_law",
+    "issues": [
+     "C1"
+    ],
+    "note": null,
+    "classification": "direct"
+   }
+  },
+  {
+   "id": "art7.p3",
+   "range_id": "art7.p3",
+   "article": 7,
+   "part": "VI. OSLOBAĐANJE OD PLAĆANJA I POVRAT POSEBNIH POREZA",
+   "lines": [
+    259,
+    263
+   ],
+   "text": "Ako porezni obveznik iz članka 4. stavka 1. ovoga Zakona izveze proizvode na koje je plaćen posebni porez, u skladu s ovim Zakonom, ima pravo na povrat plaćenog posebnog poreza uz dokaz o izvozu i dokaz da je plaćanje iz inozemstva obavljeno u skladu s deviznim i vanjskotrgovačkim propisima.",
+   "record": {
+    "kind": "rule",
+    "actor": "porezni obveznik iz članka 4. stavka 1.",
+    "modality": "RIGHT",
+    "action": "imat pravo na povrat",
+    "object": "plaćeni posebni porez",
+    "conditions": [
+     {
+      "text": "izveze proizvode na koje je plaćen posebni porez u skladu s ovim Zakonom",
+      "source": "facts",
+      "open": false
+     },
+     {
+      "text": "dokaz o izvozu",
+      "source": "facts",
+      "open": false
+     },
+     {
+      "text": "dokaz da je plaćanje iz inozemstva obavljeno u skladu s deviznim i vanjskotrgovačkim propisima",
+      "source": "other_law",
+      "open": false
+     }
+    ],
+    "exceptions": [],
+    "time": null,
+    "effect": "right to a refund of the paid special tax",
+    "links": [
+     {
+      "target": "Art. 4 (1)",
+      "external": false
+     },
+     {
+      "target": "devizni i vanjskotrgovački propisi",
+      "external": true
+     }
+    ],
+    "evaluation": "other_law",
+    "issues": [
+     "A6"
+    ],
+    "note": null,
+    "classification": "choice"
+   }
+  },
+  {
+   "id": "art8.p1",
+   "range_id": "art8.p1",
+   "article": 8,
+   "part": "VII. NASTANAK POREZNE OBVEZE",
+   "lines": [
+    270,
+    272
+   ],
+   "text": "Porezna obveza posebnog poreza na proizvode iz članka 1. stavka 1. ovoga Zakona, pri uvozu nastaje s danom nastanka carinskoga duga, a kod proizvođača u trenutku isporuke.",
+   "record": {
+    "kind": "rule",
+    "actor": null,
+    "modality": "STATUS",
+    "action": "nastaje",
+    "object": "porezna obveza posebnog poreza na proizvode iz članka 1. stavka 1.",
+    "conditions": [],
+    "exceptions": [],
+    "time": "on import: the day on which the customs debt arises. For the producer: the moment of delivery.",
+    "effect": null,
+    "links": [
+     {
+      "target": "Art. 1 (1)",
+      "external": false
+     },
+     {
+      "target": "nastanak carinskoga duga: Customs Act",
+      "external": true
+     }
+    ],
+    "evaluation": "other_law",
+    "issues": [],
+    "note": null,
+    "classification": "direct"
+   }
+  },
+  {
+   "id": "art8.p2",
+   "range_id": "art8.p2",
+   "article": 8,
+   "part": "VII. NASTANAK POREZNE OBVEZE",
+   "lines": [
+    274,
+    275
+   ],
+   "text": "Porezna obveza posebnog poreza na promet iz članka 1. stavka 2. ovoga Zakona nastaje u trenutku kupnje ili stjecanja.",
+   "record": {
+    "kind": "rule",
+    "actor": null,
+    "modality": "STATUS",
+    "action": "nastaje",
+    "object": "porezna obveza posebnog poreza na promet iz članka 1. stavka 2.",
+    "conditions": [],
+    "exceptions": [],
+    "time": "u trenutku kupnje ili stjecanja",
+    "effect": null,
+    "links": [
+     {
+      "target": "Art. 1 (2)",
+      "external": false
+     }
+    ],
+    "evaluation": "computable",
+    "issues": [],
+    "note": null,
+    "classification": "direct"
+   }
+  },
+  {
+   "id": "art8.p3",
+   "range_id": "art8.p3",
+   "article": 8,
+   "part": "VII. NASTANAK POREZNE OBVEZE",
+   "lines": [
+    277,
+    281
+   ],
+   "text": "Porezni obveznik posebnog poreza na promet upotrebljavanih osobnih automobila, ostalih motornih vozila, plovila i zrakoplova mora nastanak porezne obveze prijaviti ispostavi Porezne uprave nadležnoj prema svom sjedištu ili prebivalištu u roku od 15 dana od dana kupnje ili stjecanja.",
+   "record": {
+    "kind": "rule",
+    "actor": "porezni obveznik (Art. 4 (2))",
+    "modality": "MUST",
+    "action": "prijaviti",
+    "object": "nastanak porezne obveze",
+    "conditions": [
+     {
+      "text": "to the ispostava of Porezna uprava competent by the seat or residence of the taxpayer",
+      "source": "act",
+      "open": false
+     }
+    ],
+    "exceptions": [],
+    "time": "within 15 days from the day of purchase or acquisition",
+    "effect": null,
+    "links": [
+     {
+      "target": "Art. 4 (2)",
+      "external": false
+     },
+     {
+      "target": "counting of days: not in this Act",
+      "external": true
+     }
+    ],
+    "evaluation": "other_law",
+    "issues": [
+     "C3"
+    ],
+    "note": null,
+    "classification": "direct"
+   }
+  },
+  {
+   "id": "art9.p1",
+   "range_id": "art9.p1",
+   "article": 9,
+   "part": "VIII. PLAĆANJE POSEBNIH POREZA",
+   "lines": [
+    288,
+    290
+   ],
+   "text": "Posebni porez na proizvode iz članka 1. stavka 1. ovoga Zakona koji se uvoze ili proizvode i prodaju u Republici Hrvatskoj obračunava i naplaćuje carinarnica.",
+   "record": {
+    "kind": "power",
+    "actor": "carinarnica",
+    "modality": "POWER",
+    "action": "obračunavati i naplaćivati",
+    "object": "posebni porez na proizvode iz članka 1. stavka 1.",
+    "conditions": [],
+    "exceptions": [],
+    "time": null,
+    "effect": null,
+    "links": [
+     {
+      "target": "Art. 1 (1)",
+      "external": false
+     },
+     {
+      "target": "Art. 10 (1)",
+      "external": false
+     }
+    ],
+    "evaluation": "not_evaluable",
+    "issues": [
+     "C2"
+    ],
+    "note": null,
+    "classification": "direct"
+   }
+  },
+  {
+   "id": "art9.p2",
+   "range_id": "art9.p2",
+   "article": 9,
+   "part": "VIII. PLAĆANJE POSEBNIH POREZA",
+   "lines": [
+    292,
+    294
+   ],
+   "text": "Posebni porez na proizvode iz članka 1. stavka 1. ovoga Zakona koji se proizvode i prodaju u Republici Hrvatskoj porezni obveznik plaća u roku od trideset (30) dana od dana isporuke.",
+   "record": {
+    "kind": "rule",
+    "actor": "porezni obveznik (Art. 4 (1))",
+    "modality": "MUST",
+    "action": "platiti",
+    "object": "posebni porez na proizvode iz članka 1. stavka 1. koji se proizvode i prodaju u Republici Hrvatskoj",
+    "conditions": [],
+    "exceptions": [],
+    "time": "within thirty (30) days from the day of delivery",
+    "effect": null,
+    "links": [
+     {
+      "target": "Art. 1 (1)",
+      "external": false
+     },
+     {
+      "target": "Art. 4 (1)",
+      "external": false
+     },
+     {
+      "target": "counting of days: not in this Act",
+      "external": true
+     }
+    ],
+    "evaluation": "other_law",
+    "issues": [
+     "C3"
+    ],
+    "note": null,
+    "classification": "direct"
+   }
+  },
+  {
+   "id": "art9.p3.s1",
+   "range_id": "art9.p3",
+   "article": 9,
+   "part": "VIII. PLAĆANJE POSEBNIH POREZA",
+   "lines": [
+    296,
+    300
+   ],
+   "text": "Posebni porez na promet upotrebljavanih osobnih automobila, ostalih motornih vozila, plovila i zrakoplova plaća se u roku od 15 dana od dana nastanka obveze.",
+   "record": {
+    "kind": "rule",
+    "actor": "porezni obveznik (Art. 4 (2)); the sentence does not name the actor",
+    "modality": "MUST",
+    "action": "platiti",
+    "object": "posebni porez na promet upotrebljavanih osobnih automobila, ostalih motornih vozila, plovila i zrakoplova",
+    "conditions": [],
+    "exceptions": [],
+    "time": "within 15 days from the day on which the liability arises",
+    "effect": null,
+    "links": [
+     {
+      "target": "Art. 4 (2)",
+      "external": false
+     },
+     {
+      "target": "Art. 8 (2)",
+      "external": false
+     },
+     {
+      "target": "counting of days: not in this Act",
+      "external": true
+     }
+    ],
+    "evaluation": "other_law",
+    "issues": [
+     "C3",
+     "N1"
+    ],
+    "note": null,
+    "classification": "direct"
+   }
+  },
+  {
+   "id": "art9.p3.s2",
+   "range_id": "art9.p3",
+   "article": 9,
+   "part": "VIII. PLAĆANJE POSEBNIH POREZA",
+   "lines": [
+    296,
+    300
+   ],
+   "text": "Posebni porez na promet obračunava i naplaćuje ispostava Porezne uprave nadležna prema sjedištu i prebivalištu poreznog obveznika.",
+   "record": {
+    "kind": "power",
+    "actor": "ispostava Porezne uprave nadležna prema sjedištu i prebivalištu poreznog obveznika",
+    "modality": "POWER",
+    "action": "obračunavati i naplaćivati",
+    "object": "posebni porez na promet",
+    "conditions": [],
+    "exceptions": [],
+    "time": null,
+    "effect": null,
+    "links": [],
+    "evaluation": "not_evaluable",
+    "issues": [
+     "C2"
+    ],
+    "note": null,
+    "classification": "direct"
+   }
+  },
+  {
+   "id": "art9.p4",
+   "range_id": "art9.p4",
+   "article": 9,
+   "part": "VIII. PLAĆANJE POSEBNIH POREZA",
+   "lines": [
+    302,
+    303
+   ],
+   "text": "Bez dokaza o plaćenom posebnom porezu iz stavka 3. ovoga članka ne može se obaviti registracija.",
+   "record": {
+    "kind": "rule",
+    "actor": "the body that registers the vehicle; the sentence does not name it",
+    "modality": "MUST_NOT",
+    "action": "obaviti",
+    "object": "registracija",
+    "conditions": [
+     {
+      "text": "there is no proof of the paid special tax under paragraph 3",
+      "source": "act",
+      "open": false
+     }
+    ],
+    "exceptions": [],
+    "time": null,
+    "effect": "registration cannot be carried out",
+    "links": [
+     {
+      "target": "Art. 9 (3)",
+      "external": false
+     },
+     {
+      "target": "registracija: regulations on the registration of vehicles",
+      "external": true
+     }
+    ],
+    "evaluation": "other_law",
+    "issues": [
+     "N1"
+    ],
+    "note": null,
+    "classification": "direct"
+   }
+  },
+  {
+   "id": "art10.p1",
+   "range_id": "art10.p1",
+   "article": 10,
+   "part": "IX. NADZOR",
+   "lines": [
+    311,
+    314
+   ],
+   "text": "Primjenu propisa te obračunavanja i plaćanje posebnog poreza iz članka 1. stavka 1. ovoga Zakona za proizvode koji se uvoze ili proizvode ili se prodaju u Republici Hrvatskoj nadzire Carinska uprava.",
+   "record": {
+    "kind": "power",
+    "actor": "Carinska uprava",
+    "modality": "POWER",
+    "action": "nadzirati",
+    "object": "primjenu propisa te obračunavanje i plaćanje posebnog poreza iz članka 1. stavka 1. za proizvode koji se uvoze ili proizvode ili se prodaju u Republici Hrvatskoj",
+    "conditions": [],
+    "exceptions": [],
+    "time": null,
+    "effect": null,
+    "links": [
+     {
+      "target": "Art. 1 (1)",
+      "external": false
+     }
+    ],
+    "evaluation": "not_evaluable",
+    "issues": [
+     "C2"
+    ],
+    "note": null,
+    "classification": "direct"
+   }
+  },
+  {
+   "id": "art10.p2",
+   "range_id": "art10.p2",
+   "article": 10,
+   "part": "IX. NADZOR",
+   "lines": [
+    316,
+    319
+   ],
+   "text": "Obračunavanje i plaćanje posebnog poreza na promet upotrebljavanih osobnih automobila, ostalih motornih vozila, plovila i zrakoplova u tuzemstvu iz članka 1. stavka 2. ovoga Zakona nadzire Porezna uprava.",
+   "record": {
+    "kind": "power",
+    "actor": "Porezna uprava",
+    "modality": "POWER",
+    "action": "nadzirati",
+    "object": "obračunavanje i plaćanje posebnog poreza na promet upotrebljavanih osobnih automobila, ostalih motornih vozila, plovila i zrakoplova u tuzemstvu iz članka 1. stavka 2.",
+    "conditions": [],
+    "exceptions": [],
+    "time": null,
+    "effect": null,
+    "links": [
+     {
+      "target": "Art. 1 (2)",
+      "external": false
+     }
+    ],
+    "evaluation": "not_evaluable",
+    "issues": [
+     "C2"
+    ],
+    "note": null,
+    "classification": "direct"
+   }
+  },
+  {
+   "id": "art11.p1",
+   "range_id": "art11.p1",
+   "article": 11,
+   "part": "X. POSTUPOVNE ODREDBE",
+   "lines": [
+    327,
+    330
+   ],
+   "text": "Glede žalbenog postupka, obnove postupka, zastare, obračunavanja, naplate i povrata poreza te vođenja prekršajnog postupka primjenjuju se odredbe Općega poreznog zakona.",
+   "record": {
+    "kind": "reference",
+    "actor": null,
+    "modality": "STATUS",
+    "action": "primjenjuju se",
+    "object": "žalbeni postupak, obnova postupka, zastara, obračunavanje, naplata i povrat poreza, vođenje prekršajnog postupka",
+    "conditions": [],
+    "exceptions": [],
+    "time": null,
+    "effect": "the provisions of Opći porezni zakon apply",
+    "links": [
+     {
+      "target": "Opći porezni zakon",
+      "external": true
+     }
+    ],
+    "evaluation": "other_law",
+    "issues": [],
+    "note": null,
+    "classification": "direct"
+   }
+  },
+  {
+   "id": "art11.p2",
+   "range_id": "art11.p2",
+   "article": 11,
+   "part": "X. POSTUPOVNE ODREDBE",
+   "lines": [
+    332,
+    335
+   ],
+   "text": "Iznimno od odredbe stavka 1. ovoga članka na proizvode iz članka 1. stavka 1. ovoga Zakona koji su uvezeni te su bili predmet carinjenja primjenjuju se odredbe Carinskog zakona.",
+   "record": {
+    "kind": "reference",
+    "actor": null,
+    "modality": "STATUS",
+    "action": "primjenjuju se",
+    "object": "proizvodi iz članka 1. stavka 1. koji su uvezeni te su bili predmet carinjenja",
+    "conditions": [
+     {
+      "text": "as an exception to paragraph 1",
+      "source": "act",
+      "open": false
+     }
+    ],
+    "exceptions": [],
+    "time": null,
+    "effect": "the provisions of Carinski zakon apply",
+    "links": [
+     {
+      "target": "Art. 11 (1)",
+      "external": false
+     },
+     {
+      "target": "Art. 1 (1)",
+      "external": false
+     },
+     {
+      "target": "Carinski zakon",
+      "external": true
+     }
+    ],
+    "evaluation": "other_law",
+    "issues": [],
+    "note": null,
+    "classification": "direct"
+   }
+  },
+  {
+   "id": "art12",
+   "range_id": "art12",
+   "article": 12,
+   "part": "XI. OVLAŠTENJA",
+   "lines": [
+    343,
+    345
+   ],
+   "text": "Ministar financija može donositi propise kojima se podrobnije uređuje primjena odredbi ovoga Zakona.",
+   "record": {
+    "kind": "delegation",
+    "actor": "ministar financija",
+    "modality": "POWER",
+    "action": "donositi",
+    "object": "propisi kojima se podrobnije uređuje primjena odredbi ovoga Zakona",
+    "conditions": [],
+    "exceptions": [],
+    "time": null,
+    "effect": null,
+    "links": [],
+    "evaluation": "not_evaluable",
+    "issues": [],
+    "note": null,
+    "classification": "direct"
+   }
+  },
+  {
+   "id": "art13.p1",
+   "range_id": "art13.p1",
+   "article": 13,
+   "part": "XII. KAZNENE ODREDBE",
+   "lines": [
+    353,
+    357
+   ],
+   "text": "Porezni obveznik proizvođač iz članka 4. stavka 1. ovoga Zakona kaznit će se za prekršaj novčanom kaznom od 500,00 do 50.000,00 kuna, ako posebni porez ne obračuna, ne uplati, ne uplati u propisanom roku i ne uplati na propisani način.",
+   "record": {
+    "kind": "sanction",
+    "actor": "porezni obveznik proizvođač iz članka 4. stavka 1.",
+    "modality": "PENALTY",
+    "action": "kaznit će se",
+    "object": "prekršaj",
+    "conditions": [
+     {
+      "text": "ne obračuna posebni porez",
+      "source": "act",
+      "open": false
+     },
+     {
+      "text": "or ne uplati posebni porez",
+      "source": "act",
+      "open": false
+     },
+     {
+      "text": "or ne uplati posebni porez u propisanom roku",
+      "source": "act",
+      "open": false
+     },
+     {
+      "text": "or ne uplati posebni porez na propisani način",
+      "source": "act",
+      "open": false
+     }
+    ],
+    "exceptions": [],
+    "time": null,
+    "effect": "a fine from 500.00 to 50,000.00 kuna",
+    "links": [
+     {
+      "target": "Art. 4 (1)",
+      "external": false
+     },
+     {
+      "target": "Art. 11 (1)",
+      "external": false
+     },
+     {
+      "target": "prekršajni postupak: Opći porezni zakon",
+      "external": true
+     }
+    ],
+    "evaluation": "other_law",
+    "issues": [
+     "C1"
+    ],
+    "note": null,
+    "classification": "direct"
+   }
+  },
+  {
+   "id": "art13.p2",
+   "range_id": "art13.p2",
+   "article": 13,
+   "part": "XII. KAZNENE ODREDBE",
+   "lines": [
+    359,
+    363
+   ],
+   "text": "Porezni obveznik iz članka 4. stavka 2. ovoga Zakona kaznit će se za prekršaj novčanom kaznom u iznosu od 500,00 kuna do 20% porezne osnovice ako ne prijavi nastanak porezne obveze plaćanja posebno poreza na promet iz članka 1. stavka 2. ovoga Zakona ili taj porez ne uplati u propisanom roku.",
+   "record": {
+    "kind": "sanction",
+    "actor": "porezni obveznik iz članka 4. stavka 2.",
+    "modality": "PENALTY",
+    "action": "kaznit će se",
+    "object": "prekršaj",
+    "conditions": [
+     {
+      "text": "ne prijavi nastanak porezne obveze plaćanja posebnog poreza na promet iz članka 1. stavka 2.",
+      "source": "act",
+      "open": false
+     },
+     {
+      "text": "or taj porez ne uplati u propisanom roku",
+      "source": "act",
+      "open": false
+     }
+    ],
+    "exceptions": [],
+    "time": null,
+    "effect": "a fine from 500.00 kuna to 20 % of the tax base",
+    "links": [
+     {
+      "target": "Art. 4 (2)",
+      "external": false
+     },
+     {
+      "target": "Art. 1 (2)",
+      "external": false
+     },
+     {
+      "target": "Art. 5 (2)",
+      "external": false
+     },
+     {
+      "target": "prekršajni postupak: Opći porezni zakon",
+      "external": true
+     }
+    ],
+    "evaluation": "other_law",
+    "issues": [
+     "G3",
+     "D3"
+    ],
+    "note": null,
+    "classification": "direct"
+   }
+  },
+  {
+   "id": "art14",
+   "range_id": "art14",
+   "article": 14,
+   "part": "XIII. PRIJELAZNE ODREDBE",
+   "lines": [
+    371,
+    371
+   ],
+   "text": "Danom početka primjene Zakona o posebnim porezima na osobne automobile, ostala motorna vozila, plovila i zrakoplove (»Narodne novine«, br. 139/97.) prestaje važiti Zakon o posebnom porezu na uvoz automobila (»Narodne novine«, br. 51/94.).",
+   "record": {
+    "kind": "repeal",
+    "actor": null,
+    "modality": "STATUS",
+    "action": "prestaje važiti",
+    "object": "Zakon o posebnom porezu na uvoz automobila (NN 51/94)",
+    "conditions": [],
+    "exceptions": [],
+    "time": "the day of entry into force of the Act on special taxes (NN 139/97)",
+    "effect": null,
+    "links": [
+     {
+      "target": "NN 139/97",
+      "external": true
+     },
+     {
+      "target": "NN 51/94",
+      "external": true
+     }
+    ],
+    "evaluation": "other_law",
+    "issues": [],
+    "note": null,
+    "classification": "direct"
+   }
+  }
+ ],
+ "issues": {
+  "A1": {
+   "type": "ambiguity",
+   "units": [
+    "art1.p1",
+    "art3.p1"
+   ],
+   "readings": [
+    "imported, or produced and sold, in Croatia",
+    "imported or produced, and sold, in Croatia"
+   ],
+   "selected": 0,
+   "settled": "context",
+   "weight": "low",
+   "forces_choice": true,
+   "note": "\"se uvoze ili proizvode i prodaju u Republici Hrvatskoj\". Art. 8 (1) makes an import taxable without a sale."
+  },
+  "A2": {
+   "type": "ambiguity",
+   "units": [
+    "art3.p1.i1"
+   ],
+   "readings": [
+    "\"a izvedeno je iz karoserije osobnog automobila\" qualifies only the kombi-vozilo design",
+    "it qualifies each design that follows \"može biti izvedeno i tako\"",
+    "it qualifies every passenger car"
+   ],
+   "selected": 0,
+   "settled": "no",
+   "weight": "low",
+   "forces_choice": true,
+   "note": "The third reading is circular for a plain passenger car. No provision of the Act decides between the first two."
+  },
+  "A3": {
+   "type": "ambiguity",
+   "units": [
+    "art3.p1.i2.s1"
+   ],
+   "readings": [
+    "neither registered nor used",
+    "not both registered and used"
+   ],
+   "selected": 0,
+   "settled": "context",
+   "weight": "low",
+   "forces_choice": true,
+   "note": "The third sentence of item 2 makes a vehicle new for 12 months regardless of registration or use. The second reading would make an old registered car new."
+  },
+  "A4": {
+   "type": "ambiguity",
+   "units": [
+    "art3.p1.i4"
+   ],
+   "readings": [
+    "\"unutarnje plovidbe\" qualifies only \"čamac\"",
+    "it qualifies the ship, the yacht, and the boat"
+   ],
+   "selected": 0,
+   "settled": "context",
+   "weight": "low",
+   "forces_choice": true,
+   "note": "The second reading excludes sea yachts from the Act, and Art. 6 (3) speaks of commercial fishing."
+  },
+  "A5": {
+   "type": "ambiguity",
+   "units": [
+    "art6.p2"
+   ],
+   "readings": [
+    "A: not new and small engine: +50 %. Not new and large engine: +100 %. New: no increase.",
+    "B: not new: +50 %. Large engine, new or not: +100 %.",
+    "C: not new and small engine: +50 %. Not new and large engine: +150 %."
+   ],
+   "selected": 0,
+   "settled": "no",
+   "weight": "high",
+   "forces_choice": true,
+   "note": "The second half of the sentence repeats neither \"koji se ne smatraju novim\" nor \"povećava se\"."
+  },
+  "A6": {
+   "type": "ambiguity",
+   "units": [
+    "art7.p3"
+   ],
+   "readings": [
+    "\"u skladu s ovim Zakonom\" qualifies \"plaćen posebni porez\"",
+    "it qualifies \"izveze\""
+   ],
+   "selected": 0,
+   "settled": "no",
+   "weight": "low",
+   "forces_choice": true,
+   "note": "A comma on each side of the phrase permits both readings."
+  },
+  "S1": {
+   "type": "source_error",
+   "units": [
+    "art6.p1.i2.1",
+    "art6.p1.i2.2"
+   ],
+   "readings": [
+    "the tables as printed in NN 136/2002",
+    "the tables as replaced by NN 44/2003"
+   ],
+   "selected": 1,
+   "settled": "source",
+   "weight": "high",
+   "forces_choice": true,
+   "note": "Printed: 12,000.00 and 24,000.00 (no cabin); 45,000.00 and 90,000.00 (cabin). Corrected: 18,000.00 and 48,000.00; 60,000.00 and 150,000.00."
+  },
+  "S2": {
+   "type": "source_error",
+   "units": [
+    "art6.p1.i3"
+   ],
+   "readings": [
+    "the table as printed in NN 136/2002",
+    "the table as replaced by NN 44/2003"
+   ],
+   "selected": 1,
+   "settled": "source",
+   "weight": "high",
+   "forces_choice": true,
+   "note": "Printed: \"preko\" 1 to 4, 5 to 12, 13 to 50, over 50, with 7,000.00, 35,000.00, 70,000.00, 150,000.00. Corrected: \"od\" 1 to 4, 5 to 12, 13 to 50, over 50, with 7,000.00, 70,000.00, 140,000.00, 300,000.00. These are the values of NN 105/99, Art. 6. On the page of NN 44/2003 the upper bound of the third row is damaged (\"13 ... 0\"); NN 105/99 gives 13 to 50."
+  },
+  "O1": {
+   "type": "open_term",
+   "units": [
+    "art3.p1.i1"
+   ],
+   "readings": [],
+   "selected": null,
+   "settled": null,
+   "weight": null,
+   "forces_choice": false,
+   "note": "\"namijenjeno prvenstveno\"; \"pojačana prohodnost\"."
+  },
+  "O2": {
+   "type": "open_term",
+   "units": [
+    "art3.p1.i2.s3"
+   ],
+   "readings": [],
+   "selected": null,
+   "settled": null,
+   "weight": null,
+   "forces_choice": false,
+   "note": "\"prva nabava\": the Act does not say whether a purchase before the first registration counts."
+  },
+  "O3": {
+   "type": "open_term",
+   "units": [
+    "art3.p1.i3"
+   ],
+   "readings": [],
+   "selected": null,
+   "settled": null,
+   "weight": null,
+   "forces_choice": false,
+   "note": "\"masa\": the Act does not say which mass of the vehicle."
+  },
+  "O4": {
+   "type": "open_term",
+   "units": [
+    "art3.p1.i4"
+   ],
+   "readings": [],
+   "selected": null,
+   "settled": null,
+   "weight": null,
+   "forces_choice": false,
+   "note": "\"služi razonodi, športu ili rekreaciji\"."
+  },
+  "O5": {
+   "type": "open_term",
+   "units": [
+    "art3.p1.i5"
+   ],
+   "readings": [],
+   "selected": null,
+   "settled": null,
+   "weight": null,
+   "forces_choice": false,
+   "note": "\"služi za privatne svrhe\"."
+  },
+  "O6": {
+   "type": "open_term",
+   "units": [
+    "art5.p2.s1",
+    "art5.p2.s2",
+    "art5.p3"
+   ],
+   "readings": [],
+   "selected": null,
+   "settled": null,
+   "weight": null,
+   "forces_choice": false,
+   "note": "\"tržišna vrijednost\"."
+  },
+  "O7": {
+   "type": "open_term",
+   "units": [
+    "art5.p3"
+   ],
+   "readings": [],
+   "selected": null,
+   "settled": null,
+   "weight": null,
+   "forces_choice": false,
+   "note": "\"realno iskazana\"; \"procjena\"."
+  },
+  "O8": {
+   "type": "open_term",
+   "units": [
+    "art6.p3.i1",
+    "art6.p3.i2"
+   ],
+   "readings": [],
+   "selected": null,
+   "settled": null,
+   "weight": null,
+   "forces_choice": false,
+   "note": "\"služe za gospodarski ribolov\"."
+  },
+  "O9": {
+   "type": "open_term",
+   "units": [
+    "art7.p1"
+   ],
+   "readings": [],
+   "selected": null,
+   "settled": null,
+   "weight": null,
+   "forces_choice": false,
+   "note": "\"uzajamnost\"."
+  },
+  "U1": {
+   "type": "undefined_term",
+   "units": [
+    "art1.p1",
+    "art1.p2",
+    "art3.p1",
+    "art3.p2",
+    "art6.p4"
+   ],
+   "readings": [],
+   "selected": null,
+   "settled": null,
+   "weight": null,
+   "forces_choice": false,
+   "note": "\"ostala motorna vozila\": Art. 3 defines only \"osobni automobil\" and \"motocikl\", and Art. 6 gives amounts only for cars, motorcycles, vessels, and aircraft."
+  },
+  "U2": {
+   "type": "undefined_term",
+   "units": [
+    "art1.p1",
+    "art3.p1"
+   ],
+   "readings": [],
+   "selected": null,
+   "settled": null,
+   "weight": null,
+   "forces_choice": false,
+   "note": "\"određeni\": the Act does not say which."
+  },
+  "G1": {
+   "type": "gap",
+   "units": [
+    "art6.p1.i1"
+   ],
+   "readings": [],
+   "selected": null,
+   "settled": null,
+   "weight": null,
+   "forces_choice": false,
+   "note": "A sale price of 0.00 kuna is in no row, because the first row is \"preko 0\"."
+  },
+  "G2": {
+   "type": "gap",
+   "units": [
+    "art6.p1.i1",
+    "art6.p4"
+   ],
+   "readings": [],
+   "selected": null,
+   "settled": null,
+   "weight": null,
+   "forces_choice": false,
+   "note": "The Act has no rule to round a percentage amount to lipa."
+  },
+  "G3": {
+   "type": "gap",
+   "units": [
+    "art13.p2"
+   ],
+   "readings": [],
+   "selected": null,
+   "settled": null,
+   "weight": null,
+   "forces_choice": false,
+   "note": "Below a tax base of 2,500.00 kuna the lower limit of the fine (500.00 kuna) is more than the upper limit (20 % of the base)."
+  },
+  "G4": {
+   "type": "gap",
+   "units": [
+    "art6.p1.i3"
+   ],
+   "readings": [],
+   "selected": null,
+   "settled": null,
+   "weight": null,
+   "forces_choice": false,
+   "note": "An aircraft with no seat is in no row, also after the corrigendum (\"od 1\")."
+  },
+  "D1": {
+   "type": "defect",
+   "units": [
+    "art5.p1.i1",
+    "art5.p1.price",
+    "art5.p1.i2"
+   ],
+   "readings": [],
+   "selected": null,
+   "settled": null,
+   "weight": null,
+   "forces_choice": false,
+   "note": "Item 1 of the list in Art. 5 (1) holds a full sentence and ends with a comma. Item 2 does not parse with the stem \"porezna osnovica ... je\"."
+  },
+  "D3": {
+   "type": "defect",
+   "units": [
+    "art13.p2"
+   ],
+   "readings": [],
+   "selected": null,
+   "settled": null,
+   "weight": null,
+   "forces_choice": false,
+   "note": "\"posebno poreza\" is a typo for \"posebnog poreza\". It does not change the meaning."
+  },
+  "C1": {
+   "type": "convention",
+   "units": [
+    "art13.p1",
+    "art7.p2"
+   ],
+   "readings": [],
+   "selected": null,
+   "settled": null,
+   "weight": null,
+   "forces_choice": false,
+   "note": "A list joined by \"i\" names alternatives or separate classes. The cumulative reading would make a late payment alone no offence."
+  },
+  "C2": {
+   "type": "convention",
+   "units": [
+    "art5.p3",
+    "art9.p1",
+    "art9.p3.s2",
+    "art10.p1",
+    "art10.p2"
+   ],
+   "readings": [],
+   "selected": null,
+   "settled": null,
+   "weight": null,
+   "forces_choice": false,
+   "note": "The sentence says what an authority does. The record reads it as the competence of the authority."
+  },
+  "C3": {
+   "type": "convention",
+   "units": [
+    "art8.p3",
+    "art9.p2",
+    "art9.p3.s1"
+   ],
+   "readings": [],
+   "selected": null,
+   "settled": null,
+   "weight": null,
+   "forces_choice": false,
+   "note": "The Act does not say how days are counted in a deadline. The rule is in other law."
+  },
+  "N1": {
+   "type": "implicit_actor",
+   "units": [
+    "art5.p2.s2",
+    "art9.p3.s1",
+    "art9.p4"
+   ],
+   "readings": [],
+   "selected": null,
+   "settled": null,
+   "weight": null,
+   "forces_choice": false,
+   "note": "The sentence does not name the actor."
+  }
+ },
+ "counts": {
+  "statements": 50,
+  "class": {
+   "no_rule": 2,
+   "choice": 10,
+   "direct": 38
+  },
+  "kind": {
+   "meta/no_rule": 2,
+   "scope/choice": 2,
+   "scope/direct": 3,
+   "status/direct": 3,
+   "definition/choice": 3,
+   "definition/direct": 8,
+   "rule/direct": 12,
+   "power/direct": 5,
+   "schedule/direct": 1,
+   "schedule/choice": 3,
+   "rule/choice": 2,
+   "reference/direct": 2,
+   "delegation/direct": 1,
+   "sanction/direct": 2,
+   "repeal/direct": 1
+  },
+  "evaluation": {
+   "not_evaluable": 8,
+   "needs_finding": 14,
+   "other_law": 15,
+   "computable": 13
+  },
+  "settled": {
+   "context": 4,
+   "no": 3,
+   "source": 3
+  },
+  "weight": {
+   "low": 6,
+   "high": 4
+  },
+  "issues": {
+   "ambiguity": 6,
+   "source_error": 2,
+   "open_term": 9,
+   "undefined_term": 2,
+   "gap": 4,
+   "defect": 2,
+   "convention": 3,
+   "implicit_actor": 1
+  },
+  "flag_units": {
+   "open_term": 11,
+   "undefined_term": 5,
+   "gap": 4,
+   "defect": 4,
+   "convention": 10,
+   "implicit_actor": 3
+  },
+  "external_units": 20
+ }
+}

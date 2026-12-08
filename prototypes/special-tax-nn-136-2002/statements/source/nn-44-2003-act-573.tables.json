@@ -1,0 +1,131 @@
+{
+ "source": {
+  "url": "https://narodne-novine.nn.hr/eli/sluzbeni/2003/44/573",
+  "fetched": "2026-12-08",
+  "bytes": 33037,
+  "sha256": "26cc1d609e62c51258fd86a44dc4d6c30669d931ef9a4558d29a4ca1fa1120d7"
+ },
+ "rows": [
+  {
+   "stops": "right 89.5pt center 179.05pt",
+   "cells": [
+    "Dužina plovila u metrima",
+    "Posebni porez"
+   ]
+  },
+  {
+   "stops": "right 89.5pt center 179.05pt",
+   "cells": [
+    "preko",
+    "do",
+    "u kunama"
+   ]
+  },
+  {
+   "stops": "right 89.5pt 198.2pt",
+   "cells": [
+    "8",
+    "12",
+    "6.000,00"
+   ]
+  },
+  {
+   "stops": "right 89.5pt 198.2pt",
+   "cells": [
+    "12",
+    "15",
+    "18.000,00"
+   ]
+  },
+  {
+   "stops": "right 89.5pt 198.2pt",
+   "cells": [
+    "15",
+    "48.000,00"
+   ]
+  },
+  {
+   "stops": "right 89.5pt center 179.05pt",
+   "cells": [
+    "Dužina plovila u metrima",
+    "Posebni porez"
+   ]
+  },
+  {
+   "stops": "right 89.5pt center 179.05pt",
+   "cells": [
+    "preko",
+    "do",
+    "u kunama"
+   ]
+  },
+  {
+   "stops": "right 89.5pt 198.2pt",
+   "cells": [
+    "8",
+    "12",
+    "15.000,00"
+   ]
+  },
+  {
+   "stops": "right 89.5pt 198.2pt",
+   "cells": [
+    "12",
+    "15",
+    "60.000,00"
+   ]
+  },
+  {
+   "stops": "right 89.5pt 198.2pt",
+   "cells": [
+    "15",
+    "150.000,00"
+   ]
+  },
+  {
+   "stops": "right 89.5pt center 179.05pt",
+   "cells": [
+    "Broj sjedala",
+    "Posebni porez"
+   ]
+  },
+  {
+   "stops": "right 89.5pt center 179.05pt",
+   "cells": [
+    "od",
+    "do",
+    "u kunama"
+   ]
+  },
+  {
+   "stops": "right 89.5pt 198.2pt",
+   "cells": [
+    "1",
+    "4",
+    "7.000,00"
+   ]
+  },
+  {
+   "stops": "right 89.5pt 198.2pt",
+   "cells": [
+    "5",
+    "12",
+    "70.000,00"
+   ]
+  },
+  {
+   "stops": "right 89.5pt 198.2pt",
+   "cells": [
+    "13pan style='mso-tab-count: 1'>0",
+    "140.000,00"
+   ]
+  },
+  {
+   "stops": "right 89.5pt 198.2pt",
+   "cells": [
+    "preko 50",
+    "300.000,00"
+   ]
+  }
+ ]
+}

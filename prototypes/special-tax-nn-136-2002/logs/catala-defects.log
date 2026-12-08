@@ -1,0 +1,109 @@
+=== PrintedAgainstCorrected ===
+┌─[RESULT]─ PrintedAgainstCorrected ─
+│ vessel_13_m_printed = $12,000.00
+│ vessel_13_m_corrected = $18,000.00
+│ vessel_20_m_printed = $90,000.00
+│ vessel_20_m_corrected = $150,000.00
+│ aircraft_6_printed = $35,000.00
+│ aircraft_6_corrected = $70,000.00
+│ aircraft_60_printed = $150,000.00
+│ aircraft_60_corrected = $300,000.00
+└─
+exit: 0
+=== GapAircraft1 ===
+┌─[ERROR]─
+│
+│  During evaluation: no applicable rule to define this variable in this
+│  situation.
+│
+├─➤ defekti_zakona.catala_en:45.10-13:
+│    │
+│ 45 │   output tax content money
+│    │          ‾‾‾
+└─ Greške u objavljenom tekstu i dvojbene odredbe
+   └─ Članak 6. (1) točka 2. i 3. kako su objavljeni u NN 136/2002
+exit: 123
+=== GapAircraft5 ===
+┌─[ERROR]─
+│
+│  During evaluation: no applicable rule to define this variable in this
+│  situation.
+│
+├─➤ defekti_zakona.catala_en:45.10-13:
+│    │
+│ 45 │   output tax content money
+│    │          ‾‾‾
+└─ Greške u objavljenom tekstu i dvojbene odredbe
+   └─ Članak 6. (1) točka 2. i 3. kako su objavljeni u NN 136/2002
+exit: 123
+=== GapAircraft13 ===
+┌─[ERROR]─
+│
+│  During evaluation: no applicable rule to define this variable in this
+│  situation.
+│
+├─➤ defekti_zakona.catala_en:45.10-13:
+│    │
+│ 45 │   output tax content money
+│    │          ‾‾‾
+└─ Greške u objavljenom tekstu i dvojbene odredbe
+   └─ Članak 6. (1) točka 2. i 3. kako su objavljeni u NN 136/2002
+exit: 123
+=== GapCarZero ===
+┌─[ERROR]─
+│
+│  During evaluation: no applicable rule to define this variable in this
+│  situation.
+│
+├─➤ zakon_posebni_porezi.catala_en:113.10-13:
+│     │
+│ 113 │   output tax content money
+│     │          ‾‾‾
+└─ Zakon o posebnim porezima na osobne automobile, ostala motorna vozila, plovila i zrakoplove (pročišćeni tekst)
+   └─ Članak 6.
+exit: 123
+=== GapFineRange ===
+┌─[ERROR]─
+│
+│  Assertion failed: $200.00 ≱ $500.00
+│
+├─➤ defekti_zakona.catala_en:135.3-43:
+│     │
+│ 135 │   assertion fine.fine_to >= fine.fine_from
+│     │   ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾
+└─ Greške u objavljenom tekstu i dvojbene odredbe
+   └─ Članak 13. (2)
+exit: 123
+=== ConflictUsedLargeCar ===
+┌─[ERROR]─
+│
+│  During evaluation: conflict between multiple valid consequences for
+│  assigning the same variable.
+│
+├─➤ defekti_zakona.catala_en:160.72-96:
+│     │
+│ 160 │   definition tax under condition not vehicle.is_new consequence equals table_tax * (100% + 50%)
+│     │                                                                        ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾
+├─ Greške u objavljenom tekstu i dvojbene odredbe
+│  └─ Članak 6. (2): drugačita formalizacija
+│
+├─➤ defekti_zakona.catala_en:163.66-91:
+│     │
+│ 163 │   definition tax under condition large_engine consequence equals table_tax * (100% + 100%)
+│     │                                                                  ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾
+└─ Greške u objavljenom tekstu i dvojbene odredbe
+   └─ Članak 6. (2): drugačita formalizacija
+exit: 123
+=== GapBeforeJune2000 ===
+┌─[ERROR]─
+│
+│  Assertion failed: |2000-06-01| ≰ |2000-01-15|
+│
+├─➤ zakon_posebni_porezi.catala_en:196.3-37:
+│     │
+│ 196 │   assertion |2000-06-01| <= tax_date
+│     │   ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾
+└─ Zakon o posebnim porezima na osobne automobile, ostala motorna vozila, plovila i zrakoplove (pročišćeni tekst)
+   └┬ Članak 6.
+    └─ Povijest tablice
+exit: 123

@@ -1,0 +1,9 @@
+name = "SpecialTax"
+defaultTargets = ["main"]
+
+[[lean_lib]]
+name = "SpecialTax"
+
+[[lean_exe]]
+name = "main"
+root = "Main"

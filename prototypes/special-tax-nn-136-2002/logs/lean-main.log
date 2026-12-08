@@ -1,0 +1,67 @@
+-- Article 6 (1) item 1: table
+price 40000 kn: 4000 kn 0 lipa 0/100
+price 60000 kn: 6500 kn 0 lipa 0/100
+price 100000 kn: 12500 kn 0 lipa 0/100
+price 125000 kn: 17500 kn 0 lipa 0/100
+price 250000 kn: 50000 kn 0 lipa 0/100
+price 350000 kn: 87500 kn 0 lipa 0/100
+price 500000 kn: 155000 kn 0 lipa 0/100
+price 0 kn: no provision gives a value
+-- Article 6 (2): increase, reading A
+new car, 1596 cm3, 60000 kn: 6500 kn 0 lipa 0/100
+used car, 1400 cm3, 60000 kn: 9750 kn 0 lipa 0/100
+used car, 2000 cm3, 60000 kn: 13000 kn 0 lipa 0/100
+used motorcycle, 251 cm3, 60000 kn: 13000 kn 0 lipa 0/100
+readings for a used car with a large engine: A 200 %, B 200 %, C 250 %
+readings for a new car with a large engine: A 100 %, B 200 %, C 200 %
+-- Three texts of the table, price 100000 kn (days counted from 2000-01-01)
+2000-01-15 (day 14): no provision gives a value
+2000-08-01 (day 213): 2000 kn 0 lipa 0/100
+2001-06-01 (day 517): 7500 kn 0 lipa 0/100
+2002-06-01 (day 882): 12500 kn 0 lipa 0/100
+-- Vessels, with the corrections of NN 44/2003
+length 90 dm, cabin false, 0 kW, fishing false: 6000 kn 0 lipa 0/100
+length 90 dm, cabin true, 0 kW, fishing false: 15000 kn 0 lipa 0/100
+length 130 dm, cabin false, 0 kW, fishing false: 18000 kn 0 lipa 0/100
+length 200 dm, cabin true, 0 kW, fishing false: 150000 kn 0 lipa 0/100
+length 70 dm, cabin false, 40 kW, fishing false: 6000 kn 0 lipa 0/100
+length 70 dm, cabin true, 40 kW, fishing false: 15000 kn 0 lipa 0/100
+length 70 dm, cabin true, 30 kW, fishing false: 0 kn 0 lipa 0/100
+length 70 dm, cabin true, 40 kW, fishing true: 0 kn 0 lipa 0/100
+length 80 dm, cabin true, 40 kW, fishing false: 15000 kn 0 lipa 0/100
+length 120 dm, cabin false, 0 kW, fishing false: 6000 kn 0 lipa 0/100
+as printed in NN 136/2002: 13 m no cabin 12000 kn 0 lipa 0/100, 20 m with cabin 90000 kn 0 lipa 0/100
+-- Aircraft, with the corrections of NN 44/2003
+1 seats: 7000 kn 0 lipa 0/100
+2 seats: 7000 kn 0 lipa 0/100
+4 seats: 7000 kn 0 lipa 0/100
+5 seats: 70000 kn 0 lipa 0/100
+6 seats: 70000 kn 0 lipa 0/100
+12 seats: 70000 kn 0 lipa 0/100
+13 seats: 140000 kn 0 lipa 0/100
+50 seats: 140000 kn 0 lipa 0/100
+51 seats: 300000 kn 0 lipa 0/100
+60 seats: 300000 kn 0 lipa 0/100
+-- Aircraft, as printed in NN 136/2002
+1 seats: no provision gives a value
+2 seats: 7000 kn 0 lipa 0/100
+4 seats: 7000 kn 0 lipa 0/100
+5 seats: no provision gives a value
+6 seats: 35000 kn 0 lipa 0/100
+13 seats: no provision gives a value
+50 seats: 70000 kn 0 lipa 0/100
+60 seats: 150000 kn 0 lipa 0/100
+-- Used vehicles
+market value 20000 kn: 1000 kn 0 lipa 0/100
+taxed with VAT: 0 kn 0 lipa 0/100
+first-order heir: 0 kn 0 lipa 0/100
+mission with reciprocity: 0 kn 0 lipa 0/100
+estimate 25000 kn: 1250 kn 0 lipa 0/100
+market value 20001,10 kn: 1000 kn 5 lipa 50/100
+-- Dates
+purchase on day 10: liability day 10, report by day 25, pay by day 25
+delivery on day 10: a producer pays by day 40
+-- Article 13 (2)
+base 20000 kn: fine from 500 kn 0 lipa 0/100 to 4000 kn 0 lipa 0/100
+base 1000 kn: fine from 500 kn 0 lipa 0/100 to 200 kn 0 lipa 0/100
+base 2500 kn: fine from 500 kn 0 lipa 0/100 to 500 kn 0 lipa 0/100

@@ -1,0 +1,3 @@
+PROOF_PLUGIN_OK
+-r-xr-xr-x 1 agent agent 2527168 Dec  8 19:27 /tmp/nn-poc/opam/poc/.opam-switch/sources/catala.1.3.2/_build/default/compiler/plugins/proof.cmxs
+exit: 0

@@ -1,0 +1,116 @@
+=== proof -s AircraftTax (defekti_zakona.catala_en) ===
+┌─[WARNING]─
+│
+│  [AircraftTax.tax] This variable might return an empty error:
+─➤ zakon_posebni_porezi.catala_en:305.10-13:
+    │
+305 │   output tax content money
+    │          ‾‾‾
+Zakon o posebnim porezima na osobne automobile, ostala motorna vozila, plovila i zrakoplove (pročišćeni tekst)
+└┬ Članak 6.
+ └─ Povijest tablice
+The solver generated the following counterexample to explain the faulty behavior:
+--> seats : 0
+
+│
+└─
+time: 0.20 s
+exit: 0
+=== proof -s VesselTax (defekti_zakona.catala_en) ===
+┌─[RESULT]─
+│ No errors found during the proof mode run.
+└─
+time: 0.18 s
+exit: 0
+=== proof -s CarTax (defekti_zakona.catala_en) ===
+┌─[WARNING]─
+│
+│  [CarTax.tax] This variable might return an empty error:
+─➤ zakon_posebni_porezi.catala_en:113.10-13:
+    │
+113 │   output tax content money
+    │          ‾‾‾
+Zakon o posebnim porezima na osobne automobile, ostala motorna vozila, plovila i zrakoplove (pročišćeni tekst)
+└─ Članak 6.
+The solver generated the following counterexample to explain the faulty behavior:
+--> base : 0.00 $
+
+│
+└─
+time: 0.12 s
+exit: 0
+=== proof -s RoadVehicleTax (defekti_zakona.catala_en) ===
+┌─[WARNING]─
+│
+│  [RoadVehicleTax.tax] The translation to Z3 failed:
+│  [Z3 encoding] TOption type not supported
+│
+└─
+┌─[WARNING]─
+│
+│  [RoadVehicleTax.tax] The translation to Z3 failed:
+│  [Z3 encoding] TOption type not supported
+│
+└─
+time: 0.20 s
+exit: 0
+=== proof -s UsedVehicleTax (defekti_zakona.catala_en) ===
+┌─[RESULT]─
+│ No errors found during the proof mode run.
+└─
+time: 0.11 s
+exit: 0
+=== proof -s UsedTradeDeadlines (defekti_zakona.catala_en) ===
+┌─[RESULT]─
+│ No errors found during the proof mode run.
+└─
+time: 0.17 s
+exit: 0
+=== proof -s NewVehicle (defekti_zakona.catala_en) ===
+┌─[WARNING]─
+│
+│  [NewVehicle.is_new] The translation to Z3 failed:
+│  [Z3 encoding]: Duration literals containing years or months not supported
+│
+└─
+time: 0.17 s
+exit: 0
+=== proof -s MissionExemption (defekti_zakona.catala_en) ===
+┌─[RESULT]─
+│ No errors found during the proof mode run.
+└─
+time: 0.16 s
+exit: 0
+=== proof -s CarTaxAtDate (defekti_zakona.catala_en) ===
+┌─[RESULT]─
+│ No errors found during the proof mode run.
+└─
+time: 0.09 s
+exit: 0
+=== proof -s RoadVehicleTaxSiblingExceptions (defekti_zakona.catala_en) ===
+┌─[WARNING]─
+│
+│  [RoadVehicleTaxSiblingExceptions.tax] The translation to Z3 failed:
+│  [Z3 encoding] ErrorOnEmpty unsupported
+│
+└─
+┌─[WARNING]─
+│
+│  [RoadVehicleTaxSiblingExceptions.tax] The translation to Z3 failed:
+│  [Z3 encoding] ErrorOnEmpty unsupported
+│
+└─
+time: 0.12 s
+exit: 0
+=== proof -s GapFineRange (defekti_zakona.catala_en) ===
+┌─[RESULT]─
+│ No errors found during the proof mode run.
+└─
+time: 0.15 s
+exit: 0
+=== proof -s VesselTaxAsPrinted (defekti_zakona.catala_en) ===
+┌─[RESULT]─
+│ No errors found during the proof mode run.
+└─
+time: 0.16 s
+exit: 0

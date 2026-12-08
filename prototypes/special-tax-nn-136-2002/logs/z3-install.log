@@ -1,0 +1,16 @@
+The following actions will be performed:
+  ∗ install conf-python-3 14.0.0 [required by z3]
+  ∗ install conf-c++      1.0    [required by z3]
+  ∗ install z3            5.1.0
+===== ∗ 3 =====
+
+<><> Processing actions <><><><><><><><><><><><><><><><><><><><><><><><><><><><>
+⬇ retrieved conf-c++.1.0  (cached)
+∗ installed conf-python-3.14.0.0
+∗ installed conf-c++.1.0
+⬇ retrieved z3.5.1.0  (https://opam.ocaml.org/cache)
+∗ installed z3.5.1.0
+Done.
+Z3_INSTALL_OK
+Z3 version 5.1.0 - 64 bit
+exit: 0

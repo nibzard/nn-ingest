@@ -1,0 +1,14 @@
+The following actions will be performed:
+  ∗ install zarith 1.14  [required by catala]
+  ∗ install catala 1.3.2
+===== ∗ 2 =====
+
+<><> Processing actions <><><><><><><><><><><><><><><><><><><><><><><><><><><><>
+⬇ retrieved zarith.1.14  (cached)
+⬇ retrieved catala.1.3.2  (cached)
+∗ installed zarith.1.14
+∗ installed catala.1.3.2
+Done.
+CATALA_INSTALL_OK
+1.3.2
+exit: 0

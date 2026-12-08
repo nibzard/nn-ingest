@@ -1,0 +1,681 @@
+[
+ {
+  "id": "preamble.adoption",
+  "range_id": "preamble.adoption",
+  "article": null,
+  "part": null,
+  "lines": [
+   24,
+   28
+  ],
+  "text": "Na temelju članka 59. Poslovnika Hrvatskoga sabora, Odbor za zakonodavstvo Hrvatskog sabora na 89. sjednici održanoj 14. studenoga 2002. godine, utvrdio je pročišćeni tekst Zakona o posebnim porezima na osobne automobile, ostala motorna vozila, plovila i zrakoplove."
+ },
+ {
+  "id": "preamble.includes",
+  "range_id": "preamble.includes",
+  "article": null,
+  "part": null,
+  "lines": [
+   30,
+   35
+  ],
+  "text": "Pročišćeni tekst Zakona o posebnim porezima na osobne automobile, ostala motorna vozila, plovila i zrakoplove obuhvaća Zakon o posebnim porezima na osobne automobile, ostala motorna vozila, plovila i zrakoplove (»Narodne novine«, br. 139/97.) te njegove izmjene i dopune objavljene u »Narodnim novinama« br. 105/99., 55/00., 127/00. i 107/01. u kojima je naznačeno vrijeme njihova stupanja na snagu."
+ },
+ {
+  "id": "art1.p1",
+  "range_id": "art1.p1",
+  "article": 1,
+  "part": "I. TEMELJNE ODREDBE",
+  "lines": [
+   55,
+   57
+  ],
+  "text": "Ovim se Zakonom uređuje plaćanje posebnog poreza na određene osobne automobile, ostala motorna vozila, plovila i zrakoplove koji se uvoze ili proizvode i prodaju u Republici Hrvatskoj."
+ },
+ {
+  "id": "art1.p2",
+  "range_id": "art1.p2",
+  "article": 1,
+  "part": "I. TEMELJNE ODREDBE",
+  "lines": [
+   59,
+   61
+  ],
+  "text": "Ovim se Zakonom uređuje i plaćanje posebnog poreza na promet upotrebljavanih osobnih automobila, ostalih motornih vozila, plovila i zrakoplova koje kupuju ili stječu pravne ili fizičke osobe."
+ },
+ {
+  "id": "art1.p3",
+  "range_id": "art1.p3",
+  "article": 1,
+  "part": "I. TEMELJNE ODREDBE",
+  "lines": [
+   63,
+   66
+  ],
+  "text": "Promet upotrebljavanih osobnih automobila, ostalih motornih vozila, plovila i zrakoplova iz stavka 2. ovoga članka oporezuje se po ovom Zakonu, ako se taj promet ili stjecanje ne oporezuju porezom na dodanu vrijednost prema posebnim propisima."
+ },
+ {
+  "id": "art2",
+  "range_id": "art2",
+  "article": 2,
+  "part": "I. TEMELJNE ODREDBE",
+  "lines": [
+   70,
+   71
+  ],
+  "text": "Posebni porezi iz članka 1. ovoga Zakona prihodi su državnog proračuna."
+ },
+ {
+  "id": "art3.p1",
+  "range_id": "art3.p1",
+  "article": 3,
+  "part": "II. PREDMET OPOREZIVANJA",
+  "lines": [
+   79,
+   82
+  ],
+  "text": "Predmet oporezivanja su određeni osobni automobili, ostala motorna vozila, plovila i zrakoplovi koji se uvoze ili proizvode i prodaju u Republici Hrvatskoj, a u smislu ovoga Zakona pojedini izrazi imaju sljedeća značenja:"
+ },
+ {
+  "id": "art3.p1.i1",
+  "range_id": "art3.p1.i1",
+  "article": 3,
+  "part": "II. PREDMET OPOREZIVANJA",
+  "lines": [
+   84,
+   88
+  ],
+  "text": "1. osobni automobil – motorno vozilo namijenjeno prvenstveno za prijevoz putnika s najviše 9 sjedala (uračunano sjedalo vozača), koje može biti izvedeno i tako da ima pojačanu prohodnost ili kao »kombi-vozilo« kojemu se obaranjem ili vađenjem sjedala povećava prostor za utovar stvari, a izvedeno je iz koroserije osobnog automobila,"
+ },
+ {
+  "id": "art3.p1.i2.s1",
+  "range_id": "art3.p1.i2",
+  "article": 3,
+  "part": "II. PREDMET OPOREZIVANJA",
+  "lines": [
+   90,
+   96
+  ],
+  "text": "2. novim osobnim automobilom i motociklom smatra se osobni automobil i motocikl koji nije bio registriran i korišten."
+ },
+ {
+  "id": "art3.p1.i2.s2",
+  "range_id": "art3.p1.i2",
+  "article": 3,
+  "part": "II. PREDMET OPOREZIVANJA",
+  "lines": [
+   90,
+   96
+  ],
+  "text": "Pod registracijom se razumijeva godišnja registracija."
+ },
+ {
+  "id": "art3.p1.i2.s3",
+  "range_id": "art3.p1.i2",
+  "article": 3,
+  "part": "II. PREDMET OPOREZIVANJA",
+  "lines": [
+   90,
+   96
+  ],
+  "text": "Novim osobnim automobilom i motociklom, razumijeva se i osobni automobil i motocikl kojem od dana prve nabave novog osobnog automobila i motocikla od proizvođača ili trgovca do dana uvoza u Republiku Hrvatsku nije proteklo više od 12 mjeseci, neovisno je li u tom razdoblju bio registriran ili korišten,"
+ },
+ {
+  "id": "art3.p1.i3",
+  "range_id": "art3.p1.i3",
+  "article": 3,
+  "part": "II. PREDMET OPOREZIVANJA",
+  "lines": [
+   98,
+   100
+  ],
+  "text": "3. motocikl – motorno vozilo s dva kotača, s bočnom prikolicom i bez nje, i motorno vozilo na tri kotača ako njegova masa nije veća od 400 kg,"
+ },
+ {
+  "id": "art3.p1.i4",
+  "range_id": "art3.p1.i4",
+  "article": 3,
+  "part": "II. PREDMET OPOREZIVANJA",
+  "lines": [
+   102,
+   103
+  ],
+  "text": "4. plovilo – brod ili brodica (jahta) i čamac unutarnje plovidbe koje služi razonodi, športu ili rekreaciji,"
+ },
+ {
+  "id": "art3.p1.i5",
+  "range_id": "art3.p1.i5",
+  "article": 3,
+  "part": "II. PREDMET OPOREZIVANJA",
+  "lines": [
+   105,
+   107
+  ],
+  "text": "5. zrakoplov – svaka naprava koja se može održavati u atmosferi zbog reakcije zraka, osim reakcije zraka što se odbija od površine zemlje, koja služi za privatne svrhe."
+ },
+ {
+  "id": "art3.p2",
+  "range_id": "art3.p2",
+  "article": 3,
+  "part": "II. PREDMET OPOREZIVANJA",
+  "lines": [
+   109,
+   111
+  ],
+  "text": "Predmet oporezivanja je promet ili drugi način stjecanja upotrebljavanih osobnih automobila, ostalih motornih vozila, plovila i zrakoplova iz članka 1. stavka 2. ovoga Zakona."
+ },
+ {
+  "id": "art4.p1",
+  "range_id": "art4.p1",
+  "article": 4,
+  "part": "III. POREZNI OBVEZNIK",
+  "lines": [
+   118,
+   119
+  ],
+  "text": "Porezni obveznik posebnih poreza iz članka 1. stavka 1. ovoga Zakona je uvoznik ili proizvođač."
+ },
+ {
+  "id": "art4.p2",
+  "range_id": "art4.p2",
+  "article": 4,
+  "part": "III. POREZNI OBVEZNIK",
+  "lines": [
+   121,
+   122
+  ],
+  "text": "Porezni obveznik posebnih poreza iz članka 1. stavka 2. ovoga Zakona je kupac ili stjecatelj."
+ },
+ {
+  "id": "art5.p1.i1",
+  "range_id": "art5.p1.i1",
+  "article": 5,
+  "part": "IV. POREZNA OSNOVICA",
+  "lines": [
+   129,
+   131
+  ],
+  "text": "Porezna osnovica posebnog poreza je: 1. prodajna cijena osobnog automobila i motocikla."
+ },
+ {
+  "id": "art5.p1.price",
+  "range_id": "art5.p1.price",
+  "article": 5,
+  "part": "IV. POREZNA OSNOVICA",
+  "lines": [
+   132,
+   134
+  ],
+  "text": "Prodajna cijena, u smislu ovoga Zakona, je cijena bez poreza na dodanu vrijednost, a pri uvozu porezna osnovica je carinska osnovica uvećana za iznos carine,"
+ },
+ {
+  "id": "art5.p1.i2",
+  "range_id": "art5.p1.i2",
+  "article": 5,
+  "part": "IV. POREZNA OSNOVICA",
+  "lines": [
+   136,
+   137
+  ],
+  "text": "2. plovilo ovisno o dužini mjereno u metrima i zrakoplov ovisno o broju sjedala."
+ },
+ {
+  "id": "art5.p2.s1",
+  "range_id": "art5.p2",
+  "article": 5,
+  "part": "IV. POREZNA OSNOVICA",
+  "lines": [
+   139,
+   142
+  ],
+  "text": "Porezna osnovica posebnog poreza na promet upotrebljavanih osobnih automobila, ostalih motornih vozila, plovila i zrakoplova je tržišna vrijednost u trenutku nastanka porezne obveze."
+ },
+ {
+  "id": "art5.p2.s2",
+  "range_id": "art5.p2",
+  "article": 5,
+  "part": "IV. POREZNA OSNOVICA",
+  "lines": [
+   139,
+   142
+  ],
+  "text": "Tržišna vrijednost utvrđuje se na temelju isprava o stjecanju."
+ },
+ {
+  "id": "art5.p3",
+  "range_id": "art5.p3",
+  "article": 5,
+  "part": "IV. POREZNA OSNOVICA",
+  "lines": [
+   144,
+   146
+  ],
+  "text": "Porezna uprava provjerava tržišnu vrijednost iskazanu u ispravama o stjecanju, pa ako utvrdi da ona nije realno iskazana poreznu osnovicu utvrđuje na temelju procjene."
+ },
+ {
+  "id": "art6.p1.i1",
+  "range_id": "art6.p1.i1",
+  "article": 6,
+  "part": "V. VISINA POREZA",
+  "lines": [
+   154,
+   180
+  ],
+  "text": "Posebni porez plaća se na: 1. osobne automobile i motocikle Osnovica – prodajna cijena Posebni porez preko do 0 50.000,00 10% 50.000,00 100.000,00 5.000,00+15% na iznos preko 50.000,00 100.000,00 150.000,00 12.500,00+20% na iznos preko 100.000,00 150.000,00 200.000,00 22.500,00+25% na iznos preko 150.000,00 200.000,00 250.000,00 35.000,00+30% na iznos preko 200.000,00 250.000,00 300.000,00 50.000,00+35% na iznos preko 250.000,00 300.000,00 350.000,00 67.500,00+40% na iznos preko 300.000,00 350.000,00 87.500,00+45% na iznos preko 350.000,00",
+  "cells": [
+   [
+    "Osnovica – prodajna cijena",
+    "Posebni porez"
+   ],
+   [
+    "preko",
+    "do"
+   ],
+   [
+    "0",
+    "50.000,00",
+    "10%"
+   ],
+   [
+    "50.000,00",
+    "100.000,00",
+    "5.000,00+15% na iznos preko 50.000,00"
+   ],
+   [
+    "100.000,00",
+    "150.000,00",
+    "12.500,00+20% na iznos preko 100.000,00"
+   ],
+   [
+    "150.000,00",
+    "200.000,00",
+    "22.500,00+25% na iznos preko 150.000,00"
+   ],
+   [
+    "200.000,00",
+    "250.000,00",
+    "35.000,00+30% na iznos preko 200.000,00"
+   ],
+   [
+    "250.000,00",
+    "300.000,00",
+    "50.000,00+35% na iznos preko 250.000,00"
+   ],
+   [
+    "300.000,00",
+    "350.000,00",
+    "67.500,00+40% na iznos preko 300.000,00"
+   ],
+   [
+    "350.000,00",
+    "87.500,00+45% na iznos preko 350.000,00"
+   ]
+  ]
+ },
+ {
+  "id": "art6.p1.i2.1",
+  "range_id": "art6.p1.i2.1",
+  "article": 6,
+  "part": "V. VISINA POREZA",
+  "lines": [
+   182,
+   195
+  ],
+  "text": "2. plovilo 2.1. bez kabine Dužina plovila u metrima Posebni porez preko do u kunama 8 12 6.000,00 12 15 12.000,00 15 24.000,00",
+  "cells": [
+   [
+    "Dužina plovila u metrima",
+    "Posebni porez"
+   ],
+   [
+    "preko",
+    "do",
+    "u kunama"
+   ],
+   [
+    "8",
+    "12",
+    "6.000,00"
+   ],
+   [
+    "12",
+    "15",
+    "12.000,00"
+   ],
+   [
+    "15",
+    "24.000,00"
+   ]
+  ]
+ },
+ {
+  "id": "art6.p1.i2.2",
+  "range_id": "art6.p1.i2.2",
+  "article": 6,
+  "part": "V. VISINA POREZA",
+  "lines": [
+   197,
+   207
+  ],
+  "text": "2.2. s kabinom Dužina plovila u metrima Posebni porez preko do u kunama 8 12 15.000,00 12 15 45.000,00 15 90.000,00",
+  "cells": [
+   [
+    "Dužina plovila u metrima",
+    "Posebni porez"
+   ],
+   [
+    "preko",
+    "do",
+    "u kunama"
+   ],
+   [
+    "8",
+    "12",
+    "15.000,00"
+   ],
+   [
+    "12",
+    "15",
+    "45.000,00"
+   ],
+   [
+    "15",
+    "90.000,00"
+   ]
+  ]
+ },
+ {
+  "id": "art6.p1.i3",
+  "range_id": "art6.p1.i3",
+  "article": 6,
+  "part": "V. VISINA POREZA",
+  "lines": [
+   209,
+   223
+  ],
+  "text": "3. zrakoplov Broj sjedala Posebni porez preko do u kunama 1 4 7.000,00 5 12 35.000,00 13 50 70.000,00 50 150.000,00",
+  "cells": [
+   [
+    "Broj sjedala",
+    "Posebni porez"
+   ],
+   [
+    "preko",
+    "do",
+    "u kunama"
+   ],
+   [
+    "1",
+    "4",
+    "7.000,00"
+   ],
+   [
+    "5",
+    "12",
+    "35.000,00"
+   ],
+   [
+    "13",
+    "50",
+    "70.000,00"
+   ],
+   [
+    "50",
+    "150.000,00"
+   ]
+  ]
+ },
+ {
+  "id": "art6.p2",
+  "range_id": "art6.p2",
+  "article": 6,
+  "part": "V. VISINA POREZA",
+  "lines": [
+   225,
+   229
+  ],
+  "text": "Posebni porez iz stavka 1. točke 1. ovoga članka na osobne automobile i motocikle koji se ne smatraju novim u smislu članka 3. stavka 1. točke 2. ovoga Zakona povećava se za pedeset posto (50%), a za osobne automobile obujma cilindra preko 1600 cm3 i motocikle obujma cilindra preko 250 cm3 za sto posto (100%)."
+ },
+ {
+  "id": "art6.p3.i1",
+  "range_id": "art6.p3.i1",
+  "article": 6,
+  "part": "V. VISINA POREZA",
+  "lines": [
+   231,
+   235
+  ],
+  "text": "Posebni porez plaća se: 1. na plovila bez kabine dužine do osam metara sa snagom motora preko 35 kilovata (kW) 6.000,00 kuna, ako ne služe za gospodarski ribolov,"
+ },
+ {
+  "id": "art6.p3.i2",
+  "range_id": "art6.p3.i2",
+  "article": 6,
+  "part": "V. VISINA POREZA",
+  "lines": [
+   237,
+   239
+  ],
+  "text": "2. na plovila s kabinom dužine do osam metara sa snagom motora preko 35 kilovata (kW) 15.000,00 kuna, ako ne služe za gospodarski ribolov."
+ },
+ {
+  "id": "art6.p4",
+  "range_id": "art6.p4",
+  "article": 6,
+  "part": "V. VISINA POREZA",
+  "lines": [
+   241,
+   243
+  ],
+  "text": "Posebni porez na promet upotrebljavanih osobnih automobila, ostalih motornih vozila, plovila i zrakoplova plaća se po stopi od pet posto (5%)."
+ },
+ {
+  "id": "art7.p1",
+  "range_id": "art7.p1",
+  "article": 7,
+  "part": "VI. OSLOBAĐANJE OD PLAĆANJA I POVRAT POSEBNIH POREZA",
+  "lines": [
+   251,
+   252
+  ],
+  "text": "Posebne poreze ne plaćaju diplomatska i konzularna predstavništva na osnovi uzajamnosti."
+ },
+ {
+  "id": "art7.p2",
+  "range_id": "art7.p2",
+  "article": 7,
+  "part": "VI. OSLOBAĐANJE OD PLAĆANJA I POVRAT POSEBNIH POREZA",
+  "lines": [
+   254,
+   257
+  ],
+  "text": "Posebni porez na promet iz članka 1. stavka 2. ovoga Zakona ne plaća daroprimatelj koji je u odnosu prema darovatelju u prvom nasljednom redu i nasljednik koji je u odnosu prema ostavitelju u prvom nasljednom redu."
+ },
+ {
+  "id": "art7.p3",
+  "range_id": "art7.p3",
+  "article": 7,
+  "part": "VI. OSLOBAĐANJE OD PLAĆANJA I POVRAT POSEBNIH POREZA",
+  "lines": [
+   259,
+   263
+  ],
+  "text": "Ako porezni obveznik iz članka 4. stavka 1. ovoga Zakona izveze proizvode na koje je plaćen posebni porez, u skladu s ovim Zakonom, ima pravo na povrat plaćenog posebnog poreza uz dokaz o izvozu i dokaz da je plaćanje iz inozemstva obavljeno u skladu s deviznim i vanjskotrgovačkim propisima."
+ },
+ {
+  "id": "art8.p1",
+  "range_id": "art8.p1",
+  "article": 8,
+  "part": "VII. NASTANAK POREZNE OBVEZE",
+  "lines": [
+   270,
+   272
+  ],
+  "text": "Porezna obveza posebnog poreza na proizvode iz članka 1. stavka 1. ovoga Zakona, pri uvozu nastaje s danom nastanka carinskoga duga, a kod proizvođača u trenutku isporuke."
+ },
+ {
+  "id": "art8.p2",
+  "range_id": "art8.p2",
+  "article": 8,
+  "part": "VII. NASTANAK POREZNE OBVEZE",
+  "lines": [
+   274,
+   275
+  ],
+  "text": "Porezna obveza posebnog poreza na promet iz članka 1. stavka 2. ovoga Zakona nastaje u trenutku kupnje ili stjecanja."
+ },
+ {
+  "id": "art8.p3",
+  "range_id": "art8.p3",
+  "article": 8,
+  "part": "VII. NASTANAK POREZNE OBVEZE",
+  "lines": [
+   277,
+   281
+  ],
+  "text": "Porezni obveznik posebnog poreza na promet upotrebljavanih osobnih automobila, ostalih motornih vozila, plovila i zrakoplova mora nastanak porezne obveze prijaviti ispostavi Porezne uprave nadležnoj prema svom sjedištu ili prebivalištu u roku od 15 dana od dana kupnje ili stjecanja."
+ },
+ {
+  "id": "art9.p1",
+  "range_id": "art9.p1",
+  "article": 9,
+  "part": "VIII. PLAĆANJE POSEBNIH POREZA",
+  "lines": [
+   288,
+   290
+  ],
+  "text": "Posebni porez na proizvode iz članka 1. stavka 1. ovoga Zakona koji se uvoze ili proizvode i prodaju u Republici Hrvatskoj obračunava i naplaćuje carinarnica."
+ },
+ {
+  "id": "art9.p2",
+  "range_id": "art9.p2",
+  "article": 9,
+  "part": "VIII. PLAĆANJE POSEBNIH POREZA",
+  "lines": [
+   292,
+   294
+  ],
+  "text": "Posebni porez na proizvode iz članka 1. stavka 1. ovoga Zakona koji se proizvode i prodaju u Republici Hrvatskoj porezni obveznik plaća u roku od trideset (30) dana od dana isporuke."
+ },
+ {
+  "id": "art9.p3.s1",
+  "range_id": "art9.p3",
+  "article": 9,
+  "part": "VIII. PLAĆANJE POSEBNIH POREZA",
+  "lines": [
+   296,
+   300
+  ],
+  "text": "Posebni porez na promet upotrebljavanih osobnih automobila, ostalih motornih vozila, plovila i zrakoplova plaća se u roku od 15 dana od dana nastanka obveze."
+ },
+ {
+  "id": "art9.p3.s2",
+  "range_id": "art9.p3",
+  "article": 9,
+  "part": "VIII. PLAĆANJE POSEBNIH POREZA",
+  "lines": [
+   296,
+   300
+  ],
+  "text": "Posebni porez na promet obračunava i naplaćuje ispostava Porezne uprave nadležna prema sjedištu i prebivalištu poreznog obveznika."
+ },
+ {
+  "id": "art9.p4",
+  "range_id": "art9.p4",
+  "article": 9,
+  "part": "VIII. PLAĆANJE POSEBNIH POREZA",
+  "lines": [
+   302,
+   303
+  ],
+  "text": "Bez dokaza o plaćenom posebnom porezu iz stavka 3. ovoga članka ne može se obaviti registracija."
+ },
+ {
+  "id": "art10.p1",
+  "range_id": "art10.p1",
+  "article": 10,
+  "part": "IX. NADZOR",
+  "lines": [
+   311,
+   314
+  ],
+  "text": "Primjenu propisa te obračunavanja i plaćanje posebnog poreza iz članka 1. stavka 1. ovoga Zakona za proizvode koji se uvoze ili proizvode ili se prodaju u Republici Hrvatskoj nadzire Carinska uprava."
+ },
+ {
+  "id": "art10.p2",
+  "range_id": "art10.p2",
+  "article": 10,
+  "part": "IX. NADZOR",
+  "lines": [
+   316,
+   319
+  ],
+  "text": "Obračunavanje i plaćanje posebnog poreza na promet upotrebljavanih osobnih automobila, ostalih motornih vozila, plovila i zrakoplova u tuzemstvu iz članka 1. stavka 2. ovoga Zakona nadzire Porezna uprava."
+ },
+ {
+  "id": "art11.p1",
+  "range_id": "art11.p1",
+  "article": 11,
+  "part": "X. POSTUPOVNE ODREDBE",
+  "lines": [
+   327,
+   330
+  ],
+  "text": "Glede žalbenog postupka, obnove postupka, zastare, obračunavanja, naplate i povrata poreza te vođenja prekršajnog postupka primjenjuju se odredbe Općega poreznog zakona."
+ },
+ {
+  "id": "art11.p2",
+  "range_id": "art11.p2",
+  "article": 11,
+  "part": "X. POSTUPOVNE ODREDBE",
+  "lines": [
+   332,
+   335
+  ],
+  "text": "Iznimno od odredbe stavka 1. ovoga članka na proizvode iz članka 1. stavka 1. ovoga Zakona koji su uvezeni te su bili predmet carinjenja primjenjuju se odredbe Carinskog zakona."
+ },
+ {
+  "id": "art12",
+  "range_id": "art12",
+  "article": 12,
+  "part": "XI. OVLAŠTENJA",
+  "lines": [
+   343,
+   345
+  ],
+  "text": "Ministar financija može donositi propise kojima se podrobnije uređuje primjena odredbi ovoga Zakona."
+ },
+ {
+  "id": "art13.p1",
+  "range_id": "art13.p1",
+  "article": 13,
+  "part": "XII. KAZNENE ODREDBE",
+  "lines": [
+   353,
+   357
+  ],
+  "text": "Porezni obveznik proizvođač iz članka 4. stavka 1. ovoga Zakona kaznit će se za prekršaj novčanom kaznom od 500,00 do 50.000,00 kuna, ako posebni porez ne obračuna, ne uplati, ne uplati u propisanom roku i ne uplati na propisani način."
+ },
+ {
+  "id": "art13.p2",
+  "range_id": "art13.p2",
+  "article": 13,
+  "part": "XII. KAZNENE ODREDBE",
+  "lines": [
+   359,
+   363
+  ],
+  "text": "Porezni obveznik iz članka 4. stavka 2. ovoga Zakona kaznit će se za prekršaj novčanom kaznom u iznosu od 500,00 kuna do 20% porezne osnovice ako ne prijavi nastanak porezne obveze plaćanja posebno poreza na promet iz članka 1. stavka 2. ovoga Zakona ili taj porez ne uplati u propisanom roku."
+ },
+ {
+  "id": "art14",
+  "range_id": "art14",
+  "article": 14,
+  "part": "XIII. PRIJELAZNE ODREDBE",
+  "lines": [
+   371,
+   371
+  ],
+  "text": "Danom početka primjene Zakona o posebnim porezima na osobne automobile, ostala motorna vozila, plovila i zrakoplove (»Narodne novine«, br. 139/97.) prestaje važiti Zakon o posebnom porezu na uvoz automobila (»Narodne novine«, br. 51/94.)."
+ }
+]

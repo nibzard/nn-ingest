@@ -1,0 +1,105 @@
+=== typecheck limits.catala_en ===
+exit 0
+=== proof -s T01ConflictBool ===
+[T01ConflictBool.tax] At least two exceptions overlap for this variable:
+--> large : true
+--> is_new : false
+exit 0
+=== proof -s T02AssertionInput ===
+No errors found during the proof mode run.
+exit 0
+=== proof -s T03GapWithOptionalInput ===
+[T03GapWithOptionalInput.tax] This variable might return an empty error:
+--> seats : 1
+exit 0
+=== proof -s T04GapMonthDuration ===
+[T04GapMonthDuration.is_new] The translation to Z3 failed:
+[Z3 encoding]: Duration literals containing years or months not supported
+exit 0
+=== proof -s T05GapDayDuration ===
+No errors found during the proof mode run.
+exit 0
+=== proof -s T06GapWithStruct ===
+[T06GapWithStruct.tax] This variable might return an empty error:
+--> plane : Plane { -- seats : 1 -- price : 0.00 $ }
+exit 0
+=== proof -s T07GapWithEnum ===
+[T07GapWithEnum.tax] This variable might return an empty error:
+--> large : false
+exit 0
+=== proof -s T09GapViaCall ===
+No errors found during the proof mode run.
+exit 0
+=== proof -s T10AssertionOnCall ===
+No errors found during the proof mode run.
+exit 0
+=== proof -s T11RuleOneConsequence ===
+No errors found during the proof mode run.
+exit 0
+=== proof -s T12GapDayDuration ===
+int_of_string
+exit 123
+=== proof -s T13RuleComplete ===
+No errors found during the proof mode run.
+exit 0
+=== proof -s T14CallTotalCallee ===
+No errors found during the proof mode run.
+exit 0
+=== proof -s T16OptionalField ===
+No errors found during the proof mode run.
+exit 0
+=== proof -s T17ConflictWithOptionalInput ===
+[T17ConflictWithOptionalInput.tax] At least two exceptions overlap for this variable:
+--> b : true
+--> a : true
+exit 0
+=== proof -s T18ConflictWithOptionalField ===
+[T18ConflictWithOptionalField.tax] At least two exceptions overlap for this variable:
+--> b : true
+--> a : true
+exit 0
+=== always_conflict.catala_en: typecheck ===
+Multiple conflicting definitions:
+these have the same conditions and will always trigger a conflict at runtime.
+=== run-time behaviour with a false or late input ===
+--- interpret -W -s T11RuleOneConsequence {"flag": false}
+┌─[RESULT]─ T11RuleOneConsequence ─
+│ ok = false
+└─
+exit 0
+--- interpret -W -s T05GapDayDuration {"purchase": "2002-12-02", "report": "2002-12-20"}
+┌─[RESULT]─ T05GapDayDuration ─
+│ on_time = false
+└─
+exit 0
+--- interpret -W -s T12GapDayDuration {"purchase": "2002-12-02", "report": "2002-12-20"}
+┌─[ERROR]─
+│  During evaluation: no applicable rule to define this variable in this
+│  situation.
+├─➤ ../proof-limits/limits.catala_en:126.10-13:
+│     │
+│ 126 │   output tax content money
+│     │          ‾‾‾
+└─ Limits of the proof plugin: small scopes with a known defect
+exit 123
+--- interpret -W -s T02AssertionInput {"x": "1.00"}
+┌─[ERROR]─
+│  Assertion failed: $1.00 ≱ $5.00
+├─➤ ../proof-limits/limits.catala_en:30.3-23:
+│    │
+│ 30 │   assertion x >= $5.00
+│    │   ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾
+└─ Limits of the proof plugin: small scopes with a known defect
+exit 123
+--- interpret -W -s T09GapViaCall {"seats": 0}
+┌─[ERROR]─
+│  During evaluation: no applicable rule to define this variable in this
+│  situation.
+├─➤ ../proof-limits/../catala/zakon_posebni_porezi.catala_en:305.10-13:
+│     │
+│ 305 │   output tax content money
+│     │          ‾‾‾
+└─ Zakon o posebnim porezima na osobne automobile, ostala motorna vozila, plovila i zrakoplove (pročišćeni tekst)
+   └┬ Članak 6.
+    └─ Povijest tablice
+exit 123

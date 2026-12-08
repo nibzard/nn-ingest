@@ -1,0 +1,185 @@
+# Greške u objavljenom tekstu i dvojbene odredbe
+
+Ova datoteka uključuje glavnu datoteku i dodaje testove koji pokazuju greške u objavljenom
+pročišćenom tekstu (NN 136/2002) i dvojbene odredbe Zakona. Svaki test se pokreće zasebno, jer
+interpretacija završava s greškom:
+
+    catala interpret -W -s GapAircraft5 defekti_zakona.catala_en
+
+> Include: zakon_posebni_porezi.catala_en
+
+## Članak 6. (1) točka 2. i 3. kako su objavljeni u NN 136/2002
+
+Objavljeni pročišćeni tekst za plovila iznad 12 metara i za zrakoplove ima iznose iz Zakona
+NN 139/97. Ispravak NN 44/2003 vraća iznose iz Zakona NN 105/99 i riječ "od" umjesto "preko".
+
+| Broj sjedala: preko | do | Posebni porez u kunama (objavljeno) | Ispravak |
+| --- | --- | --- | --- |
+| 1 | 4 | 7.000,00 | 7.000,00 (od 1 do 4) |
+| 5 | 12 | 35.000,00 | 70.000,00 (od 5 do 12) |
+| 13 | 50 | 70.000,00 | 140.000,00 (od 13 do 50) |
+| 50 | | 150.000,00 | 300.000,00 (preko 50) |
+
+```catala
+declaration scope VesselTaxAsPrinted:
+  input vessel content Vessel
+  output tax content money
+
+scope VesselTaxAsPrinted:
+  label over_eight_meters
+  definition tax under condition 8.0 < vessel.length_m and not vessel.has_cabin and vessel.length_m <= 12.0 consequence equals $6,000.00
+  definition tax under condition 8.0 < vessel.length_m and not vessel.has_cabin and 12.0 < vessel.length_m and vessel.length_m <= 15.0 consequence equals $12,000.00
+  definition tax under condition 8.0 < vessel.length_m and not vessel.has_cabin and 15.0 < vessel.length_m consequence equals $24,000.00
+  definition tax under condition 8.0 < vessel.length_m and vessel.has_cabin and vessel.length_m <= 12.0 consequence equals $15,000.00
+  definition tax under condition 8.0 < vessel.length_m and vessel.has_cabin and 12.0 < vessel.length_m and vessel.length_m <= 15.0 consequence equals $45,000.00
+  definition tax under condition 8.0 < vessel.length_m and vessel.has_cabin and 15.0 < vessel.length_m consequence equals $90,000.00
+
+  label up_to_eight_meters
+  definition tax under condition vessel.length_m <= 8.0 and 35.0 < vessel.engine_power_kw and not vessel.commercial_fishing and not vessel.has_cabin consequence equals $6,000.00
+  definition tax under condition vessel.length_m <= 8.0 and 35.0 < vessel.engine_power_kw and not vessel.commercial_fishing and vessel.has_cabin consequence equals $15,000.00
+  definition tax under condition vessel.length_m <= 8.0 and (vessel.engine_power_kw <= 35.0 or vessel.commercial_fishing) consequence equals $0.00
+
+## The aircraft table as printed. "Preko" reads as "strictly over".
+declaration scope AircraftTaxAsPrinted:
+  input seats content integer
+  output tax content money
+
+scope AircraftTaxAsPrinted:
+  definition tax under condition 1 < seats and seats <= 4 consequence equals $7,000.00
+  definition tax under condition 5 < seats and seats <= 12 consequence equals $35,000.00
+  definition tax under condition 13 < seats and seats <= 50 consequence equals $70,000.00
+  definition tax under condition 50 < seats consequence equals $150,000.00
+
+#[test] declaration scope PrintedAgainstCorrected:
+  internal thirteen_m_no_cabin content Vessel
+  internal twenty_m_cabin content Vessel
+  context output vessel_13_m_printed content money
+  context output vessel_13_m_corrected content money
+  context output vessel_20_m_printed content money
+  context output vessel_20_m_corrected content money
+  context output aircraft_6_printed content money
+  context output aircraft_6_corrected content money
+  context output aircraft_60_printed content money
+  context output aircraft_60_corrected content money
+
+scope PrintedAgainstCorrected:
+  definition thirteen_m_no_cabin equals Vessel { -- length_m: 13.0 -- has_cabin: false -- engine_power_kw: 0.0 -- commercial_fishing: false }
+  definition twenty_m_cabin equals Vessel { -- length_m: 20.0 -- has_cabin: true -- engine_power_kw: 0.0 -- commercial_fishing: false }
+  definition vessel_13_m_printed equals (output of VesselTaxAsPrinted with { -- vessel: thirteen_m_no_cabin }).tax
+  definition vessel_13_m_corrected equals (output of VesselTax with { -- vessel: thirteen_m_no_cabin }).tax
+  definition vessel_20_m_printed equals (output of VesselTaxAsPrinted with { -- vessel: twenty_m_cabin }).tax
+  definition vessel_20_m_corrected equals (output of VesselTax with { -- vessel: twenty_m_cabin }).tax
+  definition aircraft_6_printed equals (output of AircraftTaxAsPrinted with { -- seats: 6 }).tax
+  definition aircraft_6_corrected equals (output of AircraftTax with { -- seats: 6 }).tax
+  definition aircraft_60_printed equals (output of AircraftTaxAsPrinted with { -- seats: 60 }).tax
+  definition aircraft_60_corrected equals (output of AircraftTax with { -- seats: 60 }).tax
+```
+
+Prema objavljenoj tablici, zrakoplov s 5 sjedala nije u nijednom retku. Prema Ispravku, porez
+je 70.000,00 kuna.
+
+```catala
+#[test] declaration scope GapAircraft5:
+  context output five_seats content money
+
+scope GapAircraft5:
+  definition five_seats equals (output of AircraftTaxAsPrinted with { -- seats: 5 }).tax
+```
+
+Prema objavljenoj tablici, zrakoplov s 13 sjedala nije u nijednom retku. Prema Ispravku, porez
+je 140.000,00 kuna.
+
+```catala
+#[test] declaration scope GapAircraft13:
+  context output thirteen_seats content money
+
+scope GapAircraft13:
+  definition thirteen_seats equals (output of AircraftTaxAsPrinted with { -- seats: 13 }).tax
+```
+
+Prema objavljenoj tablici, zrakoplov s 1 sjedalom nije u nijednom retku. Prema Ispravku, porez
+je 7.000,00 kuna.
+
+```catala
+#[test] declaration scope GapAircraft1:
+  context output one_seat content money
+
+scope GapAircraft1:
+  definition one_seat equals (output of AircraftTaxAsPrinted with { -- seats: 1 }).tax
+```
+
+## Članak 6. (1) točka 1.
+
+Prvi redak tablice počinje s "preko 0". Prodajna cijena od 0,00 kuna nije u nijednom retku.
+Ispravak to ne mijenja.
+
+```catala
+#[test] declaration scope GapCarZero:
+  context output zero content money
+
+scope GapCarZero:
+  definition zero equals (output of CarTax with { -- base: $0.00 }).tax
+```
+
+## Članak 13. (2)
+
+Novčana kazna "od 500,00 kuna do 20% porezne osnovice" nema smisla ako je 20% osnovice manje
+od 500,00 kuna.
+
+```catala
+#[test] declaration scope GapFineRange:
+  context output fine content UsedTradeFine
+
+scope GapFineRange:
+  definition fine equals output of UsedTradeFine with { -- base: $1,000.00 }
+  assertion fine.fine_to >= fine.fine_from
+```
+
+## Članak 6. (2): drugačita formalizacija
+
+Ako se povećanje od 50% i povećanje od 100% zapišu kao dvije neovisne iznimke, Catala javlja
+sukob za vozilo koje nije novo i ima velik obujam cilindra. To je dvojbena rečenica Zakona.
+
+```catala
+declaration scope RoadVehicleTaxSiblingExceptions:
+  input vehicle content RoadVehicle
+  internal table_tax content money
+  internal large_engine content boolean
+  output tax content money
+
+scope RoadVehicleTaxSiblingExceptions:
+  definition table_tax equals (output of CarTax with { -- base: (output of RoadTaxBase with { -- vehicle: vehicle }).base }).tax
+  definition large_engine equals match vehicle.kind with pattern
+    -- Car : 1600 < vehicle.displacement
+    -- Motorcycle : 250 < vehicle.displacement
+
+  label table_amount
+  definition tax equals table_tax
+
+  exception table_amount
+  definition tax under condition not vehicle.is_new consequence equals table_tax * (100% + 50%)
+
+  exception table_amount
+  definition tax under condition large_engine consequence equals table_tax * (100% + 100%)
+
+#[test] declaration scope ConflictUsedLargeCar:
+  context output new_large content money
+  context output used_large content money
+
+scope ConflictUsedLargeCar:
+  definition new_large equals (output of RoadVehicleTaxSiblingExceptions with { -- vehicle: RoadVehicle { -- kind: Car -- sale_price: $60,000.00 -- customs_base: Absent -- customs_duty: $0.00 -- displacement: 2000 -- is_new: true } }).tax
+  definition used_large equals (output of RoadVehicleTaxSiblingExceptions with { -- vehicle: RoadVehicle { -- kind: Car -- sale_price: $60,000.00 -- customs_base: Absent -- customs_duty: $0.00 -- displacement: 2000 -- is_new: false } }).tax
+```
+
+## Članak 6. (1) točka 1. prije 1. lipnja 2000.
+
+Prije 1. lipnja 2000. osnovica za automobile bila je snaga motora, a ne prodajna cijena.
+Scope `CarTaxAtDate` zato ima uvjet `assertion`. Ovdje je uvjet namjerno prekršen.
+
+```catala
+#[test] declaration scope GapBeforeJune2000:
+  context output tax content money
+
+scope GapBeforeJune2000:
+  definition tax equals (output of CarTaxAtDate with { -- tax_date: |2000-01-15| -- base: $100,000.00 }).tax
+```

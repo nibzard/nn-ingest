@@ -1,0 +1,602 @@
+# Zakon o posebnim porezima na osobne automobile, ostala motorna vozila, plovila i zrakoplove (pročišćeni tekst)
+
+Narodne novine 136/2002, broj 2196, u ispravljenom obliku iz Ispravka NN 44/2003, broj 573.
+Pročišćeni tekst obuhvaća Zakon (NN 139/97) i izmjene i dopune (NN 105/99, 55/00, 127/00, 107/01).
+Izvori: https://narodne-novine.nn.hr/eli/sluzbeni/2002/136/2196 i https://narodne-novine.nn.hr/eli/sluzbeni/2003/44/573
+
+Tekst izvan blokova koda je citat iz Zakona. Neracunske odredbe (nadzor, ovlasti, postupak)
+nisu formalizirane. Tablice iz članka 6. stavka 1. točke 2. i 3. uzete su iz Ispravka, jer su u
+objavljenom pročišćenom tekstu pogrešne.
+
+## Vrste podataka
+
+```catala-metadata
+## Art. 3. (1): a car or a motorcycle that is sold, imported or produced.
+declaration structure RoadVehicle:
+  data kind content RoadVehicleKind
+  data sale_price content money
+  data customs_base content optional of money
+  data customs_duty content money
+  data displacement content integer
+  data is_new content boolean
+
+## Art. 3. (1): a vessel. Length in meters, engine power in kW.
+declaration structure Vessel:
+  data length_m content decimal
+  data has_cabin content boolean
+  data engine_power_kw content decimal
+  data commercial_fishing content boolean
+
+## Art. 6. (2): two categories of road vehicle with different displacement limits.
+declaration enumeration RoadVehicleKind:
+  -- Car
+  -- Motorcycle
+```
+
+## Članak 3.
+
+(1) Predmet oporezivanja su određeni osobni automobili, ostala motorna vozila, plovila i zrakoplovi
+koji se uvoze ili proizvode i prodaju u Republici Hrvatskoj, a u smislu ovoga Zakona pojedini
+izrazi imaju sljedeća značenja:
+
+2. novim osobnim automobilom i motociklom smatra se osobni automobil i motocikl koji nije bio
+registriran i korišten. Pod registracijom se razumijeva godišnja registracija. Novim osobnim
+automobilom i motociklom, razumijeva se i osobni automobil i motocikl kojem od dana prve nabave
+novog osobnog automobila i motocikla od proizvođača ili trgovca do dana uvoza u Republiku Hrvatsku
+nije proteklo više od 12 mjeseci, neovisno je li u tom razdoblju bio registriran ili korišten,
+
+```catala
+declaration scope NewVehicle:
+  input ever_registered content boolean
+  input ever_used content boolean
+  input first_purchase_date content date
+  input import_date content date
+  output is_new content boolean
+
+scope NewVehicle:
+  date round down
+  label never_driven
+  definition is_new under condition not ever_registered and not ever_used consequence equals true
+
+  label was_driven exception never_driven
+  definition is_new under condition ever_registered or ever_used consequence equals false
+
+  # "neovisno je li u tom razdoblju bio registriran ili korišten": exception to the exception.
+  exception was_driven
+  definition is_new under condition import_date <= first_purchase_date + 12 month consequence equals true
+```
+
+## Članak 5.
+
+(1) Porezna osnovica posebnog poreza je:
+
+1. prodajna cijena osobnog automobila i motocikla. Prodajna cijena, u smislu ovoga Zakona, je
+cijena bez poreza na dodanu vrijednost, a pri uvozu porezna osnovica je carinska osnovica uvećana
+za iznos carine,
+
+```catala
+declaration scope RoadTaxBase:
+  input vehicle content RoadVehicle
+  output base content money
+
+scope RoadTaxBase:
+  definition base equals match vehicle.customs_base with pattern
+    # Sold in Croatia: the sale price without VAT (a data constraint on the input).
+    -- Absent : vehicle.sale_price
+    # Imported: the customs base increased by the duty.
+    -- Present content customs_base : customs_base + vehicle.customs_duty
+```
+
+## Članak 6.
+
+(1) Posebni porez plaća se na:
+
+1. osobne automobile i motocikle
+
+| Osnovica (prodajna cijena): preko | do | Posebni porez |
+| --- | --- | --- |
+| 0 | 50.000,00 | 10% |
+| 50.000,00 | 100.000,00 | 5.000,00 + 15% na iznos preko 50.000,00 |
+| 100.000,00 | 150.000,00 | 12.500,00 + 20% na iznos preko 100.000,00 |
+| 150.000,00 | 200.000,00 | 22.500,00 + 25% na iznos preko 150.000,00 |
+| 200.000,00 | 250.000,00 | 35.000,00 + 30% na iznos preko 200.000,00 |
+| 250.000,00 | 300.000,00 | 50.000,00 + 35% na iznos preko 250.000,00 |
+| 300.000,00 | 350.000,00 | 67.500,00 + 40% na iznos preko 300.000,00 |
+| 350.000,00 | | 87.500,00 + 45% na iznos preko 350.000,00 |
+
+Ovakva tablica vrijedi od 1. siječnja 2002. (NN 107/01, članak 1. i članak 6.).
+
+```catala
+## The table as printed. "Preko" reads as "strictly over".
+declaration scope CarTax:
+  input base content money
+  output tax content money
+
+scope CarTax:
+  definition tax under condition $0.00 < base and base <= $50,000.00 consequence equals base * 10%
+  definition tax under condition $50,000.00 < base and base <= $100,000.00 consequence equals $5,000.00 + (base - $50,000.00) * 15%
+  definition tax under condition $100,000.00 < base and base <= $150,000.00 consequence equals $12,500.00 + (base - $100,000.00) * 20%
+  definition tax under condition $150,000.00 < base and base <= $200,000.00 consequence equals $22,500.00 + (base - $150,000.00) * 25%
+  definition tax under condition $200,000.00 < base and base <= $250,000.00 consequence equals $35,000.00 + (base - $200,000.00) * 30%
+  definition tax under condition $250,000.00 < base and base <= $300,000.00 consequence equals $50,000.00 + (base - $250,000.00) * 35%
+  definition tax under condition $300,000.00 < base and base <= $350,000.00 consequence equals $67,500.00 + (base - $300,000.00) * 40%
+  definition tax under condition $350,000.00 < base consequence equals $87,500.00 + (base - $350,000.00) * 45%
+```
+
+### Povijest tablice
+
+Do 1. lipnja 2000. osnovica za automobile bila je snaga motora. Od tada osnovica je prodajna
+cijena, a tablica se mijenjala dva puta.
+
+NN 55/00, članak 3. (primjenjuje se od 1. lipnja 2000.):
+
+| Osnovica: preko | do | Posebni porez |
+| --- | --- | --- |
+| 0 | 60.000,00 | 0 |
+| 60.000,00 | 100.000,00 | 0 + 5% preko 60.000,00 |
+| 100.000,00 | 140.000,00 | 2.000,00 + 10% preko 100.000,00 |
+| 140.000,00 | 180.000,00 | 6.000,00 + 15% preko 140.000,00 |
+| 180.000,00 | 220.000,00 | 12.000,00 + 20% preko 180.000,00 |
+| 220.000,00 | 260.000,00 | 20.000,00 + 25% preko 220.000,00 |
+| 260.000,00 | 300.000,00 | 30.000,00 + 30% preko 260.000,00 |
+| 300.000,00 | | 42.000,00 + 35% preko 300.000,00 |
+
+NN 127/00, članak 2. (primjenjuje se od 1. siječnja 2001.):
+
+| Osnovica: preko | do | Posebni porez |
+| --- | --- | --- |
+| 0 | 50.000,00 | 5% |
+| 50.000,00 | 100.000,00 | 2.500,00 + 10% na iznos preko 50.000,00 |
+| 100.000,00 | 150.000,00 | 7.500,00 + 15% na iznos preko 100.000,00 |
+| 150.000,00 | 200.000,00 | 15.000,00 + 20% na iznos preko 150.000,00 |
+| 200.000,00 | 250.000,00 | 25.000,00 + 25% na iznos preko 200.000,00 |
+| 250.000,00 | 300.000,00 | 37.500,00 + 30% na iznos preko 250.000,00 |
+| 300.000,00 | 350.000,00 | 52.500,00 + 35% na iznos preko 300.000,00 |
+| 350.000,00 | | 70.000,00 + 40% na iznos preko 350.000,00 |
+
+```catala
+declaration scope CarTaxText2000June:
+  input base content money
+  output tax content money
+
+scope CarTaxText2000June:
+  definition tax under condition $0.00 < base and base <= $60,000.00 consequence equals $0.00
+  definition tax under condition $60,000.00 < base and base <= $100,000.00 consequence equals $0.00 + (base - $60,000.00) * 5%
+  definition tax under condition $100,000.00 < base and base <= $140,000.00 consequence equals $2,000.00 + (base - $100,000.00) * 10%
+  definition tax under condition $140,000.00 < base and base <= $180,000.00 consequence equals $6,000.00 + (base - $140,000.00) * 15%
+  definition tax under condition $180,000.00 < base and base <= $220,000.00 consequence equals $12,000.00 + (base - $180,000.00) * 20%
+  definition tax under condition $220,000.00 < base and base <= $260,000.00 consequence equals $20,000.00 + (base - $220,000.00) * 25%
+  definition tax under condition $260,000.00 < base and base <= $300,000.00 consequence equals $30,000.00 + (base - $260,000.00) * 30%
+  definition tax under condition $300,000.00 < base consequence equals $42,000.00 + (base - $300,000.00) * 35%
+
+declaration scope CarTaxText2000December:
+  input base content money
+  output tax content money
+
+scope CarTaxText2000December:
+  definition tax under condition $0.00 < base and base <= $50,000.00 consequence equals base * 5%
+  definition tax under condition $50,000.00 < base and base <= $100,000.00 consequence equals $2,500.00 + (base - $50,000.00) * 10%
+  definition tax under condition $100,000.00 < base and base <= $150,000.00 consequence equals $7,500.00 + (base - $100,000.00) * 15%
+  definition tax under condition $150,000.00 < base and base <= $200,000.00 consequence equals $15,000.00 + (base - $150,000.00) * 20%
+  definition tax under condition $200,000.00 < base and base <= $250,000.00 consequence equals $25,000.00 + (base - $200,000.00) * 25%
+  definition tax under condition $250,000.00 < base and base <= $300,000.00 consequence equals $37,500.00 + (base - $250,000.00) * 30%
+  definition tax under condition $300,000.00 < base and base <= $350,000.00 consequence equals $52,500.00 + (base - $300,000.00) * 35%
+  definition tax under condition $350,000.00 < base consequence equals $70,000.00 + (base - $350,000.00) * 40%
+```
+
+```catala
+## The table that applies on a date. The latest text is the default. An earlier text applies
+## before the date of application of the amendment, as an exception.
+declaration scope CarTaxAtDate:
+  input tax_date content date
+  input base content money
+  output tax content money
+
+scope CarTaxAtDate:
+  assertion |2000-06-01| <= tax_date
+
+  label text_2001
+  definition tax equals (output of CarTax with { -- base: base }).tax
+
+  label text_2000_december exception text_2001
+  definition tax under condition tax_date < |2002-01-01| consequence equals (output of CarTaxText2000December with { -- base: base }).tax
+
+  exception text_2000_december
+  definition tax under condition tax_date < |2001-01-01| consequence equals (output of CarTaxText2000June with { -- base: base }).tax
+```
+
+(2) Posebni porez iz stavka 1. točke 1. ovoga članka na osobne automobile i motocikle koji se ne
+smatraju novim u smislu članka 3. stavka 1. točke 2. ovoga Zakona povećava se za pedeset posto
+(50%), a za osobne automobile obujma cilindra preko 1600 cm3 i motocikle obujma cilindra preko
+250 cm3 za sto posto (100%).
+
+```catala
+## Reading A: the 100% increase replaces the 50% increase for vehicles that are not new and
+## have a large engine. A new vehicle with a large engine gets no increase.
+declaration scope RoadVehicleTax:
+  input vehicle content RoadVehicle
+  input mission_exempt content boolean
+  internal table_tax content money
+  internal large_engine content boolean
+  output tax content money
+
+scope RoadVehicleTax:
+  definition table_tax equals (output of CarTax with { -- base: (output of RoadTaxBase with { -- vehicle: vehicle }).base }).tax
+  definition large_engine equals match vehicle.kind with pattern
+    -- Car : 1600 < vehicle.displacement
+    -- Motorcycle : 250 < vehicle.displacement
+
+  label table_amount
+  definition tax equals table_tax
+
+  label not_new exception table_amount
+  definition tax under condition not vehicle.is_new consequence equals table_tax * (100% + 50%)
+
+  exception not_new
+  definition tax under condition not vehicle.is_new and large_engine consequence equals table_tax * (100% + 100%)
+
+  exception table_amount
+  definition tax under condition mission_exempt consequence equals $0.00
+```
+
+2. plovilo
+
+Ispravak NN 44/2003: "U članku 6. stavku 1. točka 2. i 3. trebaju glasiti:"
+
+2.1. bez kabine
+
+| Dužina plovila u metrima: preko | do | Posebni porez u kunama |
+| --- | --- | --- |
+| 8 | 12 | 6.000,00 |
+| 12 | 15 | 18.000,00 |
+| 15 | | 48.000,00 |
+
+2.2. s kabinom
+
+| Dužina plovila u metrima: preko | do | Posebni porez u kunama |
+| --- | --- | --- |
+| 8 | 12 | 15.000,00 |
+| 12 | 15 | 60.000,00 |
+| 15 | | 150.000,00 |
+
+(3) Posebni porez plaća se:
+
+1. na plovila bez kabine dužine do osam metara sa snagom motora preko 35 kilovata (kW) 6.000,00
+kuna, ako ne služe za gospodarski ribolov,
+
+2. na plovila s kabinom dužine do osam metara sa snagom motora preko 35 kilovata (kW) 15.000,00
+kuna, ako ne služe za gospodarski ribolov.
+
+```catala
+declaration scope VesselTax:
+  input vessel content Vessel
+  output tax content money
+
+scope VesselTax:
+  label over_eight_meters
+  definition tax under condition 8.0 < vessel.length_m and not vessel.has_cabin and vessel.length_m <= 12.0 consequence equals $6,000.00
+  definition tax under condition 8.0 < vessel.length_m and not vessel.has_cabin and 12.0 < vessel.length_m and vessel.length_m <= 15.0 consequence equals $18,000.00
+  definition tax under condition 8.0 < vessel.length_m and not vessel.has_cabin and 15.0 < vessel.length_m consequence equals $48,000.00
+  definition tax under condition 8.0 < vessel.length_m and vessel.has_cabin and vessel.length_m <= 12.0 consequence equals $15,000.00
+  definition tax under condition 8.0 < vessel.length_m and vessel.has_cabin and 12.0 < vessel.length_m and vessel.length_m <= 15.0 consequence equals $60,000.00
+  definition tax under condition 8.0 < vessel.length_m and vessel.has_cabin and 15.0 < vessel.length_m consequence equals $150,000.00
+
+  label up_to_eight_meters
+  definition tax under condition vessel.length_m <= 8.0 and 35.0 < vessel.engine_power_kw and not vessel.commercial_fishing and not vessel.has_cabin consequence equals $6,000.00
+  definition tax under condition vessel.length_m <= 8.0 and 35.0 < vessel.engine_power_kw and not vessel.commercial_fishing and vessel.has_cabin consequence equals $15,000.00
+  # Not written in the Act. Derived from "plaća se na" (an exhaustive list) in Art. 6. (1) and (3).
+  definition tax under condition vessel.length_m <= 8.0 and (vessel.engine_power_kw <= 35.0 or vessel.commercial_fishing) consequence equals $0.00
+```
+
+3. zrakoplov
+
+Ispravak NN 44/2003:
+
+| Broj sjedala: od | do | Posebni porez u kunama |
+| --- | --- | --- |
+| 1 | 4 | 7.000,00 |
+| 5 | 12 | 70.000,00 |
+| 13 | 50 | 140.000,00 |
+| preko 50 | | 300.000,00 |
+
+```catala
+declaration scope AircraftTax:
+  input seats content integer
+  output tax content money
+
+scope AircraftTax:
+  definition tax under condition 1 <= seats and seats <= 4 consequence equals $7,000.00
+  definition tax under condition 5 <= seats and seats <= 12 consequence equals $70,000.00
+  definition tax under condition 13 <= seats and seats <= 50 consequence equals $140,000.00
+  definition tax under condition 50 < seats consequence equals $300,000.00
+```
+
+(4) Posebni porez na promet upotrebljavanih osobnih automobila, ostalih motornih vozila, plovila i
+zrakoplova plaća se po stopi od pet posto (5%).
+
+## Članak 1.
+
+(2) Ovim se Zakonom uređuje i plaćanje posebnog poreza na promet upotrebljavanih osobnih automobila,
+ostalih motornih vozila, plovila i zrakoplova koje kupuju ili stječu pravne ili fizičke osobe.
+
+(3) Promet upotrebljavanih osobnih automobila, ostalih motornih vozila, plovila i zrakoplova iz
+stavka 2. ovoga članka oporezuje se po ovom Zakonu, ako se taj promet ili stjecanje ne oporezuju
+porezom na dodanu vrijednost prema posebnim propisima.
+
+## Članak 5.
+
+(2) Porezna osnovica posebnog poreza na promet upotrebljavanih osobnih automobila, ostalih motornih
+vozila, plovila i zrakoplova je tržišna vrijednost u trenutku nastanka porezne obveze. Tržišna
+vrijednost utvrđuje se na temelju isprava o stjecanju.
+
+(3) Porezna uprava provjerava tržišnu vrijednost iskazanu u ispravama o stjecanju, pa ako utvrdi
+da ona nije realno iskazana poreznu osnovicu utvrđuje na temelju procjene.
+
+## Članak 7.
+
+(1) Posebne poreze ne plaćaju diplomatska i konzularna predstavništva na osnovi uzajamnosti.
+
+(2) Posebni porez na promet iz članka 1. stavka 2. ovoga Zakona ne plaća daroprimatelj koji je u
+odnosu prema darovatelju u prvom nasljednom redu i nasljednik koji je u odnosu prema ostavitelju u
+prvom nasljednom redu.
+
+```catala
+## Art. 7. (1). "Uzajamnost" is a fact that comes from outside this Act.
+declaration scope MissionExemption:
+  input diplomatic_or_consular_mission content boolean
+  input reciprocity content boolean
+  output exempt content boolean
+
+scope MissionExemption:
+  label pays
+  definition exempt equals false
+
+  exception pays
+  definition exempt under condition diplomatic_or_consular_mission and reciprocity consequence equals true
+```
+
+```catala
+## Art. 1. (2) and (3), Art. 5. (2) and (3), Art. 6. (4), Art. 7. (1) and (2).
+declaration scope UsedVehicleTax:
+  input declared_market_value content money
+  input tax_office_estimate content optional of money
+  input subject_to_vat content boolean
+  input first_order_successor content boolean
+  input mission_exempt content boolean
+  output base content money
+  output tax content money
+
+scope UsedVehicleTax:
+  label declared_value
+  definition base equals declared_market_value
+
+  exception declared_value
+  definition base equals match tax_office_estimate with pattern
+    -- Absent : declared_market_value
+    -- Present content estimate : estimate
+
+  label five_percent
+  definition tax equals base * 5%
+
+  exception five_percent
+  definition tax under condition subject_to_vat consequence equals $0.00
+
+  exception five_percent
+  definition tax under condition first_order_successor consequence equals $0.00
+
+  exception five_percent
+  definition tax under condition mission_exempt consequence equals $0.00
+```
+
+## Članak 8.
+
+(2) Porezna obveza posebnog poreza na promet iz članka 1. stavka 2. ovoga Zakona nastaje u trenutku
+kupnje ili stjecanja.
+
+(3) Porezni obveznik posebnog poreza na promet upotrebljavanih osobnih automobila, ostalih motornih
+vozila, plovila i zrakoplova mora nastanak porezne obveze prijaviti ispostavi Porezne uprave
+nadležnoj prema svom sjedištu ili prebivalištu u roku od 15 dana od dana kupnje ili stjecanja.
+
+## Članak 9.
+
+(3) Posebni porez na promet upotrebljavanih osobnih automobila, ostalih motornih vozila, plovila i
+zrakoplova plaća se u roku od 15 dana od dana nastanka obveze. Posebni porez na promet obračunava i
+naplaćuje ispostava Porezne uprave nadležna prema sjedištu i prebivalištu poreznog obveznika.
+
+```catala
+## Art. 8. (2) and (3), Art. 9. (3). The Act does not say how days are counted
+## (the day of purchase, weekends, holidays). The General Tax Act applies (Art. 11.).
+declaration scope UsedTradeDeadlines:
+  input purchase_date content date
+  input report_date content date
+  input payment_date content date
+  output liability_date content date
+  output report_deadline content date
+  output payment_deadline content date
+  output report_on_time condition
+  output payment_on_time condition
+
+scope UsedTradeDeadlines:
+  date round down
+  definition liability_date equals purchase_date
+  definition report_deadline equals purchase_date + 15 day
+  definition payment_deadline equals liability_date + 15 day
+
+  rule report_on_time under condition report_date <= report_deadline consequence fulfilled
+  rule report_on_time under condition report_deadline < report_date consequence not fulfilled
+  rule payment_on_time under condition payment_date <= payment_deadline consequence fulfilled
+  rule payment_on_time under condition payment_deadline < payment_date consequence not fulfilled
+```
+
+## Članak 13.
+
+(2) Porezni obveznik iz članka 4. stavka 2. ovoga Zakona kaznit će se za prekršaj novčanom kaznom
+u iznosu od 500,00 kuna do 20% porezne osnovice ako ne prijavi nastanak porezne obveze plaćanja
+posebno poreza na promet iz članka 1. stavka 2. ovoga Zakona ili taj porez ne uplati u propisanom
+roku.
+
+```catala
+declaration scope UsedTradeFine:
+  input base content money
+  output fine_from content money
+  output fine_to content money
+
+scope UsedTradeFine:
+  definition fine_from equals $500.00
+  definition fine_to equals base * 20%
+```
+
+# Testni slučajevi
+
+```catala
+#[test] declaration scope TestNewVehicle:
+  context output never_driven content boolean
+  context output used content boolean
+  context output used_within_12_months content boolean
+  context output used_after_12_months content boolean
+
+scope TestNewVehicle:
+  definition never_driven equals (output of NewVehicle with { -- ever_registered: false -- ever_used: false -- first_purchase_date: |2001-01-10| -- import_date: |2003-01-10| }).is_new
+  definition used equals (output of NewVehicle with { -- ever_registered: true -- ever_used: true -- first_purchase_date: |2000-01-10| -- import_date: |2003-01-10| }).is_new
+  definition used_within_12_months equals (output of NewVehicle with { -- ever_registered: true -- ever_used: true -- first_purchase_date: |2002-03-01| -- import_date: |2003-03-01| }).is_new
+  definition used_after_12_months equals (output of NewVehicle with { -- ever_registered: true -- ever_used: true -- first_purchase_date: |2002-03-01| -- import_date: |2003-03-02| }).is_new
+```
+
+```catala
+#[test] declaration scope TestCarTax:
+  context output base_40_000 content money
+  context output base_60_000 content money
+  context output base_100_000 content money
+  context output base_125_000 content money
+  context output base_250_000 content money
+  context output base_350_000 content money
+  context output base_500_000 content money
+
+scope TestCarTax:
+  definition base_40_000 equals (output of CarTax with { -- base: $40,000.00 }).tax
+  definition base_60_000 equals (output of CarTax with { -- base: $60,000.00 }).tax
+  definition base_100_000 equals (output of CarTax with { -- base: $100,000.00 }).tax
+  definition base_125_000 equals (output of CarTax with { -- base: $125,000.00 }).tax
+  definition base_250_000 equals (output of CarTax with { -- base: $250,000.00 }).tax
+  definition base_350_000 equals (output of CarTax with { -- base: $350,000.00 }).tax
+  definition base_500_000 equals (output of CarTax with { -- base: $500,000.00 }).tax
+```
+
+```catala
+## The same car (sale price 100.000,00 kuna) on three dates.
+#[test] declaration scope TestVersions:
+  context output august_2000 content money
+  context output june_2001 content money
+  context output june_2002 content money
+
+scope TestVersions:
+  definition august_2000 equals (output of CarTaxAtDate with { -- tax_date: |2000-08-01| -- base: $100,000.00 }).tax
+  definition june_2001 equals (output of CarTaxAtDate with { -- tax_date: |2001-06-01| -- base: $100,000.00 }).tax
+  definition june_2002 equals (output of CarTaxAtDate with { -- tax_date: |2002-06-01| -- base: $100,000.00 }).tax
+```
+
+```catala
+#[test] declaration scope TestIncrease:
+  internal new_small content RoadVehicle
+  internal used_small content RoadVehicle
+  internal used_large content RoadVehicle
+  context output new_small_car content money
+  context output used_small_car content money
+  context output used_large_car content money
+  context output used_large_motorcycle content money
+
+scope TestIncrease:
+  definition new_small equals RoadVehicle { -- kind: Car -- sale_price: $60,000.00 -- customs_base: Absent -- customs_duty: $0.00 -- displacement: 1596 -- is_new: true }
+  definition used_small equals RoadVehicle { -- kind: Car -- sale_price: $60,000.00 -- customs_base: Absent -- customs_duty: $0.00 -- displacement: 1400 -- is_new: false }
+  definition used_large equals RoadVehicle { -- kind: Car -- sale_price: $60,000.00 -- customs_base: Absent -- customs_duty: $0.00 -- displacement: 2000 -- is_new: false }
+  definition new_small_car equals (output of RoadVehicleTax with { -- vehicle: new_small -- mission_exempt: false }).tax
+  definition used_small_car equals (output of RoadVehicleTax with { -- vehicle: used_small -- mission_exempt: false }).tax
+  definition used_large_car equals (output of RoadVehicleTax with { -- vehicle: used_large -- mission_exempt: false }).tax
+  definition used_large_motorcycle equals (output of RoadVehicleTax with { -- vehicle: RoadVehicle { -- kind: Motorcycle -- sale_price: $60,000.00 -- customs_base: Absent -- customs_duty: $0.00 -- displacement: 251 -- is_new: false } -- mission_exempt: false }).tax
+```
+
+```catala
+#[test] declaration scope TestVesselTax:
+  context output nine_m_no_cabin content money
+  context output nine_m_cabin content money
+  context output thirteen_m_no_cabin content money
+  context output twenty_m_cabin content money
+  context output seven_m_no_cabin_40_kw content money
+  context output seven_m_cabin_40_kw content money
+  context output seven_m_cabin_30_kw content money
+  context output seven_m_cabin_40_kw_fishing content money
+  context output eight_m_cabin_40_kw content money
+  context output twelve_m_no_cabin content money
+
+scope TestVesselTax:
+  definition nine_m_no_cabin equals (output of VesselTax with { -- vessel: Vessel { -- length_m: 9.0 -- has_cabin: false -- engine_power_kw: 0.0 -- commercial_fishing: false } }).tax
+  definition nine_m_cabin equals (output of VesselTax with { -- vessel: Vessel { -- length_m: 9.0 -- has_cabin: true -- engine_power_kw: 0.0 -- commercial_fishing: false } }).tax
+  definition thirteen_m_no_cabin equals (output of VesselTax with { -- vessel: Vessel { -- length_m: 13.0 -- has_cabin: false -- engine_power_kw: 0.0 -- commercial_fishing: false } }).tax
+  definition twenty_m_cabin equals (output of VesselTax with { -- vessel: Vessel { -- length_m: 20.0 -- has_cabin: true -- engine_power_kw: 0.0 -- commercial_fishing: false } }).tax
+  definition seven_m_no_cabin_40_kw equals (output of VesselTax with { -- vessel: Vessel { -- length_m: 7.0 -- has_cabin: false -- engine_power_kw: 40.0 -- commercial_fishing: false } }).tax
+  definition seven_m_cabin_40_kw equals (output of VesselTax with { -- vessel: Vessel { -- length_m: 7.0 -- has_cabin: true -- engine_power_kw: 40.0 -- commercial_fishing: false } }).tax
+  definition seven_m_cabin_30_kw equals (output of VesselTax with { -- vessel: Vessel { -- length_m: 7.0 -- has_cabin: true -- engine_power_kw: 30.0 -- commercial_fishing: false } }).tax
+  definition seven_m_cabin_40_kw_fishing equals (output of VesselTax with { -- vessel: Vessel { -- length_m: 7.0 -- has_cabin: true -- engine_power_kw: 40.0 -- commercial_fishing: true } }).tax
+  definition eight_m_cabin_40_kw equals (output of VesselTax with { -- vessel: Vessel { -- length_m: 8.0 -- has_cabin: true -- engine_power_kw: 40.0 -- commercial_fishing: false } }).tax
+  definition twelve_m_no_cabin equals (output of VesselTax with { -- vessel: Vessel { -- length_m: 12.0 -- has_cabin: false -- engine_power_kw: 0.0 -- commercial_fishing: false } }).tax
+```
+
+```catala
+#[test] declaration scope TestAircraftTax:
+  context output one_seat content money
+  context output four_seats content money
+  context output five_seats content money
+  context output twelve_seats content money
+  context output thirteen_seats content money
+  context output fifty_seats content money
+  context output fifty_one_seats content money
+
+scope TestAircraftTax:
+  definition one_seat equals (output of AircraftTax with { -- seats: 1 }).tax
+  definition four_seats equals (output of AircraftTax with { -- seats: 4 }).tax
+  definition five_seats equals (output of AircraftTax with { -- seats: 5 }).tax
+  definition twelve_seats equals (output of AircraftTax with { -- seats: 12 }).tax
+  definition thirteen_seats equals (output of AircraftTax with { -- seats: 13 }).tax
+  definition fifty_seats equals (output of AircraftTax with { -- seats: 50 }).tax
+  definition fifty_one_seats equals (output of AircraftTax with { -- seats: 51 }).tax
+```
+
+```catala
+#[test] declaration scope TestUsedVehicleTax:
+  context output ordinary content money
+  context output taxed_by_vat content money
+  context output first_order_successor content money
+  context output mission content money
+  context output estimated_value content money
+  context output odd_value content money
+
+scope TestUsedVehicleTax:
+  definition ordinary equals (output of UsedVehicleTax with { -- declared_market_value: $20,000.00 -- tax_office_estimate: Absent -- subject_to_vat: false -- first_order_successor: false -- mission_exempt: false }).tax
+  definition taxed_by_vat equals (output of UsedVehicleTax with { -- declared_market_value: $20,000.00 -- tax_office_estimate: Absent -- subject_to_vat: true -- first_order_successor: false -- mission_exempt: false }).tax
+  definition first_order_successor equals (output of UsedVehicleTax with { -- declared_market_value: $20,000.00 -- tax_office_estimate: Absent -- subject_to_vat: false -- first_order_successor: true -- mission_exempt: false }).tax
+  definition mission equals (output of UsedVehicleTax with { -- declared_market_value: $20,000.00 -- tax_office_estimate: Absent -- subject_to_vat: false -- first_order_successor: false -- mission_exempt: true }).tax
+  definition estimated_value equals (output of UsedVehicleTax with { -- declared_market_value: $10,000.00 -- tax_office_estimate: Present content $25,000.00 -- subject_to_vat: false -- first_order_successor: false -- mission_exempt: false }).tax
+  definition odd_value equals (output of UsedVehicleTax with { -- declared_market_value: $20,001.10 -- tax_office_estimate: Absent -- subject_to_vat: false -- first_order_successor: false -- mission_exempt: false }).tax
+```
+
+```catala
+#[test] declaration scope TestDeadlines:
+  context output on_time content UsedTradeDeadlines
+  context output late content UsedTradeDeadlines
+
+scope TestDeadlines:
+  definition on_time equals output of UsedTradeDeadlines with { -- purchase_date: |2002-12-02| -- report_date: |2002-12-10| -- payment_date: |2002-12-17| }
+  definition late equals output of UsedTradeDeadlines with { -- purchase_date: |2002-12-02| -- report_date: |2002-12-18| -- payment_date: |2002-12-20| }
+```
+
+```catala
+#[test] declaration scope TestFine:
+  context output base_20_000 content UsedTradeFine
+  context output base_1_000 content UsedTradeFine
+  context output base_2_500 content UsedTradeFine
+
+scope TestFine:
+  definition base_20_000 equals output of UsedTradeFine with { -- base: $20,000.00 }
+  definition base_1_000 equals output of UsedTradeFine with { -- base: $1,000.00 }
+  definition base_2_500 equals output of UsedTradeFine with { -- base: $2,500.00 }
+```

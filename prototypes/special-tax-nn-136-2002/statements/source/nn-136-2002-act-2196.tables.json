@@ -1,0 +1,209 @@
+{
+ "source": {
+  "url": "https://narodne-novine.nn.hr/eli/sluzbeni/2002/136/2196",
+  "fetched": "2026-12-08",
+  "bytes": 59422,
+  "sha256": "56001eac70c39832fba23e11be8436342a8b6645134a461bf24dc3d37ed1c9e2"
+ },
+ "rows": [
+  {
+   "stops": "center 65.0pt 225.0pt",
+   "cells": [
+    "Osnovica – prodajna cijena",
+    "Posebni porez"
+   ]
+  },
+  {
+   "stops": "center 65.0pt 158.8pt",
+   "cells": [
+    "preko",
+    "do"
+   ]
+  },
+  {
+   "stops": "center 36.0pt 117.0pt left 153.45pt",
+   "cells": [
+    "0",
+    "50.000,00",
+    "10%"
+   ]
+  },
+  {
+   "stops": "89.5pt center 99.0pt left 107.65pt",
+   "cells": [
+    "50.000,00",
+    "100.000,00",
+    "5.000,00+15% na iznos preko 50.000,00"
+   ]
+  },
+  {
+   "stops": "89.5pt center 99.0pt left 107.65pt",
+   "cells": [
+    "100.000,00",
+    "150.000,00",
+    "12.500,00+20% na iznos preko 100.000,00"
+   ]
+  },
+  {
+   "stops": "89.5pt center 99.0pt left 107.65pt",
+   "cells": [
+    "150.000,00",
+    "200.000,00",
+    "22.500,00+25% na iznos preko 150.000,00"
+   ]
+  },
+  {
+   "stops": "89.5pt center 99.0pt left 107.65pt",
+   "cells": [
+    "200.000,00",
+    "250.000,00",
+    "35.000,00+30% na iznos preko 200.000,00"
+   ]
+  },
+  {
+   "stops": "89.5pt center 99.0pt left 107.65pt",
+   "cells": [
+    "250.000,00",
+    "300.000,00",
+    "50.000,00+35% na iznos preko 250.000,00"
+   ]
+  },
+  {
+   "stops": "89.5pt center 99.0pt left 107.65pt",
+   "cells": [
+    "300.000,00",
+    "350.000,00",
+    "67.500,00+40% na iznos preko 300.000,00"
+   ]
+  },
+  {
+   "stops": "89.5pt center 99.0pt left 107.65pt",
+   "cells": [
+    "350.000,00",
+    "87.500,00+45% na iznos preko 350.000,00"
+   ]
+  },
+  {
+   "stops": "65.0pt 153.45pt",
+   "cells": [
+    "Dužina plovila u metrima",
+    "Posebni porez"
+   ]
+  },
+  {
+   "stops": "65.0pt 153.45pt",
+   "cells": [
+    "preko",
+    "do",
+    "u kunama"
+   ]
+  },
+  {
+   "stops": "65.0pt right 212.65pt",
+   "cells": [
+    "8",
+    "12",
+    "6.000,00"
+   ]
+  },
+  {
+   "stops": "65.0pt right 212.65pt",
+   "cells": [
+    "12",
+    "15",
+    "12.000,00"
+   ]
+  },
+  {
+   "stops": "65.0pt right 212.65pt",
+   "cells": [
+    "15",
+    "24.000,00"
+   ]
+  },
+  {
+   "stops": "65.0pt right 212.65pt",
+   "cells": [
+    "Dužina plovila u metrima",
+    "Posebni porez"
+   ]
+  },
+  {
+   "stops": "65.0pt right 212.65pt",
+   "cells": [
+    "preko",
+    "do",
+    "u kunama"
+   ]
+  },
+  {
+   "stops": "65.0pt right 212.65pt",
+   "cells": [
+    "8",
+    "12",
+    "15.000,00"
+   ]
+  },
+  {
+   "stops": "65.0pt right 212.65pt",
+   "cells": [
+    "12",
+    "15",
+    "45.000,00"
+   ]
+  },
+  {
+   "stops": "65.0pt right 212.65pt",
+   "cells": [
+    "15",
+    "90.000,00"
+   ]
+  },
+  {
+   "stops": "65.0pt right 212.65pt",
+   "cells": [
+    "Broj sjedala",
+    "Posebni porez"
+   ]
+  },
+  {
+   "stops": "65.0pt right 212.65pt",
+   "cells": [
+    "preko",
+    "do",
+    "u kunama"
+   ]
+  },
+  {
+   "stops": "65.0pt right 212.65pt",
+   "cells": [
+    "1",
+    "4",
+    "7.000,00"
+   ]
+  },
+  {
+   "stops": "65.0pt right 212.65pt",
+   "cells": [
+    "5",
+    "12",
+    "35.000,00"
+   ]
+  },
+  {
+   "stops": "65.0pt right 212.65pt",
+   "cells": [
+    "13",
+    "50",
+    "70.000,00"
+   ]
+  },
+  {
+   "stops": "65.0pt 153.45pt right 212.65pt",
+   "cells": [
+    "50",
+    "150.000,00"
+   ]
+  }
+ ]
+}

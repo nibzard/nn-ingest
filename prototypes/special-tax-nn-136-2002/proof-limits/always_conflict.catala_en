@@ -1,0 +1,18 @@
+# Two exceptions with the same label and no condition
+
+```catala
+## A conflict between two exceptions that both hold for every input.
+declaration scope T15ConflictAlways:
+  input base content money
+  output tax content money
+
+scope T15ConflictAlways:
+  label l
+  definition tax equals base
+
+  exception l
+  definition tax equals base * 2
+
+  exception l
+  definition tax equals base * 3
+```
