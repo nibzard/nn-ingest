@@ -42,7 +42,7 @@ Code makes interpretation explicit and testable. It does not make interpretation
 | Check without test input | The optional `proof` plugin finds gaps in simple scopes | Proofs cover all inputs |
 | Assertions | Checked only when the program runs | A theorem replaces an assertion |
 | Types for law | Money, percent, date, duration | None in core. The model uses integers with units |
-| Time | 0.12 s for 9 test scopes | 24 s for a full build |
+| Time | 0.1 s for 9 test scopes | 15 s to 24 s for a full build |
 | Setup | About 60 minutes without administrator access, plus 27 minutes for `proof` | Already installed on this machine. Not measured |
 | Weakest point | `typecheck` reports no gap. `proof` skips called scopes, assertions, and durations in months | Each claim needs a statement that a person writes by hand |
 
@@ -267,11 +267,11 @@ Both models make these choices. A heading or a comment in the file marks each on
 
 ### Verified findings: Catala 1.3.2
 
-- The literate file keeps the law text next to the code. The main file has 602 lines: 290 code lines, 68 lines of law text, and tables.
+- The literate file keeps the law text next to the code. The main file has 602 lines: 290 code lines without comments, 68 lines of law text, and 46 lines of tables. The rest is headings, comments, and blank lines.
 - Default logic with exceptions fits the text. One scope selects the table by date with an exception and an exception of that exception.
 - Money, percent, date, and duration types are built in.
-- `catala typecheck` takes 0.05 s. It reports no gap and no conflict that depends on the input.
-- `catala interpret -W` takes 0.12 s for 9 test scopes. It stops at a gap, a conflict, or a failed assertion. The error shows the file line and the heading of the law.
+- `catala typecheck` takes 0.03 s to 0.05 s. It reports no gap and no conflict that depends on the input.
+- `catala interpret -W` takes 0.09 s to 0.12 s for 9 test scopes. It stops at a gap, a conflict, or a failed assertion. The error shows the file line and the heading of the law.
 - `clerk test` runs all `#[test]` scopes. The 9 scopes pass on the interpret, Python, C, and OCaml backends. Java was not tested. The C backend needs the header file `gmp.h`.
 - `clerk` is installed with Catala 1.3.2. Run it from a directory inside the repository. Under `/tmp` it loaded an unrelated `.catala_en` file from a sibling directory and stopped with "Conflicting module name Date_en".
 - A `clerk` test passes when the scope evaluates without an error. It does not compare values with expected values in this setup.
@@ -295,7 +295,7 @@ Both models make these choices. A heading or a comment in the file marks each on
 
 ### Verified findings: Lean 4.36.0
 
-- The model has 344 lines: 24 definitions and 30 theorems. A full build from clean takes 24 s.
+- The model has 344 lines: 24 definitions and 30 theorems. A full build from clean took 24 s. A fresh clone of the repository built in 15 s on the same day.
 - `simp only`, then `repeat' split`, then `omega` proves the properties of each table. The same pattern of three tactics closes 14 of the 30 theorems. `decide` closes 9 more.
 - `#print axioms` shows that 21 theorems use only `propext`, `Classical.choice`, and `Quot.sound`. The other 9 use no axiom.
 - Universal results that a test cannot give:
@@ -344,7 +344,8 @@ cd ../lean && lake build && lake exe main
 ```
 
 - `clerk` creates a `_build/` directory at the root of the Git repository. `--build-dir` puts it elsewhere. `.gitignore` does not list `_build/`.
-- A second run on 2026-12-08 from the repository gave the same output as the files in `prototypes/special-tax-nn-136-2002/logs/`. The only new file is `catala-proof-limits.log`. `proof-limits/run.sh` generates it.
+- A second run on 2026-12-08, also from a fresh clone of commit `ebe6644`, gave the same output as the files in `prototypes/special-tax-nn-136-2002/logs/`. The 9 test scopes pass on the interpret, Python, OCaml, and C backends.
+- `catala-proof-limits.log` is newer than the other logs. `proof-limits/run.sh` generates it.
 - `proof-limits/limits.catala_en` includes the main Catala file. Each small scope holds one known defect. The log shows whether the proof plugin reports each defect. The last part of the log shows the result of the interpreter for the same scopes.
 - From the root of the repository, `uv run python3 -I prototypes/scripts/verify_quotes.py TEXTS.parquet CATALA_FILE...` checks the law text of the Catala files against the dataset. The script reads the Parquet file, so it needs the Python environment of the project.
 - From the same directory, `python3 -I prototypes/scripts/compare_outputs.py CATALA_MAIN.log CATALA_DEFECTS.log LEAN_MAIN.log` compares the outputs of the two models.
