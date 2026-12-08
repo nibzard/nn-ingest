@@ -16,7 +16,7 @@ Notes for `nn-ingest`. Add one dated section for each work session. Put the newe
 4. Each statement of the test act takes the form of a typed record, with numbers or without. This holds for one act of 50 statements. Nobody has measured the corpus.
 5. A record is not code that runs. Only 13 of the 50 records give a value that a program can compute from this Act and its corrigendum alone.
 6. The number of statements that need an interpretive choice depends on the reader: 3 to 10 of 50. The readers agree on the readings. They differ on the counting rule.
-7. Formalization is a good way to read a few acts with care. It is not a pipeline for the whole corpus. About 630 acts contain a schedule of amounts. This count is a rough lower bound.
+7. Formalization is a good way to read a few acts with care. It is not a pipeline for the whole corpus. About 630 acts with a law title contain a schedule of amounts. These are 331 laws, 28 consolidated texts, and 268 amendment laws. With the regulations, rulebooks, and orders, the count is 952. Both counts are rough lower bounds.
 
 ### Three levels of code
 
