@@ -1,0 +1,20 @@
+points: 635 {'SweepCars': 187, 'SweepVessels': 200, 'SweepAircraft': 8, 'SweepVehicles': 48, 'SweepUsed': 120, 'SweepNew': 72}
+=== l4 run sweep.l4 ===
+exit 0
+evaluations: 635
+diagnostics that are not results: 0
+
+=== catala interpret -W sweep.catala_en ===
+exit 0
+
+=== compare ===
+SweepCars        points:  187   same value:  187
+SweepVessels     points:  200   same value:  200
+SweepAircraft    points:    8   same value:    8
+SweepVehicles    points:   48   same value:   48
+SweepUsed        points:  120   same value:  120
+SweepNew         points:   72   same value:   72
+points with the same value in Catala and in L4: 635 of 635
+values of Catala outside the grid: 0 | values of L4 outside the grid: 0
+differences: 0
+exit 0

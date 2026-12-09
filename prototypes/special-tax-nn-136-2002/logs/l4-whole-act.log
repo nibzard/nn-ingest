@@ -1,0 +1,288 @@
+=== l4 version ===
+1.6.113 (main, 96cbcca, 2026-12-02)
+exit 0
+
+=== l4 check GeneralTaxActStub.l4 ===
+ok: true
+diagnostics: 0
+exit 0
+
+=== l4 check CustomsActStub.l4 ===
+ok: true
+diagnostics: 0
+exit 0
+
+=== l4 check cijeli_zakon.l4 ===
+ok: true
+diagnostics: 0
+exit 0
+
+=== l4 check uredba_ministra.l4 ===
+ok: true
+diagnostics: 0
+exit 0
+
+=== l4 check sam_zakon.l4 ===
+ok: true
+diagnostics: 0
+exit 0
+
+=== l4 check l4-facts.l4 ===
+ok: true
+diagnostics: 0
+exit 0
+
+=== l4 run cijeli_zakon.l4 (the test cases of the Act) ===
+ok: true
+TestData.sources = LIST "NN 139/1997", "NN 105/1999", "NN 55/2000", "NN 127/2000", "NN 107/2001"
+TestData.maker.basis = "Article 59 of the Rules of Procedure"
+TestData.maker.maker = "Legislative Committee"
+TestData.maker.adopted_on = DATE OF 14, 11, 2002
+TestScopeOfTheAct.imported_without_sale = TRUE
+TestScopeOfTheAct.produced_not_sold = FALSE
+TestScopeOfTheAct.produced_and_sold = TRUE
+TestScopeOfTheAct.not_a_defined_kind = FALSE
+TestData.revenue = "the state budget"
+TestKinds.none = FALSE
+TestKinds.only_a_vessel = TRUE
+TestDefinitions.car_nine_seats = TRUE
+TestDefinitions.car_ten_seats = FALSE
+TestDefinitions.van_for_goods = FALSE
+TestDefinitions.two_wheels = TRUE
+TestDefinitions.three_wheels_light = TRUE
+TestDefinitions.three_wheels_heavy = FALSE
+TestDefinitions.four_wheels = FALSE
+TestDefinitions.sailing_boat = TRUE
+TestDefinitions.fishing_boat = FALSE
+TestDefinitions.private_plane = TRUE
+TestDefinitions.airliner = FALSE
+TestNewVehicle.never_driven = TRUE
+TestNewVehicle.used = FALSE
+TestNewVehicle.used_within_12_months = TRUE
+TestNewVehicle.used_after_12_months = FALSE
+TestScopeOfTheAct.used_trade = TRUE
+TestScopeOfTheAct.used_trade_with_vat = FALSE
+TestTaxpayers.on_import.first = Importer
+TestTaxpayers.on_import.second = Producer
+TestTaxpayers.on_used_trade.first = Buyer
+TestTaxpayers.on_used_trade.second = Acquirer
+TestEstimatePower.by_tax_administration = 10000
+TestEstimatePower.by_customs_office = 20000
+TestEstimatePower.realistic_value = 20000
+TestEstimatePower.main_model_any_actor.base = 10000
+TestEstimatePower.main_model_any_actor.tax = 500
+TestPowerWithoutEstimate.no_estimate = The model refuses to answer: the power applies and the Tax Administration gave no estimate
+TestPowerWithoutEstimate.no_estimate.reason = assertion satisfied
+TestCarTax.base_40_000 = 4000
+TestCarTax.base_60_000 = 6500
+TestCarTax.base_100_000 = 12500
+TestCarTax.base_125_000 = 17500
+TestCarTax.base_250_000 = 50000
+TestCarTax.base_350_000 = 87500
+TestCarTax.base_500_000 = 155000
+TestCarTax.no_row_for_a_base_of_zero = assertion satisfied
+TestVersions.august_2000 = 2000
+TestVersions.june_2001 = 7500
+TestVersions.june_2002 = 12500
+TestVersions.no_text_before_june_2000 = assertion satisfied
+TestVersions.no_row_for_a_base_of_zero_in_june_2000 = assertion satisfied
+TestVersions.no_row_for_a_base_of_zero_in_december_2000 = assertion satisfied
+TestRoadTaxBase.domestic = 60000
+TestRoadTaxBase.imported = 45000
+TestIncrease.new_small_car = 6500
+TestIncrease.used_small_car = 9750
+TestIncrease.used_large_car = 13000
+TestIncrease.used_large_motorcycle = 13000
+TestIncrease.used_large_car_of_a_mission = 0
+TestVesselTax.nine_m_no_cabin = 6000
+TestVesselTax.nine_m_cabin = 15000
+TestVesselTax.thirteen_m_no_cabin = 18000
+TestVesselTax.thirteen_m_cabin = 60000
+TestVesselTax.twenty_m_cabin = 150000
+TestVesselTax.seven_m_no_cabin_40_kw = 6000
+TestVesselTax.seven_m_cabin_40_kw = 15000
+TestVesselTax.seven_m_cabin_30_kw = 0
+TestVesselTax.seven_m_cabin_40_kw_fishing = 0
+TestVesselTax.eight_m_cabin_40_kw = 15000
+TestVesselTax.twelve_m_no_cabin = 6000
+TestAircraftTax.one_seat = 7000
+TestAircraftTax.no_row_for_zero_seats = assertion satisfied
+TestAircraftTax.four_seats = 7000
+TestAircraftTax.five_seats = 70000
+TestAircraftTax.twelve_seats = 70000
+TestAircraftTax.thirteen_seats = 140000
+TestAircraftTax.fifty_seats = 140000
+TestAircraftTax.fifty_one_seats = 300000
+TestUsedVehicleTax.ordinary = 1000
+TestUsedVehicleTax.taxed_by_vat = 0
+TestUsedVehicleTax.first_order_successor = 0
+TestUsedVehicleTax.mission = 0
+TestUsedVehicleTax.estimated_value = 1250
+TestUsedVehicleTax.odd_value = 1000.055
+TestMissionExemption.both = TRUE
+TestMissionExemption.no_reciprocity = FALSE
+TestRefund.producer_with_proofs.has_right = TRUE
+TestRefund.producer_with_proofs.refund = 7000
+TestRefund.producer_without_proof.has_right = FALSE
+TestRefund.producer_without_proof.refund = 0
+TestRefund.buyer.has_right = FALSE
+TestRefund.buyer.refund = 0
+TestRefundRule.producer_with_proofs = FULFILLED
+TestRefundRule.producer_without_proof = PARTY Producer MAY `claim refund` proof PROVIDED exported AND proof AND `payment from abroad was lawful` HENCE FULFILLED
+TestProduction.liability_on_import = DATE OF 5, 12, 2002
+TestProduction.liability_of_producer = DATE OF 7, 12, 2002
+TestDeadlines.on_time.liability_date = DATE OF 2, 12, 2002
+TestDeadlines.on_time.report_deadline = DATE OF 17, 12, 2002
+TestDeadlines.on_time.report_on_time = TRUE
+TestDeadlines.late.liability_date = DATE OF 2, 12, 2002
+TestDeadlines.late.report_deadline = DATE OF 17, 12, 2002
+TestDeadlines.late.report_on_time = FALSE
+TestDutyActor.buyer = TRUE
+TestDutyActor.customs_office = FALSE
+TestReportRule.on_time = FULFILLED
+TestReportRule.late = DEONTIC BREACHED: BREACH BY Buyer BECAUSE "the liability is reported late"
+TestReportRule.no_report = DEONTIC BREACHED: BREACH BY Buyer BECAUSE "the liability is reported late"
+TestReportRule.other_party = DEONTIC BREACHED: BREACH BY Buyer BECAUSE "the liability is reported late"
+TestCompetence.collects_import = CustomsOffice
+TestCompetence.collects_domestic = TaxOfficeBranch
+TestCompetence.customs_office_may_collect_import = TRUE
+TestCompetence.customs_office_may_collect_domestic = FALSE
+TestCompetence.tax_office_branch_may_collect_domestic = TRUE
+TestProduction.paid_on_time.payment_deadline = DATE OF 1, 1, 2003
+TestProduction.paid_on_time.payment_on_time = TRUE
+TestProduction.paid_late.payment_deadline = DATE OF 1, 1, 2003
+TestProduction.paid_late.payment_on_time = FALSE
+TestDeadlines.on_time.payment_deadline = DATE OF 17, 12, 2002
+TestDeadlines.on_time.payment_on_time = TRUE
+TestDeadlines.late.payment_deadline = DATE OF 17, 12, 2002
+TestDeadlines.late.payment_on_time = FALSE
+TestDutyActor.without_proof = FALSE
+TestDutyActor.with_proof = TRUE
+TestCollectRule.customs_office_on_import = FULFILLED
+TestCollectRule.customs_office_in_the_used_trade = PARTY CustomsOffice MAY `calculate and collect tax` tax_kind PROVIDED tax_kind HENCE FULFILLED
+TestCollectRule.tax_office_branch_in_the_used_trade = FULFILLED
+TestRegisterRule.without_proof = DEONTIC BREACHED: BREACH BY RegistrationOffice BECAUSE "registered without proof of paid tax"
+TestRegisterRule.with_proof = PARTY RegistrationOffice MUST NOT `register vehicle` proof PROVIDED NOT proof HENCE FULFILLED LEST BREACH BY RegistrationOffice BECAUSE "registered without proof of paid tax"
+TestBuyerPaysRule.on_time = FULFILLED
+TestBuyerPaysRule.late = DEONTIC BREACHED: BREACH BY Buyer BECAUSE "the tax is paid late"
+TestCompetence.supervises_import = CustomsAdministration
+TestCompetence.supervises_domestic = TaxAdministration
+TestReference.domestic_trade = DATE OF 1, 1, 2003
+TestReference.imported_and_cleared = DATE OF 31, 1, 2003
+TestApplicableLaw.domestic_trade = GeneralTaxAct
+TestApplicableLaw.imported_and_cleared = CustomsAct
+TestDelegation.minister_on_application = TRUE
+TestDelegation.minister_on_other_subject = FALSE
+TestDelegation.tax_administration_on_application = FALSE
+TestPowerRule.minister_on_application = FULFILLED
+TestPowerRule.minister_on_other_subject = PARTY MinisterOfFinance MAY `adopt regulation` subject PROVIDED subject EQUALS `application of this Act` HENCE FULFILLED
+TestPowerRule.tax_administration_on_application = PARTY MinisterOfFinance MAY `adopt regulation` subject PROVIDED subject EQUALS `application of this Act` HENCE FULFILLED
+TestProducerOffence.pays_late = TRUE
+TestProducerOffence.pays_properly = FALSE
+TestProducerOffence.not_a_producer = FALSE
+TestProducerFine.no_offence.fine_from = 500
+TestProducerFine.no_offence.fine_to = 50000
+TestProducerFine.no_offence.fine_in_range = TRUE
+TestProducerFine.fine_in_range.fine_from = 500
+TestProducerFine.fine_in_range.fine_to = 50000
+TestProducerFine.fine_in_range.fine_in_range = TRUE
+TestProducerFine.fine_too_low.fine_from = 500
+TestProducerFine.fine_too_low.fine_to = 50000
+TestProducerFine.fine_too_low.fine_in_range = FALSE
+TestBuyerOffence.did_not_report = TRUE
+TestBuyerOffence.pays_on_time = FALSE
+TestBuyerOffence.fine_in_range.fine_from = 500
+TestBuyerOffence.fine_in_range.fine_to = 4000
+TestBuyerOffence.fine_in_range.fine_in_range = TRUE
+TestBuyerOffence.fine_too_high.fine_from = 500
+TestBuyerOffence.fine_too_high.fine_to = 4000
+TestBuyerOffence.fine_too_high.fine_in_range = FALSE
+TestBuyerOffence.empty_range.fine_from = 500
+TestBuyerOffence.empty_range.fine_to = 200
+TestBuyerOffence.empty_range.fine_in_range = FALSE
+TestFine.base_20_000.fine_from = 500
+TestFine.base_20_000.fine_to = 4000
+TestFine.base_1_000.fine_from = 500
+TestFine.base_1_000.fine_to = 200
+TestFine.base_2_500.fine_from = 500
+TestFine.base_2_500.fine_to = 500
+TestBuyerFineRule.in_range = FULFILLED
+TestBuyerFineRule.too_low = PARTY Buyer MUST `pay fine` amount PROVIDED amount AT LEAST `fine of a buyer from` AND amount AT MOST (`fine of a buyer to` OF base) HENCE FULFILLED
+TestRepeal.before = TRUE
+TestRepeal.on_the_day = FALSE
+TestRepeal.after = FALSE
+evaluations: 177
+diagnostics that are not results: 7
+448:1-448:62 Warn eval/refused | The model refuses to answer: the power applies and the Tax Administration gave no estimate
+450:1-450:144 Info eval/assertion-passed | assertion satisfied
+544:1-544:110 Info eval/assertion-passed | assertion satisfied
+555:1-555:117 Info eval/assertion-passed | assertion satisfied
+558:1-558:127 Info eval/assertion-passed | assertion satisfied
+560:1-560:135 Info eval/assertion-passed | assertion satisfied
+749:1-749:111 Info eval/assertion-passed | assertion satisfied
+exit 0
+
+=== l4 run uredba_ministra.l4 (the Act with a regulation) ===
+ok: true
+TestRegulation.bank_transfer = TRUE
+TestRegulation.postal_order = FALSE
+TestPowerLink.minister = TRUE
+TestPowerLink.other_maker = FALSE
+TestPowerLink.other_subject = FALSE
+TestPowerLink.other_maker_refused = The model refuses to answer: the regulation acts outside the power of Art. 12
+TestPowerLink.other_maker_refused.reason = assertion satisfied
+TestPowerLink.other_content = TRUE
+TestProducerPaysRule.paid_in_time = FULFILLED
+TestProducerPaysRule.paid_in_a_wrong_way = PARTY Producer MUST `pay fine` amount PROVIDED amount AT LEAST 500 AND amount AT MOST 50000 HENCE FULFILLED LEST BREACH BY Producer BECAUSE "no fine from 500,00 to 50.000,00 kuna is paid"
+TestProducerPaysRule.not_paid = PARTY Producer MUST `pay fine` amount PROVIDED amount AT LEAST 500 AND amount AT MOST 50000 HENCE FULFILLED LEST BREACH BY Producer BECAUSE "no fine from 500,00 to 50.000,00 kuna is paid"
+TestProducerPaysRule.late_then_a_fine = FULFILLED
+TestProducerPaysRule.late_then_a_fine_out_of_the_range = PARTY Producer MUST `pay fine` amount PROVIDED amount AT LEAST 500 AND amount AT MOST 50000 HENCE FULFILLED LEST BREACH BY Producer BECAUSE "no fine from 500,00 to 50.000,00 kuna is paid"
+TestProducerPaysRule.paid_on_the_last_day = FULFILLED
+TestProducerPaysRule.paid_one_day_late = PARTY Producer MUST `pay fine` amount PROVIDED amount AT LEAST 500 AND amount AT MOST 50000 HENCE FULFILLED LEST BREACH BY Producer BECAUSE "no fine from 500,00 to 50.000,00 kuna is paid"
+TestProducerPaysRule.late_then_the_lowest_fine = FULFILLED
+TestProducerPaysRule.late_then_the_highest_fine = FULFILLED
+TestProducerPaysRule.late_then_a_fine_below_the_range = PARTY Producer MUST `pay fine` amount PROVIDED amount AT LEAST 500 AND amount AT MOST 50000 HENCE FULFILLED LEST BREACH BY Producer BECAUSE "no fine from 500,00 to 50.000,00 kuna is paid"
+TestProducerPaysRule.late_then_a_fine_over_the_range = PARTY Producer MUST `pay fine` amount PROVIDED amount AT LEAST 500 AND amount AT MOST 50000 HENCE FULFILLED LEST BREACH BY Producer BECAUSE "no fine from 500,00 to 50.000,00 kuna is paid"
+evaluations: 19
+diagnostics that are not results: 2
+54:1-54:85 Warn eval/refused | The model refuses to answer: the regulation acts outside the power of Art. 12
+56:1-56:154 Info eval/assertion-passed | assertion satisfied
+exit 0
+
+=== l4 run sam_zakon.l4 (the Act alone: the prescribed way of payment) ===
+ok: false
+TestDelegatedDetail.postal_order = ERROR: evaluation exception: The value `the regulation on the prescribed way` reached a CONSIDER that has no branch for it. Add a WHEN branch for this case, or a catch-all OTHERWISE branch. The typechecker's exhaustiveness warning lists all missing branches.
+TestDelegatedDetail.bank_transfer = ERROR: evaluation exception: The value `the regulation on the prescribed way` reached a CONSIDER that has no branch for it. Add a WHEN branch for this case, or a catch-all OTHERWISE branch. The typechecker's exhaustiveness warning lists all missing branches.
+TestProducerPaysRule.in_the_act_alone = ERROR: evaluation exception: The value `the regulation on the prescribed way` reached a CONSIDER that has no branch for it. Add a WHEN branch for this case, or a catch-all OTHERWISE branch. The typechecker's exhaustiveness warning lists all missing branches.
+evaluations: 3
+diagnostics that are not results: 3
+11:1-11:82 Erro eval/non-exhaustive-patterns | The value `the regulation on the prescribed way` reached a CONSIDER that has no branch for it. Add a WHEN branch for this case, or a catch-all OTHERWISE branch. The typechecker's exhaustiveness warning lists all missing branches.
+14:1-14:83 Erro eval/non-exhaustive-patterns | The value `the regulation on the prescribed way` reached a CONSIDER that has no branch for it. Add a WHEN branch for this case, or a catch-all OTHERWISE branch. The typechecker's exhaustiveness warning lists all missing branches.
+17:1-18:78 Erro eval/non-exhaustive-patterns | The value `the regulation on the prescribed way` reached a CONSIDER that has no branch for it. Add a WHEN branch for this case, or a catch-all OTHERWISE branch. The typechecker's exhaustiveness warning lists all missing branches.
+exit 1
+
+=== l4 run l4-facts.l4 (the facts of L4 that the model depends on) ===
+ok: true
+TestNot.chain = TRUE
+TestNot.comparison_in_parentheses = TRUE
+TestNot.not_and_comparison_in_parentheses = FALSE
+TestNot.not_and_comparison_in_two_parentheses = FALSE
+TestNot.chain_with_or = FALSE
+TestNot.chain_with_or_in_parentheses = FALSE
+TestNot.last_operand = TRUE
+TestNumbers.tenths = 0.3
+TestNumbers.tenths_equal = TRUE
+TestNumbers.tenths_again = 0.8
+TestNumbers.third = 0.3333333333333333
+TestNumbers.third_times_three = 1
+TestNumbers.third_is_not_the_printed_digits = FALSE
+TestNumbers.product_of_two_big_numbers = 152415787532388367501905199875019052100
+TestNumbers.above_the_exact_range_of_a_double = 9007199254740993
+TestDates.february_29_of_a_common_year = DATE OF 1, 3, 2001
+TestDates.april_31 = DATE OF 1, 5, 2001
+TestDates.day_zero = DATE OF 31, 12, 2000
+TestDates.month_zero = DATE OF 1, 1, 2001
+evaluations: 19
+diagnostics that are not results: 0
+exit 0
+

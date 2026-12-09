@@ -1,0 +1,1478 @@
+-- Cijeli zakon kao kod: svaka izjava Zakona, u L4 (NN 136/2002, broj 2196).
+-- Test of 2026-12-09 with L4 1.6.113 (l4-ide-build-113).
+-- Each block names the statements of the Act that it holds ("-- art9.p3.s1"), quotes them, and holds the code.
+-- A fact of a case that a person must find is an input of a function.
+-- `verify_quotes.py --coverage` checks that each statement of the Act is quoted in the block of its name.
+-- `run-l4.sh` writes the log in ../logs/l4-whole-act.log. `check_log.py` compares that log with the same
+-- expected values as for the Catala log. The test cases have the names of the Catala cases.
+-- The numbers of the tables of Art. 6 (1) items 2 and 3 are from the corrigendum NN 44/2003, as in the Catala model.
+-- L4 numbers are exact fractions. The Act gives no rule to round to a lipa, so this file does not round.
+-- `uredba_ministra.l4` adds a regulation to this Act. `sam_zakon.l4` shows what the Act alone cannot answer.
+
+IMPORT daydate
+IMPORT GeneralTaxActStub
+IMPORT CustomsActStub
+
+§ `Vrste podataka`
+
+-- The parties that the Act names. A taxpayer and an authority are values of one type.
+-- "RegistrationOffice" is not in the Act. Art. 9 (4) names no actor, and a rule in L4 needs a party.
+DECLARE Party IS ONE OF
+  Producer
+  Importer
+  Buyer
+  Acquirer
+  CustomsOffice
+  CustomsAdministration
+  TaxOfficeBranch
+  TaxAdministration
+  MinisterOfFinance
+  RegistrationOffice
+
+-- Art. 12. The subject of a regulation.
+DECLARE Subject IS ONE OF
+  `application of this Act`
+  `something else`
+
+-- Art. 13 (1) says "in the prescribed way". Art. 12 gives the power to prescribe it.
+-- The three values are examples. `uredba_ministra.l4` holds a regulation on them.
+DECLARE PaymentMethod IS ONE OF
+  BankTransfer
+  CashAtTheCounter
+  PostalOrder
+
+-- Art. 11. The other laws that the Act refers to.
+DECLARE Law IS ONE OF
+  GeneralTaxAct
+  CustomsAct
+
+-- Art. 3 (1), items 1 and 3. A car or a motorcycle.
+DECLARE RoadVehicleKind IS ONE OF
+  Car
+  Motorcycle
+
+-- Art. 3 (1), item 2, and Art. 5 (1), item 1. The facts of a car or of a motorcycle that the tax needs.
+DECLARE RoadVehicle HAS
+  kind IS A RoadVehicleKind
+  `sale price` IS A NUMBER
+  `customs base` IS A MAYBE NUMBER
+  `customs duty` IS A NUMBER
+  displacement IS A NUMBER
+  `counts as new` IS A BOOLEAN
+
+-- Art. 5 (1), item 2, and Art. 6 (3). The facts of a vessel that the tax needs.
+DECLARE Vessel HAS
+  `length in m` IS A NUMBER
+  `has cabin` IS A BOOLEAN
+  `engine power in kW` IS A NUMBER
+  `commercial fishing` IS A BOOLEAN
+
+-- Art. 12. A regulation: who adopted it, its subject, and its rules.
+DECLARE Regulation HAS
+  `adopted by` IS A Party
+  subject IS A Subject
+  `is a prescribed way` IS A FUNCTION FROM PaymentMethod TO BOOLEAN
+
+-- What a party can do. A field after HAS is a value that the action carries.
+DECLARE Action IS ONE OF
+  `report tax liability`
+  `calculate and collect tax` HAS `tax on import or production` IS A BOOLEAN
+  `register vehicle` HAS `proof of paid tax` IS A BOOLEAN
+  `adopt regulation` HAS subject IS A Subject
+  `pay special tax` HAS way IS A PaymentMethod
+  `pay fine` HAS amount IS A NUMBER
+  `claim refund` HAS `proof of export` IS A BOOLEAN
+
+§ `Preambul`
+
+-- preamble.adoption
+-- Na temelju članka 59. Poslovnika Hrvatskoga sabora, Odbor za zakonodavstvo Hrvatskog sabora na 89.
+-- sjednici održanoj 14. studenoga 2002. godine, utvrdio je pročišćeni tekst Zakona o posebnim porezima
+-- na osobne automobile, ostala motorna vozila, plovila i zrakoplove.
+-- The first statement tells who made the consolidated text, on what basis, and when. It gives three constants.
+-- L4 has a type for text, so a constant can be a text.
+@ref NN 136/2002, preamble, paragraph 1
+GIVETH A STRING
+`basis of the text` MEANS "Article 59 of the Rules of Procedure"
+
+GIVETH A STRING
+`maker of the text` MEANS "Legislative Committee"
+
+GIVETH A DATE
+`date of the text` MEANS Date 14 11 2002
+
+-- preamble.includes
+-- Pročišćeni tekst Zakona o posebnim porezima na osobne automobile, ostala motorna vozila, plovila i
+-- zrakoplove obuhvaća Zakon o posebnim porezima na osobne automobile, ostala motorna vozila, plovila i
+-- zrakoplove (»Narodne novine«, br. 139/97.) te njegove izmjene i dopune objavljene u »Narodnim
+-- novinama« br. 105/99., 55/00., 127/00. i 107/01. u kojima je naznačeno vrijeme njihova stupanja na
+-- snagu.
+-- The second statement lists the texts that the consolidated text is made of. It gives one constant.
+@ref NN 136/2002, preamble, paragraph 2
+GIVETH A LIST OF STRING
+`source texts` MEANS LIST "NN 139/1997", "NN 105/1999", "NN 55/2000", "NN 127/2000", "NN 107/2001"
+
+-- Test (TestData)
+-- TestData.sources
+#EVAL `source texts`
+-- TestData.maker.basis
+#EVAL `basis of the text`
+-- TestData.maker.maker
+#EVAL `maker of the text`
+-- TestData.maker.adopted_on
+#EVAL `date of the text`
+
+§ `Članak 1.`
+
+-- Paragraphs (2) and (3) are held by `taxed on used trade` at Art. 3 (2).
+
+-- art1.p1
+-- Ovim se Zakonom uređuje plaćanje posebnog poreza na određene osobne automobile, ostala motorna
+-- vozila, plovila i zrakoplove koji se uvoze ili proizvode i prodaju u Republici Hrvatskoj.
+-- A statement of scope is a function of four facts. "Određene" (certain) names no kind.
+-- Whether the object is of a kind that Art. 3 (1) defines is a finding, so it is an input.
+-- Reading of "se uvoze ili proizvode i prodaju": an import is taxable without a sale (Art. 8 (1)).
+@ref NN 136/2002, Art. 1 (1)
+GIVEN `of a defined kind` IS A BOOLEAN,
+      imported IS A BOOLEAN,
+      `produced in Croatia` IS A BOOLEAN,
+      `sold in Croatia` IS A BOOLEAN
+GIVETH A BOOLEAN
+`taxed on import or production` `of a defined kind` imported `produced in Croatia` `sold in Croatia` MEANS
+    `of a defined kind` AND (imported OR (`produced in Croatia` AND `sold in Croatia`))
+
+-- Test (TestScopeOfTheAct)
+-- TestScopeOfTheAct.imported_without_sale
+#EVAL `taxed on import or production` TRUE TRUE FALSE FALSE
+-- TestScopeOfTheAct.produced_not_sold
+#EVAL `taxed on import or production` TRUE FALSE TRUE FALSE
+-- TestScopeOfTheAct.produced_and_sold
+#EVAL `taxed on import or production` TRUE FALSE TRUE TRUE
+-- TestScopeOfTheAct.not_a_defined_kind
+#EVAL `taxed on import or production` FALSE TRUE FALSE FALSE
+
+§ `Članak 2.`
+
+-- art2
+-- Posebni porezi iz članka 1. ovoga Zakona prihodi su državnog proračuna.
+-- A constant: the taxes are revenue of the state budget. It gives no function.
+@ref NN 136/2002, Art. 2
+GIVETH A STRING
+`budget of the taxes` MEANS "the state budget"
+
+-- Test (TestData)
+-- TestData.revenue
+#EVAL `budget of the taxes`
+
+§ `Članak 3.`
+
+-- art3.p1
+-- Predmet oporezivanja su određeni osobni automobili, ostala motorna vozila, plovila i zrakoplovi koji
+-- se uvoze ili proizvode i prodaju u Republici Hrvatskoj, a u smislu ovoga Zakona pojedini izrazi
+-- imaju sljedeća značenja:
+-- The sentence names the object of the tax and opens the definitions. "Određeni" (certain) names no kind.
+-- An object is of a defined kind when one of the four definitions of this paragraph holds for it.
+@ref NN 136/2002, Art. 3 (1)
+GIVEN car IS A BOOLEAN,
+      motorcycle IS A BOOLEAN,
+      vessel IS A BOOLEAN,
+      aircraft IS A BOOLEAN
+GIVETH A BOOLEAN
+`is of a defined kind` car motorcycle vessel aircraft MEANS
+    car OR motorcycle OR vessel OR aircraft
+
+-- Test (L4 only, the Catala model has no case for it)
+-- TestKinds.none
+#EVAL `is of a defined kind` FALSE FALSE FALSE FALSE
+-- TestKinds.only_a_vessel
+#EVAL `is of a defined kind` FALSE FALSE TRUE FALSE
+
+-- art3.p1.i1
+-- 1. osobni automobil – motorno vozilo namijenjeno prvenstveno za prijevoz putnika s najviše 9 sjedala
+-- (uračunano sjedalo vozača), koje može biti izvedeno i tako da ima pojačanu prohodnost ili kao
+-- »kombi-vozilo« kojemu se obaranjem ili vađenjem sjedala povećava prostor za utovar stvari, a
+-- izvedeno je iz koroserije osobnog automobila,
+-- A definition is a function, and a finding is one of its inputs.
+-- "Namijenjeno prvenstveno za prijevoz putnika" (intended mainly for the transport of passengers) is a finding.
+-- The sentence also admits a design with more cargo space that comes from the body of a car. That adds no condition.
+@ref NN 136/2002, Art. 3 (1) item 1
+GIVEN `mainly for passengers` IS A BOOLEAN,
+      seats IS A NUMBER
+GIVETH A BOOLEAN
+`is a car` `mainly for passengers` seats MEANS
+    `mainly for passengers` AND seats AT MOST 9
+
+-- art3.p1.i2.s1
+-- 2. novim osobnim automobilom i motociklom smatra se osobni automobil i motocikl koji nije bio
+-- registriran i korišten.
+-- art3.p1.i2.s2
+-- Pod registracijom se razumijeva godišnja registracija.
+-- art3.p1.i2.s3
+-- Novim osobnim automobilom i motociklom, razumijeva se i osobni automobil i motocikl kojem od dana
+-- prve nabave novog osobnog automobila i motocikla od proizvođača ili trgovca do dana uvoza u
+-- Republiku Hrvatsku nije proteklo više od 12 mjeseci, neovisno je li u tom razdoblju bio registriran
+-- ili korišten,
+-- Three statements, one function. Sentence 1 is the rule. Sentence 3 is an exception to sentence 1.
+-- Sentence 2 gives the meaning of one input: "ever registered" means that there was an annual registration.
+-- The condition is written without NOT: in L4 1.6.113, NOT takes the whole expression to its right, so
+-- "NOT a AND NOT b" means "NOT (a AND NOT b)".
+@ref NN 136/2002, Art. 3 (1) item 2
+GIVEN `ever registered` IS A BOOLEAN @desc There was an annual registration,
+      `ever used` IS A BOOLEAN,
+      `first purchase date` IS A DATE,
+      `import date` IS A DATE
+GIVETH A BOOLEAN
+`qualifies as new` `ever registered` `ever used` `first purchase date` `import date` MEANS
+    BRANCH
+      IF `ever registered` OR `ever used` THEN `import date` AT MOST `add months` `first purchase date` 12
+      OTHERWISE TRUE
+
+-- art3.p1.i3
+-- 3. motocikl – motorno vozilo s dva kotača, s bočnom prikolicom i bez nje, i motorno vozilo na tri
+-- kotača ako njegova masa nije veća od 400 kg,
+-- The wheels of the vehicle itself are counted. A sidecar adds none.
+@ref NN 136/2002, Art. 3 (1) item 3
+GIVEN wheels IS A NUMBER,
+      `mass in kg` IS A NUMBER
+GIVETH A BOOLEAN
+`is a motorcycle` wheels `mass in kg` MEANS
+    IF wheels EQUALS 2
+    THEN TRUE
+    ELSE IF wheels EQUALS 3
+         THEN `mass in kg` AT MOST 400
+         ELSE FALSE
+
+-- art3.p1.i4
+-- 4. plovilo – brod ili brodica (jahta) i čamac unutarnje plovidbe koje služi razonodi, športu ili
+-- rekreaciji,
+-- "Služi razonodi, športu ili rekreaciji" (serves leisure, sport, or recreation) is a finding.
+-- A boat of inland navigation is a "brod" (boat) here.
+@ref NN 136/2002, Art. 3 (1) item 4
+GIVEN boat IS A BOOLEAN,
+      `for leisure, sport, or recreation` IS A BOOLEAN
+GIVETH A BOOLEAN
+`is a vessel` boat `for leisure, sport, or recreation` MEANS
+    boat AND `for leisure, sport, or recreation`
+
+-- art3.p1.i5
+-- 5. zrakoplov – svaka naprava koja se može održavati u atmosferi zbog reakcije zraka, osim reakcije
+-- zraka što se odbija od površine zemlje, koja služi za privatne svrhe.
+-- "Služi za privatne svrhe" (serves private purposes) is a finding.
+@ref NN 136/2002, Art. 3 (1) item 5
+GIVEN `stays in air by reaction of air` IS A BOOLEAN,
+      `for private purposes` IS A BOOLEAN
+GIVETH A BOOLEAN
+`is an aircraft` `stays in air by reaction of air` `for private purposes` MEANS
+    `stays in air by reaction of air` AND `for private purposes`
+
+-- Test (TestDefinitions)
+-- TestDefinitions.car_nine_seats
+#EVAL `is a car` TRUE 9
+-- TestDefinitions.car_ten_seats
+#EVAL `is a car` TRUE 10
+-- TestDefinitions.van_for_goods
+#EVAL `is a car` FALSE 2
+-- TestDefinitions.two_wheels
+#EVAL `is a motorcycle` 2 200
+-- TestDefinitions.three_wheels_light
+#EVAL `is a motorcycle` 3 400
+-- TestDefinitions.three_wheels_heavy
+#EVAL `is a motorcycle` 3 401
+-- TestDefinitions.four_wheels
+#EVAL `is a motorcycle` 4 200
+-- TestDefinitions.sailing_boat
+#EVAL `is a vessel` TRUE TRUE
+-- TestDefinitions.fishing_boat
+#EVAL `is a vessel` TRUE FALSE
+-- TestDefinitions.private_plane
+#EVAL `is an aircraft` TRUE TRUE
+-- TestDefinitions.airliner
+#EVAL `is an aircraft` TRUE FALSE
+
+-- Test (TestNewVehicle)
+-- TestNewVehicle.never_driven
+#EVAL `qualifies as new` FALSE FALSE (Date 10 1 2001) (Date 10 1 2003)
+-- TestNewVehicle.used
+#EVAL `qualifies as new` TRUE TRUE (Date 10 1 2000) (Date 10 1 2003)
+-- TestNewVehicle.used_within_12_months
+#EVAL `qualifies as new` TRUE TRUE (Date 1 3 2002) (Date 1 3 2003)
+-- TestNewVehicle.used_after_12_months
+#EVAL `qualifies as new` TRUE TRUE (Date 1 3 2002) (Date 2 3 2003)
+
+-- art3.p2
+-- Predmet oporezivanja je promet ili drugi način stjecanja upotrebljavanih osobnih automobila, ostalih
+-- motornih vozila, plovila i zrakoplova iz članka 1. stavka 2. ovoga Zakona.
+-- art1.p2
+-- Ovim se Zakonom uređuje i plaćanje posebnog poreza na promet upotrebljavanih osobnih automobila,
+-- ostalih motornih vozila, plovila i zrakoplova koje kupuju ili stječu pravne ili fizičke osobe.
+-- art1.p3
+-- Promet upotrebljavanih osobnih automobila, ostalih motornih vozila, plovila i zrakoplova iz stavka
+-- 2. ovoga članka oporezuje se po ovom Zakonu, ako se taj promet ili stjecanje ne oporezuju porezom na
+-- dodanu vrijednost prema posebnim propisima.
+-- Three statements, one function. The trade in used objects is a taxable object.
+-- It is taxed, unless the value added tax applies to that trade or acquisition.
+-- Every buyer is a legal or a physical person, so that clause of Art. 1 (2) excludes nothing.
+@ref NN 136/2002, Art. 3 (2), Art. 1 (2), Art. 1 (3)
+GIVEN `of a defined kind` IS A BOOLEAN,
+      used IS A BOOLEAN,
+      `subject to value added tax` IS A BOOLEAN
+GIVETH A BOOLEAN
+`taxed on used trade` `of a defined kind` used `subject to value added tax` MEANS
+    `of a defined kind` AND used UNLESS `subject to value added tax`
+
+-- Test (TestScopeOfTheAct)
+-- TestScopeOfTheAct.used_trade
+#EVAL `taxed on used trade` TRUE TRUE FALSE
+-- TestScopeOfTheAct.used_trade_with_vat
+#EVAL `taxed on used trade` TRUE TRUE TRUE
+
+§ `Članak 4.`
+
+-- art4.p1
+-- Porezni obveznik posebnih poreza iz članka 1. stavka 1. ovoga Zakona je uvoznik ili proizvođač.
+-- art4.p2
+-- Porezni obveznik posebnih poreza iz članka 1. stavka 2. ovoga Zakona je kupac ili stjecatelj.
+-- Who pays is a function of the kind of tax. Each paragraph names two candidates.
+-- L4 has no form for a status such as "taxpayer", so each paragraph gives a function that names a party.
+@ref NN 136/2002, Art. 4 (1)
+GIVEN `tax on import or production` IS A BOOLEAN
+GIVETH A Party
+`first taxpayer` `tax on import or production` MEANS
+    IF `tax on import or production`
+    THEN Importer
+    ELSE Buyer
+
+@ref NN 136/2002, Art. 4 (2)
+GIVEN `tax on import or production` IS A BOOLEAN
+GIVETH A Party
+`second taxpayer` `tax on import or production` MEANS
+    IF `tax on import or production`
+    THEN Producer
+    ELSE Acquirer
+
+-- Test (TestTaxpayers)
+-- TestTaxpayers.on_import.first
+#EVAL `first taxpayer` TRUE
+-- TestTaxpayers.on_import.second
+#EVAL `second taxpayer` TRUE
+-- TestTaxpayers.on_used_trade.first
+#EVAL `first taxpayer` FALSE
+-- TestTaxpayers.on_used_trade.second
+#EVAL `second taxpayer` FALSE
+
+§ `Članak 5.`
+
+-- art5.p1.i1
+-- Porezna osnovica posebnog poreza je: 1. prodajna cijena osobnog automobila i motocikla.
+-- art5.p1.price
+-- Prodajna cijena, u smislu ovoga Zakona, je cijena bez poreza na dodanu vrijednost, a pri uvozu
+-- porezna osnovica je carinska osnovica uvećana za iznos carine,
+-- The base of the tax on a car or a motorcycle is its sale price without the value added tax.
+-- On import, the base is the customs base increased by the duty.
+-- The file takes the sale price without that tax as a fact of the case.
+@ref NN 136/2002, Art. 5 (1) item 1
+GIVEN vehicle IS A RoadVehicle
+GIVETH A NUMBER
+`road tax base` vehicle MEANS
+    CONSIDER vehicle's `customs base`
+    WHEN NOTHING THEN vehicle's `sale price`
+    WHEN JUST customs_base THEN customs_base PLUS vehicle's `customs duty`
+
+-- art5.p1.i2
+-- 2. plovilo ovisno o dužini mjereno u metrima i zrakoplov ovisno o broju sjedala.
+-- The base for a vessel is its length in meters, and for an aircraft its number of seats.
+-- `vessel tax` and `aircraft tax` at Art. 6 compute the tax from that base.
+@ref NN 136/2002, Art. 5 (1) item 2
+GIVEN vessel IS A Vessel
+GIVETH A NUMBER
+`vessel tax base` vessel MEANS vessel's `length in m`
+
+-- art5.p2.s1
+-- Porezna osnovica posebnog poreza na promet upotrebljavanih osobnih automobila, ostalih motornih
+-- vozila, plovila i zrakoplova je tržišna vrijednost u trenutku nastanka porezne obveze.
+-- art5.p2.s2
+-- Tržišna vrijednost utvrđuje se na temelju isprava o stjecanju.
+-- The base of the tax on a used vehicle is its market value at the time of the liability.
+-- Sentence 2 gives the source of that value: a person reads it from the documents of acquisition.
+-- The rate is in Art. 6 (4). The exemptions are in Art. 7.
+@ref NN 136/2002, Art. 5 (2)
+GIVEN `declared market value` IS A NUMBER @desc A person reads this value from the documents of acquisition,
+      estimate IS A MAYBE NUMBER
+GIVETH A NUMBER
+`base on a used vehicle` `declared market value` estimate MEANS
+    CONSIDER estimate
+    WHEN NOTHING THEN `declared market value`
+    WHEN JUST estimate_value THEN estimate_value
+
+-- art5.p3
+-- Porezna uprava provjerava tržišnu vrijednost iskazanu u ispravama o stjecanju, pa ako utvrdi da ona
+-- nije realno iskazana poreznu osnovicu utvrđuje na temelju procjene.
+-- The power. The estimate replaces the declared value only when two things hold:
+-- the Tax Administration checks the value, and it finds that the value is not realistically stated.
+-- Whether the value is realistic is a finding, so it is an input.
+-- When the power applies, the Tax Administration must give an estimate. The Act gives no base without
+-- an estimate, so the function refuses to answer then.
+@ref NN 136/2002, Art. 5 (3)
+GIVEN actor IS A Party,
+      `value not realistically stated` IS A BOOLEAN
+GIVETH A BOOLEAN
+`power to estimate applies` actor `value not realistically stated` MEANS
+    actor EQUALS TaxAdministration AND `value not realistically stated`
+
+GIVEN actor IS A Party,
+      `declared market value` IS A NUMBER,
+      estimate IS A MAYBE NUMBER,
+      `value not realistically stated` IS A BOOLEAN
+GIVETH A NUMBER
+`base by estimate` actor `declared market value` estimate `value not realistically stated` MEANS
+    IF NOT `power to estimate applies` actor `value not realistically stated`
+    THEN `declared market value`
+    ELSE CONSIDER estimate
+         WHEN JUST estimate_value THEN estimate_value
+         WHEN NOTHING THEN REFUSE "the power applies and the Tax Administration gave no estimate"
+
+-- Test (TestEstimatePower)
+-- TestEstimatePower.by_tax_administration
+#EVAL `base by estimate` TaxAdministration 20000 (JUST 10000) TRUE
+-- TestEstimatePower.by_customs_office
+#EVAL `base by estimate` CustomsOffice 20000 (JUST 10000) TRUE
+-- TestEstimatePower.realistic_value
+#EVAL `base by estimate` TaxAdministration 20000 (JUST 10000) FALSE
+-- TestEstimatePower.main_model_any_actor.base
+#EVAL `base on a used vehicle` 20000 (JUST 10000)
+-- TestEstimatePower.main_model_any_actor.tax
+#EVAL `tax on a used vehicle` 20000 (JUST 10000) FALSE FALSE FALSE
+
+-- Test (TestPowerWithoutEstimate). In L4 the function refuses, and the run goes on.
+-- TestPowerWithoutEstimate.no_estimate
+#EVAL `base by estimate` TaxAdministration 20000 NOTHING TRUE
+-- TestPowerWithoutEstimate.no_estimate.reason
+#ASSERT REFUSED `base by estimate` TaxAdministration 20000 NOTHING TRUE BECAUSE "the power applies and the Tax Administration gave no estimate"
+
+§ `Članak 6.`
+
+-- art6.p1.i1
+-- Posebni porez plaća se na: 1. osobne automobile i motocikle
+--   Osnovica – prodajna cijena  Posebni porez
+--   preko  do
+--   0  50.000,00  10%
+--   50.000,00  100.000,00  5.000,00+15% na iznos preko 50.000,00
+--   100.000,00  150.000,00  12.500,00+20% na iznos preko 100.000,00
+--   150.000,00  200.000,00  22.500,00+25% na iznos preko 150.000,00
+--   200.000,00  250.000,00  35.000,00+30% na iznos preko 200.000,00
+--   250.000,00  300.000,00  50.000,00+35% na iznos preko 250.000,00
+--   300.000,00  350.000,00  67.500,00+40% na iznos preko 300.000,00
+--   350.000,00  87.500,00+45% na iznos preko 350.000,00
+-- The table as printed. "Preko" reads as "strictly over". The last row has no upper limit.
+-- The table applies from 1 January 2002. `car tax at date` below selects the text by the date.
+@ref NN 136/2002, Art. 6 (1) item 1
+GIVEN base IS A NUMBER
+GIVETH A NUMBER
+`car tax` base MEANS
+    BRANCH
+      IF base AT MOST 0 THEN REFUSE "no row of the table of Art. 6 (1) item 1 applies to a base of 0 or less"
+      IF base AT MOST 50_000 THEN base TIMES 10%
+      IF base AT MOST 100_000 THEN 5_000 PLUS ((base MINUS 50_000) TIMES 15%)
+      IF base AT MOST 150_000 THEN 12_500 PLUS ((base MINUS 100_000) TIMES 20%)
+      IF base AT MOST 200_000 THEN 22_500 PLUS ((base MINUS 150_000) TIMES 25%)
+      IF base AT MOST 250_000 THEN 35_000 PLUS ((base MINUS 200_000) TIMES 30%)
+      IF base AT MOST 300_000 THEN 50_000 PLUS ((base MINUS 250_000) TIMES 35%)
+      IF base AT MOST 350_000 THEN 67_500 PLUS ((base MINUS 300_000) TIMES 40%)
+      OTHERWISE 87_500 PLUS ((base MINUS 350_000) TIMES 45%)
+
+-- The same table in the text of June 2000 (NN 55/00) and in the text of December 2000 (NN 127/00).
+-- Those two texts are not statements of this Act. They are here so that `car tax at date` can select one.
+@ref NN 55/2000, Art. 3
+GIVEN base IS A NUMBER
+GIVETH A NUMBER
+`car tax of the text of June 2000` base MEANS
+    BRANCH
+      IF base AT MOST 0 THEN REFUSE "no row of the table of June 2000 applies to a base of 0 or less"
+      IF base AT MOST 60_000 THEN 0
+      IF base AT MOST 100_000 THEN (base MINUS 60_000) TIMES 5%
+      IF base AT MOST 140_000 THEN 2_000 PLUS ((base MINUS 100_000) TIMES 10%)
+      IF base AT MOST 180_000 THEN 6_000 PLUS ((base MINUS 140_000) TIMES 15%)
+      IF base AT MOST 220_000 THEN 12_000 PLUS ((base MINUS 180_000) TIMES 20%)
+      IF base AT MOST 260_000 THEN 20_000 PLUS ((base MINUS 220_000) TIMES 25%)
+      IF base AT MOST 300_000 THEN 30_000 PLUS ((base MINUS 260_000) TIMES 30%)
+      OTHERWISE 42_000 PLUS ((base MINUS 300_000) TIMES 35%)
+
+@ref NN 127/2000, Art. 2
+GIVEN base IS A NUMBER
+GIVETH A NUMBER
+`car tax of the text of December 2000` base MEANS
+    BRANCH
+      IF base AT MOST 0 THEN REFUSE "no row of the table of December 2000 applies to a base of 0 or less"
+      IF base AT MOST 50_000 THEN base TIMES 5%
+      IF base AT MOST 100_000 THEN 2_500 PLUS ((base MINUS 50_000) TIMES 10%)
+      IF base AT MOST 150_000 THEN 7_500 PLUS ((base MINUS 100_000) TIMES 15%)
+      IF base AT MOST 200_000 THEN 15_000 PLUS ((base MINUS 150_000) TIMES 20%)
+      IF base AT MOST 250_000 THEN 25_000 PLUS ((base MINUS 200_000) TIMES 25%)
+      IF base AT MOST 300_000 THEN 37_500 PLUS ((base MINUS 250_000) TIMES 30%)
+      IF base AT MOST 350_000 THEN 52_500 PLUS ((base MINUS 300_000) TIMES 35%)
+      OTHERWISE 70_000 PLUS ((base MINUS 350_000) TIMES 40%)
+
+-- The table that applies on a date. The text of 2002 is the rule. An earlier text applies before the date
+-- on which the later text started to apply.
+GIVEN date IS A DATE,
+      base IS A NUMBER
+GIVETH A NUMBER
+`car tax at date` date base MEANS
+    BRANCH
+      IF date LESS THAN Date 1 6 2000 THEN REFUSE "no table of this Act applies before 1 June 2000"
+      IF date LESS THAN Date 1 1 2001 THEN `car tax of the text of June 2000` base
+      IF date LESS THAN Date 1 1 2002 THEN `car tax of the text of December 2000` base
+      OTHERWISE `car tax` base
+
+-- Test (TestCarTax)
+-- TestCarTax.base_40_000
+#EVAL `car tax` 40_000
+-- TestCarTax.base_60_000
+#EVAL `car tax` 60_000
+-- TestCarTax.base_100_000
+#EVAL `car tax` 100_000
+-- TestCarTax.base_125_000
+#EVAL `car tax` 125_000
+-- TestCarTax.base_250_000
+#EVAL `car tax` 250_000
+-- TestCarTax.base_350_000
+#EVAL `car tax` 350_000
+-- TestCarTax.base_500_000
+#EVAL `car tax` 500_000
+-- Art. 6 (1) item 1: each row starts "over" a limit, so a base of 0 has no row. In L4 the function refuses.
+-- TestCarTax.no_row_for_a_base_of_zero
+#ASSERT REFUSED `car tax` 0 BECAUSE "no row of the table of Art. 6 (1) item 1 applies to a base of 0 or less"
+
+-- Test (TestVersions)
+-- TestVersions.august_2000
+#EVAL `car tax at date` (Date 1 8 2000) 100_000
+-- TestVersions.june_2001
+#EVAL `car tax at date` (Date 1 6 2001) 100_000
+-- TestVersions.june_2002
+#EVAL `car tax at date` (Date 1 6 2002) 100_000
+-- The text of June 2000 is the first one. In L4 the function refuses a date before it, and the run goes on.
+-- TestVersions.no_text_before_june_2000
+#ASSERT REFUSED `car tax at date` (Date 31 5 2000) 100_000 BECAUSE "no table of this Act applies before 1 June 2000"
+-- The two earlier tables also start "over" 0. In L4 each function refuses a base of 0.
+-- TestVersions.no_row_for_a_base_of_zero_in_june_2000
+#ASSERT REFUSED `car tax of the text of June 2000` 0 BECAUSE "no row of the table of June 2000 applies to a base of 0 or less"
+-- TestVersions.no_row_for_a_base_of_zero_in_december_2000
+#ASSERT REFUSED `car tax of the text of December 2000` 0 BECAUSE "no row of the table of December 2000 applies to a base of 0 or less"
+
+-- Test data for the tests of the tax on a vehicle: the sale price is 60.000,00 kuna, with no customs base.
+GIVETH A RoadVehicle
+`the new small car` MEANS
+    RoadVehicle WITH kind IS Car, `sale price` IS 60_000, `customs base` IS NOTHING, `customs duty` IS 0, displacement IS 1596, `counts as new` IS TRUE
+
+GIVETH A RoadVehicle
+`the used small car` MEANS
+    RoadVehicle WITH kind IS Car, `sale price` IS 60_000, `customs base` IS NOTHING, `customs duty` IS 0, displacement IS 1400, `counts as new` IS FALSE
+
+GIVETH A RoadVehicle
+`the used large car` MEANS
+    RoadVehicle WITH kind IS Car, `sale price` IS 60_000, `customs base` IS NOTHING, `customs duty` IS 0, displacement IS 2000, `counts as new` IS FALSE
+
+GIVETH A RoadVehicle
+`the used large motorcycle` MEANS
+    RoadVehicle WITH kind IS Motorcycle, `sale price` IS 60_000, `customs base` IS NOTHING, `customs duty` IS 0, displacement IS 251, `counts as new` IS FALSE
+
+GIVETH A RoadVehicle
+`the imported car` MEANS
+    RoadVehicle WITH kind IS Car, `sale price` IS 60_000, `customs base` IS JUST 40_000, `customs duty` IS 5_000, displacement IS 1400, `counts as new` IS TRUE
+
+-- Test (L4 only, the Catala model has no case for the base)
+-- TestRoadTaxBase.domestic
+#EVAL `road tax base` `the used small car`
+-- TestRoadTaxBase.imported
+#EVAL `road tax base` `the imported car`
+
+-- art6.p2
+-- Posebni porez iz stavka 1. točke 1. ovoga članka na osobne automobile i motocikle koji se ne
+-- smatraju novim u smislu članka 3. stavka 1. točke 2. ovoga Zakona povećava se za pedeset posto
+-- (50%), a za osobne automobile obujma cilindra preko 1600 cm3 i motocikle obujma cilindra preko 250
+-- cm3 za sto posto (100%).
+-- The tax of the table goes up by half for a vehicle that is not new. It goes up by the whole for such a
+-- vehicle with a large engine: over 1600 cm3 for a car, over 250 cm3 for a motorcycle.
+-- Art. 7 (1) exempts a diplomatic or consular mission.
+@ref NN 136/2002, Art. 6 (2)
+GIVEN vehicle IS A RoadVehicle
+GIVETH A BOOLEAN
+`has a large engine` vehicle MEANS
+    IF vehicle's kind EQUALS Car
+    THEN vehicle's displacement GREATER THAN 1600
+    ELSE vehicle's displacement GREATER THAN 250
+
+GIVEN vehicle IS A RoadVehicle,
+      `mission exempt` IS A BOOLEAN
+GIVETH A NUMBER
+`road vehicle tax` vehicle `mission exempt` MEANS
+    BRANCH
+      IF `mission exempt` THEN 0
+      IF vehicle's `counts as new` THEN `car tax` (`road tax base` vehicle)
+      IF `has a large engine` vehicle THEN `car tax` (`road tax base` vehicle) TIMES (100% PLUS 100%)
+      OTHERWISE `car tax` (`road tax base` vehicle) TIMES (100% PLUS 50%)
+
+-- Test (TestIncrease)
+-- TestIncrease.new_small_car
+#EVAL `road vehicle tax` `the new small car` FALSE
+-- TestIncrease.used_small_car
+#EVAL `road vehicle tax` `the used small car` FALSE
+-- TestIncrease.used_large_car
+#EVAL `road vehicle tax` `the used large car` FALSE
+-- TestIncrease.used_large_motorcycle
+#EVAL `road vehicle tax` `the used large motorcycle` FALSE
+-- TestIncrease.used_large_car_of_a_mission
+#EVAL `road vehicle tax` `the used large car` TRUE
+
+-- art6.p1.i2.1
+-- 2. plovilo 2.1. bez kabine
+--   Dužina plovila u metrima  Posebni porez
+--   preko  do  u kunama
+--   8  12  6.000,00
+--   12  15  12.000,00
+--   15  24.000,00
+-- art6.p1.i2.2
+-- 2.2. s kabinom
+--   Dužina plovila u metrima  Posebni porez
+--   preko  do  u kunama
+--   8  12  15.000,00
+--   12  15  45.000,00
+--   15  90.000,00
+-- art6.p3.i1
+-- Posebni porez plaća se: 1. na plovila bez kabine dužine do osam metara sa snagom motora preko 35
+-- kilovata (kW) 6.000,00 kuna, ako ne služe za gospodarski ribolov,
+-- art6.p3.i2
+-- 2. na plovila s kabinom dužine do osam metara sa snagom motora preko 35 kilovata (kW) 15.000,00
+-- kuna, ako ne služe za gospodarski ribolov.
+-- Four statements, one table. Items 2.1 and 2.2 of paragraph 1 give the tax for a vessel over 8 meters,
+-- without and with a cabin. Paragraph 3 gives the tax for a vessel up to 8 meters with an engine over 35 kW.
+-- The consolidated text of 2002 prints 12.000,00, 24.000,00, 45.000,00 and 90.000,00 kuna for the rows over
+-- 12 and over 15 meters. The corrigendum NN 44/2003 replaces them by the numbers below.
+-- A vessel up to 8 meters with an engine of 35 kW or less has no row, so the tax is 0. The Act does not
+-- state that. It follows from "plaća se na" (the tax is paid on), a list.
+@ref NN 136/2002, Art. 6 (1) item 2, Art. 6 (3)
+GIVEN vessel IS A Vessel
+GIVETH A NUMBER
+`vessel tax over 8 m` vessel MEANS
+    BRANCH
+      IF vessel's `has cabin` AND `vessel tax base` vessel AT MOST 12 THEN 15_000
+      IF vessel's `has cabin` AND `vessel tax base` vessel AT MOST 15 THEN 60_000
+      IF vessel's `has cabin` THEN 150_000
+      IF `vessel tax base` vessel AT MOST 12 THEN 6_000
+      IF `vessel tax base` vessel AT MOST 15 THEN 18_000
+      OTHERWISE 48_000
+
+GIVEN vessel IS A Vessel
+GIVETH A NUMBER
+`vessel tax` vessel MEANS
+    BRANCH
+      IF `vessel tax base` vessel GREATER THAN 8 THEN `vessel tax over 8 m` vessel
+      IF (vessel's `engine power in kW` GREATER THAN 35) AND NOT vessel's `commercial fishing`
+      THEN IF vessel's `has cabin` THEN 15_000 ELSE 6_000
+      OTHERWISE 0
+
+-- Test data for the tests of the tax on a vessel.
+GIVETH A Vessel
+`vessel 9 m, no cabin` MEANS Vessel WITH `length in m` IS 9, `has cabin` IS FALSE, `engine power in kW` IS 0, `commercial fishing` IS FALSE
+GIVETH A Vessel
+`vessel 9 m, cabin` MEANS Vessel WITH `length in m` IS 9, `has cabin` IS TRUE, `engine power in kW` IS 0, `commercial fishing` IS FALSE
+GIVETH A Vessel
+`vessel 13 m, no cabin` MEANS Vessel WITH `length in m` IS 13, `has cabin` IS FALSE, `engine power in kW` IS 0, `commercial fishing` IS FALSE
+GIVETH A Vessel
+`vessel 13 m, cabin` MEANS Vessel WITH `length in m` IS 13, `has cabin` IS TRUE, `engine power in kW` IS 0, `commercial fishing` IS FALSE
+GIVETH A Vessel
+`vessel 20 m, cabin` MEANS Vessel WITH `length in m` IS 20, `has cabin` IS TRUE, `engine power in kW` IS 0, `commercial fishing` IS FALSE
+GIVETH A Vessel
+`vessel 7 m, no cabin, 40 kW` MEANS Vessel WITH `length in m` IS 7, `has cabin` IS FALSE, `engine power in kW` IS 40, `commercial fishing` IS FALSE
+GIVETH A Vessel
+`vessel 7 m, cabin, 40 kW` MEANS Vessel WITH `length in m` IS 7, `has cabin` IS TRUE, `engine power in kW` IS 40, `commercial fishing` IS FALSE
+GIVETH A Vessel
+`vessel 7 m, cabin, 30 kW` MEANS Vessel WITH `length in m` IS 7, `has cabin` IS TRUE, `engine power in kW` IS 30, `commercial fishing` IS FALSE
+GIVETH A Vessel
+`vessel 7 m, cabin, 40 kW, fishing` MEANS Vessel WITH `length in m` IS 7, `has cabin` IS TRUE, `engine power in kW` IS 40, `commercial fishing` IS TRUE
+GIVETH A Vessel
+`vessel 8 m, cabin, 40 kW` MEANS Vessel WITH `length in m` IS 8, `has cabin` IS TRUE, `engine power in kW` IS 40, `commercial fishing` IS FALSE
+GIVETH A Vessel
+`vessel 12 m, no cabin` MEANS Vessel WITH `length in m` IS 12, `has cabin` IS FALSE, `engine power in kW` IS 0, `commercial fishing` IS FALSE
+
+-- Test (TestVesselTax)
+-- TestVesselTax.nine_m_no_cabin
+#EVAL `vessel tax` `vessel 9 m, no cabin`
+-- TestVesselTax.nine_m_cabin
+#EVAL `vessel tax` `vessel 9 m, cabin`
+-- TestVesselTax.thirteen_m_no_cabin
+#EVAL `vessel tax` `vessel 13 m, no cabin`
+-- TestVesselTax.thirteen_m_cabin
+#EVAL `vessel tax` `vessel 13 m, cabin`
+-- TestVesselTax.twenty_m_cabin
+#EVAL `vessel tax` `vessel 20 m, cabin`
+-- TestVesselTax.seven_m_no_cabin_40_kw
+#EVAL `vessel tax` `vessel 7 m, no cabin, 40 kW`
+-- TestVesselTax.seven_m_cabin_40_kw
+#EVAL `vessel tax` `vessel 7 m, cabin, 40 kW`
+-- TestVesselTax.seven_m_cabin_30_kw
+#EVAL `vessel tax` `vessel 7 m, cabin, 30 kW`
+-- TestVesselTax.seven_m_cabin_40_kw_fishing
+#EVAL `vessel tax` `vessel 7 m, cabin, 40 kW, fishing`
+-- TestVesselTax.eight_m_cabin_40_kw
+#EVAL `vessel tax` `vessel 8 m, cabin, 40 kW`
+-- TestVesselTax.twelve_m_no_cabin
+#EVAL `vessel tax` `vessel 12 m, no cabin`
+
+-- art6.p1.i3
+-- 3. zrakoplov
+--   Broj sjedala  Posebni porez
+--   preko  do  u kunama
+--   1  4  7.000,00
+--   5  12  35.000,00
+--   13  50  70.000,00
+--   50  150.000,00
+-- The base is the number of seats (Art. 5 (1), item 2).
+-- The consolidated text of 2002 prints 35.000,00, 70.000,00 and 150.000,00 kuna for the rows from 5 seats,
+-- from 13 seats and over 50 seats. The corrigendum NN 44/2003 replaces them by the numbers below.
+@ref NN 136/2002, Art. 6 (1) item 3
+GIVEN seats IS A NUMBER
+GIVETH A NUMBER
+`aircraft tax` seats MEANS
+    BRANCH
+      IF seats AT MOST 0 THEN REFUSE "no row of the table of Art. 6 (1) item 3 applies to 0 seats or less"
+      IF seats AT MOST 4 THEN 7_000
+      IF seats AT MOST 12 THEN 70_000
+      IF seats AT MOST 50 THEN 140_000
+      OTHERWISE 300_000
+
+-- Test (TestAircraftTax)
+-- TestAircraftTax.one_seat
+#EVAL `aircraft tax` 1
+-- Art. 6 (1) item 3: the table starts "over" 0 seats. In L4 the function refuses.
+-- TestAircraftTax.no_row_for_zero_seats
+#ASSERT REFUSED `aircraft tax` 0 BECAUSE "no row of the table of Art. 6 (1) item 3 applies to 0 seats or less"
+-- TestAircraftTax.four_seats
+#EVAL `aircraft tax` 4
+-- TestAircraftTax.five_seats
+#EVAL `aircraft tax` 5
+-- TestAircraftTax.twelve_seats
+#EVAL `aircraft tax` 12
+-- TestAircraftTax.thirteen_seats
+#EVAL `aircraft tax` 13
+-- TestAircraftTax.fifty_seats
+#EVAL `aircraft tax` 50
+-- TestAircraftTax.fifty_one_seats
+#EVAL `aircraft tax` 51
+
+-- art6.p4
+-- Posebni porez na promet upotrebljavanih osobnih automobila, ostalih motornih vozila, plovila i
+-- zrakoplova plaća se po stopi od pet posto (5%).
+-- art7.p2
+-- Posebni porez na promet iz članka 1. stavka 2. ovoga Zakona ne plaća daroprimatelj koji je u odnosu
+-- prema darovatelju u prvom nasljednom redu i nasljednik koji je u odnosu prema ostavitelju u prvom
+-- nasljednom redu.
+-- Two statements, one function. The rate on a used vehicle is five percent of its base (Art. 5 (2)).
+-- The tax is 0 in three cases: the value added tax applies (Art. 1 (3)), the acquirer is a donee or an heir of
+-- the first order (Art. 7 (2)), or the buyer is a mission (Art. 7 (1), the input `mission exempt`).
+@ref NN 136/2002, Art. 6 (4), Art. 7 (2)
+GIVEN `declared market value` IS A NUMBER @desc A person reads this value from the documents of acquisition,
+      estimate IS A MAYBE NUMBER,
+      `subject to value added tax` IS A BOOLEAN,
+      `first order successor` IS A BOOLEAN @desc The acquirer is a donee or an heir in the first order,
+      `mission exempt` IS A BOOLEAN
+GIVETH A NUMBER
+`tax on a used vehicle` `declared market value` estimate `subject to value added tax` `first order successor` `mission exempt` MEANS
+    BRANCH
+      IF `subject to value added tax` THEN 0
+      IF `first order successor` THEN 0
+      IF `mission exempt` THEN 0
+      OTHERWISE `base on a used vehicle` `declared market value` estimate TIMES 5%
+
+-- Test (TestUsedVehicleTax)
+-- TestUsedVehicleTax.ordinary
+#EVAL `tax on a used vehicle` 20000 NOTHING FALSE FALSE FALSE
+-- TestUsedVehicleTax.taxed_by_vat
+#EVAL `tax on a used vehicle` 20000 NOTHING TRUE FALSE FALSE
+-- TestUsedVehicleTax.first_order_successor
+#EVAL `tax on a used vehicle` 20000 NOTHING FALSE TRUE FALSE
+-- TestUsedVehicleTax.mission
+#EVAL `tax on a used vehicle` 20000 NOTHING FALSE FALSE TRUE
+-- TestUsedVehicleTax.estimated_value
+#EVAL `tax on a used vehicle` 10000 (JUST 25000) FALSE FALSE FALSE
+-- TestUsedVehicleTax.odd_value
+#EVAL `tax on a used vehicle` 20001.10 NOTHING FALSE FALSE FALSE
+
+§ `Članak 7.`
+
+-- art7.p1
+-- Posebne poreze ne plaćaju diplomatska i konzularna predstavništva na osnovi uzajamnosti.
+-- A diplomatic or consular mission does not pay the taxes, on the basis of reciprocity.
+-- "Uzajamnost" (reciprocity) is a fact that comes from outside this Act, so it is an input.
+@ref NN 136/2002, Art. 7 (1)
+GIVEN `diplomatic or consular mission` IS A BOOLEAN,
+      `on the basis of reciprocity` IS A BOOLEAN
+GIVETH A BOOLEAN
+`exempt as a mission` `diplomatic or consular mission` `on the basis of reciprocity` MEANS
+    `diplomatic or consular mission` AND `on the basis of reciprocity`
+
+-- Test (L4 only, the Catala model has no case for it)
+-- TestMissionExemption.both
+#EVAL `exempt as a mission` TRUE TRUE
+-- TestMissionExemption.no_reciprocity
+#EVAL `exempt as a mission` TRUE FALSE
+
+-- Paragraph (2) is held by `tax on a used vehicle` at Art. 6 (4), by its input `first order successor`.
+
+-- art7.p3
+-- Ako porezni obveznik iz članka 4. stavka 1. ovoga Zakona izveze proizvode na koje je plaćen posebni
+-- porez, u skladu s ovim Zakonom, ima pravo na povrat plaćenog posebnog poreza uz dokaz o izvozu i
+-- dokaz da je plaćanje iz inozemstva obavljeno u skladu s deviznim i vanjskotrgovačkim propisima.
+-- The right to a refund. Four things must hold: the taxpayer is the importer or the producer (Art. 4 (1)),
+-- it exported products on which it paid the tax, it has proof of the export, and the payment from abroad
+-- followed the foreign exchange and the foreign trade regulations. The last is a finding.
+@ref NN 136/2002, Art. 7 (3)
+GIVEN taxpayer IS A Party,
+      exported IS A BOOLEAN,
+      `proof of export` IS A BOOLEAN,
+      `payment from abroad was lawful` IS A BOOLEAN
+GIVETH A BOOLEAN
+`has right to a refund` taxpayer exported `proof of export` `payment from abroad was lawful` MEANS
+    exported
+    AND `proof of export`
+    AND `payment from abroad was lawful`
+    AND (taxpayer EQUALS Importer OR taxpayer EQUALS Producer)
+
+@ref NN 136/2002, Art. 7 (3)
+GIVEN taxpayer IS A Party,
+      exported IS A BOOLEAN,
+      `proof of export` IS A BOOLEAN,
+      `payment from abroad was lawful` IS A BOOLEAN,
+      `tax paid` IS A NUMBER
+GIVETH A NUMBER
+`refund` taxpayer exported `proof of export` `payment from abroad was lawful` `tax paid` MEANS
+    IF `has right to a refund` taxpayer exported `proof of export` `payment from abroad was lawful`
+    THEN `tax paid`
+    ELSE 0
+
+-- In L4 a right is a permission with a party. The taxpayer of Art. 4 (1) is the importer or the producer.
+-- A rule names one party, so there are two rules.
+@ref NN 136/2002, Art. 7 (3)
+GIVEN exported IS A BOOLEAN,
+      `payment from abroad was lawful` IS A BOOLEAN
+GIVETH A DEONTIC Party Action
+`importer may claim a refund` MEANS
+  PARTY Importer
+  MAY `claim refund` proof PROVIDED exported AND proof AND `payment from abroad was lawful`
+
+@ref NN 136/2002, Art. 7 (3)
+GIVEN exported IS A BOOLEAN,
+      `payment from abroad was lawful` IS A BOOLEAN
+GIVETH A DEONTIC Party Action
+`producer may claim a refund` MEANS
+  PARTY Producer
+  MAY `claim refund` proof PROVIDED exported AND proof AND `payment from abroad was lawful`
+
+-- Test (TestRefund)
+-- TestRefund.producer_with_proofs.has_right
+#EVAL `has right to a refund` Producer TRUE TRUE TRUE
+-- TestRefund.producer_with_proofs.refund
+#EVAL `refund` Producer TRUE TRUE TRUE 7000
+-- TestRefund.producer_without_proof.has_right
+#EVAL `has right to a refund` Producer TRUE FALSE TRUE
+-- TestRefund.producer_without_proof.refund
+#EVAL `refund` Producer TRUE FALSE TRUE 7000
+-- TestRefund.buyer.has_right
+#EVAL `has right to a refund` Buyer TRUE TRUE TRUE
+-- TestRefund.buyer.refund
+#EVAL `refund` Buyer TRUE TRUE TRUE 1000
+
+-- Test of the rules (L4 only, Catala has no rules with a party). The purchase is on 2 December 2002.
+-- TestRefundRule.producer_with_proofs
+#TRACE (`producer may claim a refund` TRUE TRUE) AT Day (Date 2 12 2002) WITH
+  PARTY Producer DOES `claim refund` TRUE AT Day (Date 10 12 2002)
+-- TestRefundRule.producer_without_proof
+#TRACE (`producer may claim a refund` TRUE TRUE) AT Day (Date 2 12 2002) WITH
+  PARTY Producer DOES `claim refund` FALSE AT Day (Date 10 12 2002)
+
+§ `Članak 8.`
+
+-- art8.p1
+-- Porezna obveza posebnog poreza na proizvode iz članka 1. stavka 1. ovoga Zakona, pri uvozu nastaje s
+-- danom nastanka carinskoga duga, a kod proizvođača u trenutku isporuke.
+-- The day on which the liability arises for an import or a production. On import, that day is the day of the
+-- customs debt. The Customs Act sets that day.
+@ref NN 136/2002, Art. 8 (1)
+GIVEN imported IS A BOOLEAN,
+      `customs debt date` IS A DATE,
+      `delivery date` IS A DATE
+GIVETH A DATE
+`liability date of an import or a production` imported `customs debt date` `delivery date` MEANS
+    IF imported
+    THEN `customs debt date`
+    ELSE `delivery date`
+
+-- art8.p2
+-- Porezna obveza posebnog poreza na promet iz članka 1. stavka 2. ovoga Zakona nastaje u trenutku
+-- kupnje ili stjecanja.
+-- The liability of the used trade arises at the moment of the purchase or of the acquisition.
+@ref NN 136/2002, Art. 8 (2)
+GIVEN `purchase date` IS A DATE
+GIVETH A DATE
+`liability date of the used trade` `purchase date` MEANS `purchase date`
+
+-- art8.p3
+-- Porezni obveznik posebnog poreza na promet upotrebljavanih osobnih automobila, ostalih motornih
+-- vozila, plovila i zrakoplova mora nastanak porezne obveze prijaviti ispostavi Porezne uprave
+-- nadležnoj prema svom sjedištu ili prebivalištu u roku od 15 dana od dana kupnje ili stjecanja.
+-- The buyer must report the liability to the branch of the Tax Administration. The branch is the one competent
+-- for its seat or residence. The report is due in 15 days from the purchase.
+-- The Act does not say how the days are counted. The General Tax Act applies (Art. 11).
+@ref NN 136/2002, Art. 8 (3)
+GIVEN `purchase date` IS A DATE
+GIVETH A DATE
+`report deadline of the used trade` `purchase date` MEANS `purchase date` PLUS 15
+
+@ref NN 136/2002, Art. 8 (3)
+GIVEN `report date` IS A DATE,
+      `report deadline` IS A DATE
+GIVETH A BOOLEAN
+`report on time` `report date` `report deadline` MEANS `report date` AT MOST `report deadline`
+
+@ref NN 136/2002, Art. 8 (3)
+GIVEN `tax on import or production` IS A BOOLEAN
+GIVETH A BOOLEAN
+`must report` `tax on import or production` MEANS NOT `tax on import or production`
+
+-- The duty as a rule. A rule names one party, here the buyer.
+@ref NN 136/2002, Art. 8 (3)
+GIVETH A DEONTIC Party Action
+`duty to report` MEANS
+  PARTY Buyer
+  MUST `report tax liability`
+  WITHIN 15
+  HENCE FULFILLED
+  LEST BREACH BY Buyer BECAUSE "the liability is reported late"
+
+-- Test (TestProduction)
+-- TestProduction.liability_on_import
+#EVAL `liability date of an import or a production` TRUE (Date 5 12 2002) (Date 7 12 2002)
+-- TestProduction.liability_of_producer
+#EVAL `liability date of an import or a production` FALSE (Date 5 12 2002) (Date 7 12 2002)
+
+-- Test (TestDeadlines): the purchase is on 2 December 2002.
+-- TestDeadlines.on_time.liability_date
+#EVAL `liability date of the used trade` (Date 2 12 2002)
+-- TestDeadlines.on_time.report_deadline
+#EVAL `report deadline of the used trade` (Date 2 12 2002)
+-- TestDeadlines.on_time.report_on_time
+#EVAL `report on time` (Date 10 12 2002) (Date 17 12 2002)
+-- TestDeadlines.late.liability_date
+#EVAL `liability date of the used trade` (Date 2 12 2002)
+-- TestDeadlines.late.report_deadline
+#EVAL `report deadline of the used trade` (Date 2 12 2002)
+-- TestDeadlines.late.report_on_time
+#EVAL `report on time` (Date 18 12 2002) (Date 17 12 2002)
+
+-- Test (TestDutyActor): who must report. The party is an input of the Catala model, so the function takes
+-- the kind of tax and the tests name the party of Art. 4 (2) and of Art. 9 (1).
+-- TestDutyActor.buyer
+#EVAL `must report` FALSE
+-- TestDutyActor.customs_office
+#EVAL `must report` TRUE
+
+-- Test of the rule (L4 only). The purchase is on 2 December 2002. A report on 17 December is the last day.
+-- TestReportRule.on_time
+#TRACE `duty to report` AT Day (Date 2 12 2002) WITH
+  PARTY Buyer DOES `report tax liability` AT Day (Date 17 12 2002)
+-- TestReportRule.late
+#TRACE `duty to report` AT Day (Date 2 12 2002) WITH
+  PARTY Buyer DOES `report tax liability` AT Day (Date 18 12 2002)
+-- TestReportRule.no_report
+#TRACE `duty to report` AT Day (Date 2 12 2002) WITH
+  WAITUNTIL (Day (Date 18 12 2002))
+-- TestReportRule.other_party
+#TRACE `duty to report` AT Day (Date 2 12 2002) WITH
+  PARTY CustomsOffice DOES `report tax liability` AT Day (Date 10 12 2002)
+  WAITUNTIL (Day (Date 18 12 2002))
+
+§ `Članak 9.`
+
+-- art9.p1
+-- Posebni porez na proizvode iz članka 1. stavka 1. ovoga Zakona koji se uvoze ili proizvode i prodaju
+-- u Republici Hrvatskoj obračunava i naplaćuje carinarnica.
+-- art9.p3.s2
+-- Posebni porez na promet obračunava i naplaćuje ispostava Porezne uprave nadležna prema sjedištu i
+-- prebivalištu poreznog obveznika.
+-- Two statements, one function. Paragraph (1) says which office calculates and collects the tax on an import
+-- or a production: the customs office. Sentence 2 of paragraph (3) says which office does it for the used
+-- trade: the branch of the Tax Administration that is competent for the seat or residence of the taxpayer.
+-- L4 has no form for a competence, so it gives a function and a permission with a party.
+@ref NN 136/2002, Art. 9 (1), Art. 9 (3)
+GIVEN `tax on import or production` IS A BOOLEAN
+GIVETH A Party
+`collector` `tax on import or production` MEANS
+    IF `tax on import or production`
+    THEN CustomsOffice
+    ELSE TaxOfficeBranch
+
+@ref NN 136/2002, Art. 9 (1)
+GIVEN `tax on import or production` IS A BOOLEAN,
+      party IS A Party
+GIVETH A BOOLEAN
+`may collect` `tax on import or production` party MEANS party EQUALS `collector` `tax on import or production`
+
+@ref NN 136/2002, Art. 9 (1)
+GIVETH A DEONTIC Party Action
+`customs office may collect` MEANS
+  PARTY CustomsOffice
+  MAY `calculate and collect tax` tax_kind PROVIDED tax_kind
+
+@ref NN 136/2002, Art. 9 (3)
+GIVETH A DEONTIC Party Action
+`tax office branch may collect` MEANS
+  PARTY TaxOfficeBranch
+  MAY `calculate and collect tax` tax_kind PROVIDED NOT tax_kind
+
+-- art9.p2
+-- Posebni porez na proizvode iz članka 1. stavka 1. ovoga Zakona koji se proizvode i prodaju u
+-- Republici Hrvatskoj porezni obveznik plaća u roku od trideset (30) dana od dana isporuke.
+-- The taxpayer pays the tax on a production in 30 days from the delivery.
+@ref NN 136/2002, Art. 9 (2)
+GIVEN `delivery date` IS A DATE
+GIVETH A DATE
+`payment deadline of a producer` `delivery date` MEANS `delivery date` PLUS 30
+
+@ref NN 136/2002, Art. 9 (2)
+GIVEN `payment date` IS A DATE,
+      `payment deadline` IS A DATE
+GIVETH A BOOLEAN
+`payment on time` `payment date` `payment deadline` MEANS `payment date` AT MOST `payment deadline`
+
+-- art9.p3.s1
+-- Posebni porez na promet upotrebljavanih osobnih automobila, ostalih motornih vozila, plovila i
+-- zrakoplova plaća se u roku od 15 dana od dana nastanka obveze.
+-- The tax of the used trade is paid in 15 days from the day on which the liability arises (Art. 8 (2)).
+@ref NN 136/2002, Art. 9 (3)
+GIVEN `liability date` IS A DATE
+GIVETH A DATE
+`payment deadline of the used trade` `liability date` MEANS `liability date` PLUS 15
+
+@ref NN 136/2002, Art. 9 (3)
+GIVEN `payment date` IS A DATE,
+      `payment deadline` IS A DATE
+GIVETH A BOOLEAN
+`payment on time in the used trade` `payment date` `payment deadline` MEANS `payment date` AT MOST `payment deadline`
+
+-- art9.p4
+-- Bez dokaza o plaćenom posebnom porezu iz stavka 3. ovoga članka ne može se obaviti registracija.
+-- No registration without proof that the tax is paid.
+@ref NN 136/2002, Art. 9 (4)
+GIVEN `proof of paid tax` IS A BOOLEAN
+GIVETH A BOOLEAN
+`may register` `proof of paid tax` MEANS `proof of paid tax`
+
+-- The prohibition as a rule. The Act names no office, so "RegistrationOffice" stands for it.
+@ref NN 136/2002, Art. 9 (4)
+GIVETH A DEONTIC Party Action
+`registration needs proof` MEANS
+  PARTY RegistrationOffice
+  SHANT `register vehicle` proof PROVIDED NOT proof
+  LEST BREACH BY RegistrationOffice BECAUSE "registered without proof of paid tax"
+
+-- The duty to pay as rules. A file that imports the Act cannot add a rule to it. So this rule takes the
+-- regulation as an input, as `is a prescribed way by` does. `uredba_ministra.l4` passes a regulation to it.
+@ref NN 136/2002, Art. 9 (2), Art. 13 (1)
+GIVEN regulation IS A Regulation
+GIVETH A DEONTIC Party Action
+`producer pays the tax` regulation MEANS
+  PARTY Producer
+  MUST `pay special tax` way PROVIDED `is a prescribed way by` regulation way
+  WITHIN 30
+  HENCE FULFILLED
+  LEST (
+    PARTY Producer
+    MUST `pay fine` amount PROVIDED amount AT LEAST 500 AND amount AT MOST 50_000
+    LEST BREACH BY Producer BECAUSE "no fine from 500,00 to 50.000,00 kuna is paid"
+  )
+
+@ref NN 136/2002, Art. 9 (3)
+GIVETH A DEONTIC Party Action
+`buyer pays the tax` MEANS
+  PARTY Buyer
+  MUST `pay special tax` way
+  WITHIN 15
+  HENCE FULFILLED
+  LEST BREACH BY Buyer BECAUSE "the tax is paid late"
+
+-- Test (TestCompetence)
+-- TestCompetence.collects_import
+#EVAL `collector` TRUE
+-- TestCompetence.collects_domestic
+#EVAL `collector` FALSE
+-- TestCompetence.customs_office_may_collect_import
+#EVAL `may collect` TRUE CustomsOffice
+-- TestCompetence.customs_office_may_collect_domestic
+#EVAL `may collect` FALSE CustomsOffice
+-- TestCompetence.tax_office_branch_may_collect_domestic
+#EVAL `may collect` FALSE TaxOfficeBranch
+
+-- Test (TestProduction): the delivery is on 2 December 2002.
+-- TestProduction.paid_on_time.payment_deadline
+#EVAL `payment deadline of a producer` (Date 2 12 2002)
+-- TestProduction.paid_on_time.payment_on_time
+#EVAL `payment on time` (Date 31 12 2002) (Date 1 1 2003)
+-- TestProduction.paid_late.payment_deadline
+#EVAL `payment deadline of a producer` (Date 2 12 2002)
+-- TestProduction.paid_late.payment_on_time
+#EVAL `payment on time` (Date 2 1 2003) (Date 1 1 2003)
+
+-- Test (TestDeadlines): the liability arises on 2 December 2002.
+-- TestDeadlines.on_time.payment_deadline
+#EVAL `payment deadline of the used trade` (Date 2 12 2002)
+-- TestDeadlines.on_time.payment_on_time
+#EVAL `payment on time in the used trade` (Date 17 12 2002) (Date 17 12 2002)
+-- TestDeadlines.late.payment_deadline
+#EVAL `payment deadline of the used trade` (Date 2 12 2002)
+-- TestDeadlines.late.payment_on_time
+#EVAL `payment on time in the used trade` (Date 20 12 2002) (Date 17 12 2002)
+
+-- Test (TestDutyActor)
+-- TestDutyActor.without_proof
+#EVAL `may register` FALSE
+-- TestDutyActor.with_proof
+#EVAL `may register` TRUE
+
+-- Test of the rules (L4 only).
+-- TestCollectRule.customs_office_on_import
+#TRACE `customs office may collect` AT Day (Date 2 12 2002) WITH
+  PARTY CustomsOffice DOES `calculate and collect tax` TRUE AT Day (Date 3 12 2002)
+-- TestCollectRule.customs_office_in_the_used_trade
+#TRACE `customs office may collect` AT Day (Date 2 12 2002) WITH
+  PARTY CustomsOffice DOES `calculate and collect tax` FALSE AT Day (Date 3 12 2002)
+-- TestCollectRule.tax_office_branch_in_the_used_trade
+#TRACE `tax office branch may collect` AT Day (Date 2 12 2002) WITH
+  PARTY TaxOfficeBranch DOES `calculate and collect tax` FALSE AT Day (Date 3 12 2002)
+
+-- Test of the prohibition (L4 only).
+-- TestRegisterRule.without_proof
+#TRACE `registration needs proof` AT Day (Date 2 12 2002) WITH
+  PARTY RegistrationOffice DOES `register vehicle` FALSE AT Day (Date 3 12 2002)
+-- TestRegisterRule.with_proof
+#TRACE `registration needs proof` AT Day (Date 2 12 2002) WITH
+  PARTY RegistrationOffice DOES `register vehicle` TRUE AT Day (Date 3 12 2002)
+
+-- Test of the duty of the buyer (L4 only). The liability arises on 2 December 2002.
+-- TestBuyerPaysRule.on_time
+#TRACE `buyer pays the tax` AT Day (Date 2 12 2002) WITH
+  PARTY Buyer DOES `pay special tax` BankTransfer AT Day (Date 17 12 2002)
+-- TestBuyerPaysRule.late
+#TRACE `buyer pays the tax` AT Day (Date 2 12 2002) WITH
+  PARTY Buyer DOES `pay special tax` BankTransfer AT Day (Date 18 12 2002)
+
+§ `Članak 10.`
+
+-- art10.p1
+-- Primjenu propisa te obračunavanja i plaćanje posebnog poreza iz članka 1. stavka 1. ovoga Zakona za
+-- proizvode koji se uvoze ili proizvode ili se prodaju u Republici Hrvatskoj nadzire Carinska uprava.
+-- art10.p2
+-- Obračunavanje i plaćanje posebnog poreza na promet upotrebljavanih osobnih automobila, ostalih
+-- motornih vozila, plovila i zrakoplova u tuzemstvu iz članka 1. stavka 2. ovoga Zakona nadzire
+-- Porezna uprava.
+-- Two statements, one function. The Customs Administration supervises the tax on an import or a production.
+-- The Tax Administration supervises the tax of the used trade.
+@ref NN 136/2002, Art. 10 (1), Art. 10 (2)
+GIVEN `tax on import or production` IS A BOOLEAN
+GIVETH A Party
+`supervisor` `tax on import or production` MEANS
+    IF `tax on import or production`
+    THEN CustomsAdministration
+    ELSE TaxAdministration
+
+-- Test (TestCompetence)
+-- TestCompetence.supervises_import
+#EVAL `supervisor` TRUE
+-- TestCompetence.supervises_domestic
+#EVAL `supervisor` FALSE
+
+§ `Članak 11.`
+
+-- art11.p1
+-- Glede žalbenog postupka, obnove postupka, zastare, obračunavanja, naplate i povrata poreza te
+-- vođenja prekršajnog postupka primjenjuju se odredbe Općega poreznog zakona.
+-- art11.p2
+-- Iznimno od odredbe stavka 1. ovoga članka na proizvode iz članka 1. stavka 1. ovoga Zakona koji su
+-- uvezeni te su bili predmet carinjenja primjenjuju se odredbe Carinskog zakona.
+-- Paragraph (1) sends six matters to the General Tax Act: the appeal, the reopening of the procedure, the
+-- limitation, the calculation, the collection, the refund, and the offence procedure.
+-- Paragraph (2) is an exception: the Customs Act applies to products that were imported and cleared by customs.
+-- A reference to another law is an IMPORT and a function of that law. The two files that this file imports
+-- are stubs. That laws are not in L4, and the stubs hold a value of 30 days and of 60 days. The values
+-- are examples.
+@ref NN 136/2002, Art. 11 (1), Art. 11 (2)
+GIVEN `imported and cleared by customs` IS A BOOLEAN
+GIVETH A Law
+`applicable law` `imported and cleared by customs` MEANS
+    IF `imported and cleared by customs`
+    THEN CustomsAct
+    ELSE GeneralTaxAct
+
+@ref NN 136/2002, Art. 11 (1), Art. 11 (2)
+GIVEN event IS A DATE,
+      `imported and cleared by customs` IS A BOOLEAN
+GIVETH A DATE
+`answer deadline` event `imported and cleared by customs` MEANS
+    IF `imported and cleared by customs`
+    THEN `answer deadline of the Customs Act` event
+    ELSE `answer deadline of the General Tax Act` event
+
+-- Test (TestReference)
+-- TestReference.domestic_trade
+#EVAL `answer deadline` (Date 2 12 2002) FALSE
+-- TestReference.imported_and_cleared
+#EVAL `answer deadline` (Date 2 12 2002) TRUE
+-- Test (L4 only)
+-- TestApplicableLaw.domestic_trade
+#EVAL `applicable law` FALSE
+-- TestApplicableLaw.imported_and_cleared
+#EVAL `applicable law` TRUE
+
+§ `Članak 12.`
+
+-- art12
+-- Ministar financija može donositi propise kojima se podrobnije uređuje primjena odredbi ovoga Zakona.
+-- The power. The Minister of Finance may adopt regulations that regulate the application of this Act in
+-- more detail. Two conditions: the actor is the Minister of Finance, and the subject is the application of
+-- this Act.
+-- The power authorizes rules, and the Act gives none of them. A regulation is thus an assumed value: this
+-- file gives its type, and the Act alone gives no value for it.
+@ref NN 136/2002, Art. 12
+GIVEN actor IS A Party,
+      subject IS A Subject
+GIVETH A BOOLEAN
+`may adopt a regulation` actor subject MEANS
+    actor EQUALS MinisterOfFinance AND subject EQUALS `application of this Act`
+
+@ref NN 136/2002, Art. 12
+GIVETH A DEONTIC Party Action
+`minister may adopt a regulation` MEANS
+  PARTY MinisterOfFinance
+  MAY `adopt regulation` subject PROVIDED subject EQUALS `application of this Act`
+
+-- The regulation on the way to pay the tax (Art. 13 (1)). The Act gives no content for it. A run that
+-- uses this name stops with an error. `sam_zakon.l4` shows that.
+ASSUME `the regulation on the prescribed way` IS A Regulation
+
+-- A regulation acts within the power of Art. 12 when its maker and its subject are those of that article.
+@ref NN 136/2002, Art. 12
+GIVEN regulation IS A Regulation
+GIVETH A BOOLEAN
+`regulation is within the power` regulation MEANS
+    `may adopt a regulation` (regulation's `adopted by`) (regulation's subject)
+
+-- The rule of a regulation on a way to pay. The function refuses a regulation that acts outside the power.
+@ref NN 136/2002, Art. 12, Art. 13 (1)
+GIVEN regulation IS A Regulation,
+      method IS A PaymentMethod
+GIVETH A BOOLEAN
+`is a prescribed way by` regulation method MEANS
+    IF NOT `regulation is within the power` regulation
+    THEN REFUSE "the regulation acts outside the power of Art. 12"
+    ELSE `the rule of the regulation` method
+    WHERE
+    `the rule of the regulation` MEANS regulation's `is a prescribed way`
+
+-- Test (TestDelegation)
+-- TestDelegation.minister_on_application
+#EVAL `may adopt a regulation` MinisterOfFinance `application of this Act`
+-- TestDelegation.minister_on_other_subject
+#EVAL `may adopt a regulation` MinisterOfFinance `something else`
+-- TestDelegation.tax_administration_on_application
+#EVAL `may adopt a regulation` TaxAdministration `application of this Act`
+
+-- Test of the rule (L4 only).
+-- TestPowerRule.minister_on_application
+#TRACE `minister may adopt a regulation` AT Day (Date 2 12 2002) WITH
+  PARTY MinisterOfFinance DOES `adopt regulation` `application of this Act` AT Day (Date 3 12 2002)
+-- TestPowerRule.minister_on_other_subject
+#TRACE `minister may adopt a regulation` AT Day (Date 2 12 2002) WITH
+  PARTY MinisterOfFinance DOES `adopt regulation` `something else` AT Day (Date 3 12 2002)
+-- TestPowerRule.tax_administration_on_application
+#TRACE `minister may adopt a regulation` AT Day (Date 2 12 2002) WITH
+  PARTY TaxAdministration DOES `adopt regulation` `application of this Act` AT Day (Date 3 12 2002)
+
+§ `Članak 13.`
+
+-- art13.p1
+-- Porezni obveznik proizvođač iz članka 4. stavka 1. ovoga Zakona kaznit će se za prekršaj novčanom
+-- kaznom od 500,00 do 50.000,00 kuna, ako posebni porez ne obračuna, ne uplati, ne uplati u propisanom
+-- roku i ne uplati na propisani način.
+-- The producer commits an offence in four cases: it does not calculate the tax, does not pay it, pays after
+-- the deadline, or pays in a way that is not prescribed. The last case reads the regulation of Art. 12.
+-- Here "paid in a wrong way" is an input, because the regulation gives it.
+-- The fine is from 500,00 to 50.000,00 kuna. The rule `producer pays the tax` at Art. 9 (2) holds the fine
+-- as the consequence of a breach.
+@ref NN 136/2002, Art. 13 (1)
+GIVEN `is producer` IS A BOOLEAN,
+      `did not calculate` IS A BOOLEAN,
+      `did not pay` IS A BOOLEAN,
+      `paid after the deadline` IS A BOOLEAN,
+      `paid in a wrong way` IS A BOOLEAN
+GIVETH A BOOLEAN
+`offence of a producer` `is producer` `did not calculate` `did not pay` `paid after the deadline` `paid in a wrong way` MEANS
+    `is producer`
+    AND (`did not calculate` OR `did not pay` OR `paid after the deadline` OR `paid in a wrong way`)
+
+@ref NN 136/2002, Art. 13 (1)
+GIVETH A NUMBER
+`fine of a producer from` MEANS 500
+
+@ref NN 136/2002, Art. 13 (1)
+GIVETH A NUMBER
+`fine of a producer to` MEANS 50_000
+
+@ref NN 136/2002, Art. 13 (1)
+GIVEN offence IS A BOOLEAN,
+      fine IS A NUMBER
+GIVETH A BOOLEAN
+`fine of a producer in range` offence fine MEANS
+    IF offence
+    THEN fine AT LEAST `fine of a producer from` AND fine AT MOST `fine of a producer to`
+    ELSE TRUE
+
+-- art13.p2
+-- Porezni obveznik iz članka 4. stavka 2. ovoga Zakona kaznit će se za prekršaj novčanom kaznom u
+-- iznosu od 500,00 kuna do 20% porezne osnovice ako ne prijavi nastanak porezne obveze plaćanja
+-- posebno poreza na promet iz članka 1. stavka 2. ovoga Zakona ili taj porez ne uplati u propisanom
+-- roku.
+-- The buyer commits an offence in two cases: it does not report the liability, or it does not pay the tax in
+-- the prescribed time. The fine is from 500,00 kuna to 20 percent of the base. When 20 percent of the base
+-- is less than 500,00 kuna, the range is empty.
+@ref NN 136/2002, Art. 13 (2)
+GIVEN `is buyer` IS A BOOLEAN,
+      `did not report` IS A BOOLEAN,
+      `paid after the deadline` IS A BOOLEAN
+GIVETH A BOOLEAN
+`offence of a buyer` `is buyer` `did not report` `paid after the deadline` MEANS
+    `is buyer` AND (`did not report` OR `paid after the deadline`)
+
+@ref NN 136/2002, Art. 13 (2)
+GIVETH A NUMBER
+`fine of a buyer from` MEANS 500
+
+@ref NN 136/2002, Art. 13 (2)
+GIVEN base IS A NUMBER
+GIVETH A NUMBER
+`fine of a buyer to` base MEANS base TIMES 20%
+
+@ref NN 136/2002, Art. 13 (2)
+GIVEN offence IS A BOOLEAN,
+      fine IS A NUMBER,
+      base IS A NUMBER
+GIVETH A BOOLEAN
+`fine of a buyer in range` offence fine base MEANS
+    IF offence
+    THEN fine AT LEAST `fine of a buyer from` AND fine AT MOST `fine of a buyer to` base
+    ELSE TRUE
+
+-- The fine as a rule. The Act gives no deadline for the fine, so the rule stays until a fine is paid.
+@ref NN 136/2002, Art. 13 (2)
+GIVEN base IS A NUMBER
+GIVETH A DEONTIC Party Action
+`fine of a buyer` base MEANS
+  PARTY Buyer
+  MUST `pay fine` amount PROVIDED amount AT LEAST `fine of a buyer from` AND amount AT MOST `fine of a buyer to` base
+
+-- Test (TestProducerOffence)
+-- TestProducerOffence.pays_late
+#EVAL `offence of a producer` TRUE FALSE FALSE TRUE FALSE
+-- TestProducerOffence.pays_properly
+#EVAL `offence of a producer` TRUE FALSE FALSE FALSE FALSE
+-- TestProducerOffence.not_a_producer
+#EVAL `offence of a producer` FALSE TRUE FALSE FALSE FALSE
+
+-- Test (TestProducerFine)
+-- TestProducerFine.no_offence.fine_from
+#EVAL `fine of a producer from`
+-- TestProducerFine.no_offence.fine_to
+#EVAL `fine of a producer to`
+-- TestProducerFine.no_offence.fine_in_range
+#EVAL `fine of a producer in range` FALSE 100
+-- TestProducerFine.fine_in_range.fine_from
+#EVAL `fine of a producer from`
+-- TestProducerFine.fine_in_range.fine_to
+#EVAL `fine of a producer to`
+-- TestProducerFine.fine_in_range.fine_in_range
+#EVAL `fine of a producer in range` TRUE 1000
+-- TestProducerFine.fine_too_low.fine_from
+#EVAL `fine of a producer from`
+-- TestProducerFine.fine_too_low.fine_to
+#EVAL `fine of a producer to`
+-- TestProducerFine.fine_too_low.fine_in_range
+#EVAL `fine of a producer in range` TRUE 100
+
+-- Test (TestBuyerOffence)
+-- TestBuyerOffence.did_not_report
+#EVAL `offence of a buyer` TRUE TRUE FALSE
+-- TestBuyerOffence.pays_on_time
+#EVAL `offence of a buyer` TRUE FALSE FALSE
+-- TestBuyerOffence.fine_in_range.fine_from
+#EVAL `fine of a buyer from`
+-- TestBuyerOffence.fine_in_range.fine_to
+#EVAL `fine of a buyer to` 20000
+-- TestBuyerOffence.fine_in_range.fine_in_range
+#EVAL `fine of a buyer in range` TRUE 1000 20000
+-- TestBuyerOffence.fine_too_high.fine_from
+#EVAL `fine of a buyer from`
+-- TestBuyerOffence.fine_too_high.fine_to
+#EVAL `fine of a buyer to` 20000
+-- TestBuyerOffence.fine_too_high.fine_in_range
+#EVAL `fine of a buyer in range` TRUE 5000 20000
+-- TestBuyerOffence.empty_range.fine_from
+#EVAL `fine of a buyer from`
+-- TestBuyerOffence.empty_range.fine_to
+#EVAL `fine of a buyer to` 1000
+-- TestBuyerOffence.empty_range.fine_in_range
+#EVAL `fine of a buyer in range` TRUE 500 1000
+
+-- Test (TestFine)
+-- TestFine.base_20_000.fine_from
+#EVAL `fine of a buyer from`
+-- TestFine.base_20_000.fine_to
+#EVAL `fine of a buyer to` 20000
+-- TestFine.base_1_000.fine_from
+#EVAL `fine of a buyer from`
+-- TestFine.base_1_000.fine_to
+#EVAL `fine of a buyer to` 1000
+-- TestFine.base_2_500.fine_from
+#EVAL `fine of a buyer from`
+-- TestFine.base_2_500.fine_to
+#EVAL `fine of a buyer to` 2500
+
+-- Test of the rule (L4 only). The base is 20.000,00 kuna, so the range is from 500 to 4.000 kuna.
+-- TestBuyerFineRule.in_range
+#TRACE (`fine of a buyer` 20000) AT Day (Date 2 12 2002) WITH
+  PARTY Buyer DOES `pay fine` 1000 AT Day (Date 3 12 2002)
+-- TestBuyerFineRule.too_low
+#TRACE (`fine of a buyer` 20000) AT Day (Date 2 12 2002) WITH
+  PARTY Buyer DOES `pay fine` 100 AT Day (Date 3 12 2002)
+  WAITUNTIL (Day (Date 4 12 2002))
+
+§ `Članak 14.`
+
+-- art14
+-- Danom početka primjene Zakona o posebnim porezima na osobne automobile, ostala motorna vozila,
+-- plovila i zrakoplove (»Narodne novine«, br. 139/97.) prestaje važiti Zakon o posebnom porezu na uvoz
+-- automobila (»Narodne novine«, br. 51/94.).
+-- The old Act stops to be in force on the day on which this Act starts to apply. A day is not a point in
+-- time, so the old Act is in force on each day before that day.
+-- L4 has no form for a repeal, so it is a function of two dates. The day on which this Act started to
+-- apply is not in the consolidated text, so it is an input.
+@ref NN 136/2002, Art. 14
+GIVEN day IS A DATE,
+      `entry into force` IS A DATE
+GIVETH A BOOLEAN
+`old act is in force` day `entry into force` MEANS day LESS THAN `entry into force`
+
+-- Test (TestRepeal)
+-- TestRepeal.before
+#EVAL `old act is in force` (Date 31 12 1997) (Date 1 1 1998)
+-- TestRepeal.on_the_day
+#EVAL `old act is in force` (Date 1 1 1998) (Date 1 1 1998)
+-- TestRepeal.after
+#EVAL `old act is in force` (Date 2 1 1998) (Date 1 1 1998)

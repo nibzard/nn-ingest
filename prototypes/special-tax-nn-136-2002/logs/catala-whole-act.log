@@ -1,0 +1,928 @@
+=== typecheck cijeli_zakon.catala_en ===
+declared but never defined; did you forget something?
+Unused variable: method does not contribute to computing any of scope
+Typechecking successful!
+exit 0
+=== typecheck uredba_ministra.catala_en ===
+Typechecking successful!
+exit 0
+=== interpret cijeli_zakon.catala_en (the test scopes of the Act alone) ===
+┌─[RESULT]─ TestNewVehicle ─
+never_driven = true
+used = false
+used_within_12_months = true
+used_after_12_months = false
+└─
+┌─[RESULT]─ TestCarTax ─
+base_40_000 = $4,000.00
+base_60_000 = $6,500.00
+base_100_000 = $12,500.00
+base_125_000 = $17,500.00
+base_250_000 = $50,000.00
+base_350_000 = $87,500.00
+base_500_000 = $155,000.00
+└─
+┌─[RESULT]─ TestVersions ─
+august_2000 = $2,000.00
+june_2001 = $7,500.00
+june_2002 = $12,500.00
+└─
+┌─[RESULT]─ TestIncrease ─
+new_small_car = $6,500.00
+used_small_car = $9,750.00
+used_large_car = $13,000.00
+used_large_motorcycle = $13,000.00
+used_large_car_of_a_mission = $0.00
+└─
+┌─[RESULT]─ TestVesselTax ─
+nine_m_no_cabin = $6,000.00
+nine_m_cabin = $15,000.00
+thirteen_m_no_cabin = $18,000.00
+thirteen_m_cabin = $60,000.00
+twenty_m_cabin = $150,000.00
+seven_m_no_cabin_40_kw = $6,000.00
+seven_m_cabin_40_kw = $15,000.00
+seven_m_cabin_30_kw = $0.00
+seven_m_cabin_40_kw_fishing = $0.00
+eight_m_cabin_40_kw = $15,000.00
+twelve_m_no_cabin = $6,000.00
+└─
+┌─[RESULT]─ TestAircraftTax ─
+one_seat = $7,000.00
+four_seats = $7,000.00
+five_seats = $70,000.00
+twelve_seats = $70,000.00
+thirteen_seats = $140,000.00
+fifty_seats = $140,000.00
+fifty_one_seats = $300,000.00
+└─
+┌─[RESULT]─ TestUsedVehicleTax ─
+ordinary = $1,000.00
+taxed_by_vat = $0.00
+first_order_successor = $0.00
+mission = $0.00
+estimated_value = $1,250.00
+odd_value = $1,000.06
+└─
+┌─[RESULT]─ TestDeadlines ─
+on_time =
+UsedTradeDeadlines {
+-- liability_date: |2002-12-02|
+-- report_deadline: |2002-12-17|
+-- payment_deadline: |2002-12-17|
+-- report_on_time: true
+-- payment_on_time: true
+}
+late =
+UsedTradeDeadlines {
+-- liability_date: |2002-12-02|
+-- report_deadline: |2002-12-17|
+-- payment_deadline: |2002-12-17|
+-- report_on_time: false
+-- payment_on_time: false
+}
+└─
+┌─[RESULT]─ TestFine ─
+base_20_000 =
+UsedTradeFine {
+-- fine_from: $500.00
+-- fine_to: $4,000.00
+}
+base_1_000 = UsedTradeFine {
+-- fine_from: $500.00
+-- fine_to: $200.00
+}
+base_2_500 = UsedTradeFine {
+-- fine_from: $500.00
+-- fine_to: $500.00
+}
+└─
+┌─[RESULT]─ TestData ─
+sources =
+SourcesOfTheText {
+-- source_texts: [
+NN_139_1997;
+NN_105_1999;
+NN_55_2000;
+NN_127_2000;
+NN_107_2001;
+]
+}
+maker =
+MakerOfTheText {
+-- basis: Article59OfTheRulesOfProcedure
+-- maker: LegislativeCommittee
+-- adopted_on: |2002-11-14|
+}
+revenue = RevenueOfTheTaxes {
+-- budget: StateBudget
+}
+└─
+┌─[RESULT]─ TestScopeOfTheAct ─
+imported_without_sale = TaxedOnImportOrProduction {
+-- taxed: true
+}
+produced_not_sold = TaxedOnImportOrProduction {
+-- taxed: false
+}
+produced_and_sold = TaxedOnImportOrProduction {
+-- taxed: true
+}
+not_a_defined_kind = TaxedOnImportOrProduction {
+-- taxed: false
+}
+used_trade = TaxedOnUsedTrade {
+-- taxed: true
+}
+used_trade_with_vat = TaxedOnUsedTrade {
+-- taxed: false
+}
+└─
+┌─[RESULT]─ TestDefinitions ─
+car_nine_seats = IsCar {
+-- is_car: true
+}
+car_ten_seats = IsCar {
+-- is_car: false
+}
+van_for_goods = IsCar {
+-- is_car: false
+}
+two_wheels = IsMotorcycle {
+-- is_motorcycle: true
+}
+three_wheels_light = IsMotorcycle {
+-- is_motorcycle: true
+}
+three_wheels_heavy = IsMotorcycle {
+-- is_motorcycle: false
+}
+four_wheels = IsMotorcycle {
+-- is_motorcycle: false
+}
+sailing_boat = IsVessel {
+-- is_vessel: true
+}
+fishing_boat = IsVessel {
+-- is_vessel: false
+}
+private_plane = IsAircraft {
+-- is_aircraft: true
+}
+airliner = IsAircraft {
+-- is_aircraft: false
+}
+└─
+┌─[RESULT]─ TestTaxpayers ─
+on_import = Taxpayers {
+-- first: Importer
+-- second: Producer
+}
+on_used_trade = Taxpayers {
+-- first: Buyer
+-- second: Acquirer
+}
+└─
+┌─[RESULT]─ TestDutyActor ─
+buyer = MustReport {
+-- must: true
+}
+customs_office = MustReport {
+-- must: false
+}
+without_proof = MayRegister {
+-- may: false
+}
+with_proof = MayRegister {
+-- may: true
+}
+└─
+┌─[RESULT]─ TestEstimatePower ─
+by_tax_administration = BaseByEstimate {
+-- base: $10,000.00
+}
+by_customs_office = BaseByEstimate {
+-- base: $20,000.00
+}
+realistic_value = BaseByEstimate {
+-- base: $20,000.00
+}
+main_model_any_actor =
+UsedVehicleTax {
+-- base: $10,000.00
+-- tax: $500.00
+}
+└─
+┌─[RESULT]─ TestRefund ─
+producer_with_proofs =
+RefundRight {
+-- has_right: true
+-- refund: $7,000.00
+}
+producer_without_proof =
+RefundRight {
+-- has_right: false
+-- refund: $0.00
+}
+buyer = RefundRight {
+-- has_right: false
+-- refund: $0.00
+}
+└─
+┌─[RESULT]─ TestCompetence ─
+collects_import = Collects {
+-- collector: CustomsOffice
+}
+collects_domestic = Collects {
+-- collector: TaxOfficeBranch
+}
+supervises_import = Supervises {
+-- supervisor: CustomsAdministration
+}
+supervises_domestic = Supervises {
+-- supervisor: TaxAdministration
+}
+customs_office_may_collect_import = MayCollect {
+-- may: true
+}
+customs_office_may_collect_domestic = MayCollect {
+-- may: false
+}
+tax_office_branch_may_collect_domestic = MayCollect {
+-- may: true
+}
+└─
+┌─[RESULT]─ TestProduction ─
+paid_on_time =
+ProductionDeadlines {
+-- payment_deadline: |2003-01-01|
+-- payment_on_time: true
+}
+paid_late =
+ProductionDeadlines {
+-- payment_deadline: |2003-01-01|
+-- payment_on_time: false
+}
+liability_on_import =
+ProductionLiabilityDate {
+-- liability_date: |2002-12-05|
+}
+liability_of_producer =
+ProductionLiabilityDate {
+-- liability_date: |2002-12-07|
+}
+└─
+┌─[RESULT]─ TestDelegation ─
+minister_on_application = MayAdoptRegulation {
+-- may: true
+}
+minister_on_other_subject = MayAdoptRegulation {
+-- may: false
+}
+tax_administration_on_application = MayAdoptRegulation {
+-- may: false
+}
+└─
+┌─[RESULT]─ TestReference ─
+domestic_trade = AnswerDeadline {
+-- deadline: |2003-01-01|
+}
+imported_and_cleared = AnswerDeadline {
+-- deadline: |2003-01-31|
+}
+└─
+┌─[RESULT]─ TestProducerOffence ─
+pays_late = ProducerOffence {
+-- offence: true
+}
+pays_properly = ProducerOffence {
+-- offence: false
+}
+not_a_producer = ProducerOffence {
+-- offence: false
+}
+└─
+┌─[RESULT]─ TestProducerFine ─
+no_offence =
+ProducerFine {
+-- fine_from: $500.00
+-- fine_to: $50,000.00
+-- fine_in_range: true
+}
+fine_in_range =
+ProducerFine {
+-- fine_from: $500.00
+-- fine_to: $50,000.00
+-- fine_in_range: true
+}
+fine_too_low =
+ProducerFine {
+-- fine_from: $500.00
+-- fine_to: $50,000.00
+-- fine_in_range: false
+}
+└─
+┌─[RESULT]─ TestBuyerOffence ─
+did_not_report = UsedTradeOffence {
+-- offence: true
+}
+pays_on_time = UsedTradeOffence {
+-- offence: false
+}
+fine_in_range =
+UsedTradeFineInRange {
+-- fine_from: $500.00
+-- fine_to: $4,000.00
+-- fine_in_range: true
+}
+fine_too_high =
+UsedTradeFineInRange {
+-- fine_from: $500.00
+-- fine_to: $4,000.00
+-- fine_in_range: false
+}
+empty_range =
+UsedTradeFineInRange {
+-- fine_from: $500.00
+-- fine_to: $200.00
+-- fine_in_range: false
+}
+└─
+┌─[RESULT]─ TestRepeal ─
+before = InForce {
+-- old_act_in_force: true
+}
+on_the_day = InForce {
+-- old_act_in_force: false
+}
+after = InForce {
+-- old_act_in_force: false
+}
+└─
+exit 0
+=== interpret uredba_ministra.catala_en (the test scopes of the Act and the regulation) ===
+┌─[RESULT]─ TestNewVehicle ─
+never_driven = true
+used = false
+used_within_12_months = true
+used_after_12_months = false
+└─
+┌─[RESULT]─ TestCarTax ─
+base_40_000 = $4,000.00
+base_60_000 = $6,500.00
+base_100_000 = $12,500.00
+base_125_000 = $17,500.00
+base_250_000 = $50,000.00
+base_350_000 = $87,500.00
+base_500_000 = $155,000.00
+└─
+┌─[RESULT]─ TestVersions ─
+august_2000 = $2,000.00
+june_2001 = $7,500.00
+june_2002 = $12,500.00
+└─
+┌─[RESULT]─ TestIncrease ─
+new_small_car = $6,500.00
+used_small_car = $9,750.00
+used_large_car = $13,000.00
+used_large_motorcycle = $13,000.00
+used_large_car_of_a_mission = $0.00
+└─
+┌─[RESULT]─ TestVesselTax ─
+nine_m_no_cabin = $6,000.00
+nine_m_cabin = $15,000.00
+thirteen_m_no_cabin = $18,000.00
+thirteen_m_cabin = $60,000.00
+twenty_m_cabin = $150,000.00
+seven_m_no_cabin_40_kw = $6,000.00
+seven_m_cabin_40_kw = $15,000.00
+seven_m_cabin_30_kw = $0.00
+seven_m_cabin_40_kw_fishing = $0.00
+eight_m_cabin_40_kw = $15,000.00
+twelve_m_no_cabin = $6,000.00
+└─
+┌─[RESULT]─ TestAircraftTax ─
+one_seat = $7,000.00
+four_seats = $7,000.00
+five_seats = $70,000.00
+twelve_seats = $70,000.00
+thirteen_seats = $140,000.00
+fifty_seats = $140,000.00
+fifty_one_seats = $300,000.00
+└─
+┌─[RESULT]─ TestUsedVehicleTax ─
+ordinary = $1,000.00
+taxed_by_vat = $0.00
+first_order_successor = $0.00
+mission = $0.00
+estimated_value = $1,250.00
+odd_value = $1,000.06
+└─
+┌─[RESULT]─ TestDeadlines ─
+on_time =
+UsedTradeDeadlines {
+-- liability_date: |2002-12-02|
+-- report_deadline: |2002-12-17|
+-- payment_deadline: |2002-12-17|
+-- report_on_time: true
+-- payment_on_time: true
+}
+late =
+UsedTradeDeadlines {
+-- liability_date: |2002-12-02|
+-- report_deadline: |2002-12-17|
+-- payment_deadline: |2002-12-17|
+-- report_on_time: false
+-- payment_on_time: false
+}
+└─
+┌─[RESULT]─ TestFine ─
+base_20_000 =
+UsedTradeFine {
+-- fine_from: $500.00
+-- fine_to: $4,000.00
+}
+base_1_000 = UsedTradeFine {
+-- fine_from: $500.00
+-- fine_to: $200.00
+}
+base_2_500 = UsedTradeFine {
+-- fine_from: $500.00
+-- fine_to: $500.00
+}
+└─
+┌─[RESULT]─ TestData ─
+sources =
+SourcesOfTheText {
+-- source_texts: [
+NN_139_1997;
+NN_105_1999;
+NN_55_2000;
+NN_127_2000;
+NN_107_2001;
+]
+}
+maker =
+MakerOfTheText {
+-- basis: Article59OfTheRulesOfProcedure
+-- maker: LegislativeCommittee
+-- adopted_on: |2002-11-14|
+}
+revenue = RevenueOfTheTaxes {
+-- budget: StateBudget
+}
+└─
+┌─[RESULT]─ TestScopeOfTheAct ─
+imported_without_sale = TaxedOnImportOrProduction {
+-- taxed: true
+}
+produced_not_sold = TaxedOnImportOrProduction {
+-- taxed: false
+}
+produced_and_sold = TaxedOnImportOrProduction {
+-- taxed: true
+}
+not_a_defined_kind = TaxedOnImportOrProduction {
+-- taxed: false
+}
+used_trade = TaxedOnUsedTrade {
+-- taxed: true
+}
+used_trade_with_vat = TaxedOnUsedTrade {
+-- taxed: false
+}
+└─
+┌─[RESULT]─ TestDefinitions ─
+car_nine_seats = IsCar {
+-- is_car: true
+}
+car_ten_seats = IsCar {
+-- is_car: false
+}
+van_for_goods = IsCar {
+-- is_car: false
+}
+two_wheels = IsMotorcycle {
+-- is_motorcycle: true
+}
+three_wheels_light = IsMotorcycle {
+-- is_motorcycle: true
+}
+three_wheels_heavy = IsMotorcycle {
+-- is_motorcycle: false
+}
+four_wheels = IsMotorcycle {
+-- is_motorcycle: false
+}
+sailing_boat = IsVessel {
+-- is_vessel: true
+}
+fishing_boat = IsVessel {
+-- is_vessel: false
+}
+private_plane = IsAircraft {
+-- is_aircraft: true
+}
+airliner = IsAircraft {
+-- is_aircraft: false
+}
+└─
+┌─[RESULT]─ TestTaxpayers ─
+on_import = Taxpayers {
+-- first: Importer
+-- second: Producer
+}
+on_used_trade = Taxpayers {
+-- first: Buyer
+-- second: Acquirer
+}
+└─
+┌─[RESULT]─ TestDutyActor ─
+buyer = MustReport {
+-- must: true
+}
+customs_office = MustReport {
+-- must: false
+}
+without_proof = MayRegister {
+-- may: false
+}
+with_proof = MayRegister {
+-- may: true
+}
+└─
+┌─[RESULT]─ TestEstimatePower ─
+by_tax_administration = BaseByEstimate {
+-- base: $10,000.00
+}
+by_customs_office = BaseByEstimate {
+-- base: $20,000.00
+}
+realistic_value = BaseByEstimate {
+-- base: $20,000.00
+}
+main_model_any_actor =
+UsedVehicleTax {
+-- base: $10,000.00
+-- tax: $500.00
+}
+└─
+┌─[RESULT]─ TestRefund ─
+producer_with_proofs =
+RefundRight {
+-- has_right: true
+-- refund: $7,000.00
+}
+producer_without_proof =
+RefundRight {
+-- has_right: false
+-- refund: $0.00
+}
+buyer = RefundRight {
+-- has_right: false
+-- refund: $0.00
+}
+└─
+┌─[RESULT]─ TestCompetence ─
+collects_import = Collects {
+-- collector: CustomsOffice
+}
+collects_domestic = Collects {
+-- collector: TaxOfficeBranch
+}
+supervises_import = Supervises {
+-- supervisor: CustomsAdministration
+}
+supervises_domestic = Supervises {
+-- supervisor: TaxAdministration
+}
+customs_office_may_collect_import = MayCollect {
+-- may: true
+}
+customs_office_may_collect_domestic = MayCollect {
+-- may: false
+}
+tax_office_branch_may_collect_domestic = MayCollect {
+-- may: true
+}
+└─
+┌─[RESULT]─ TestProduction ─
+paid_on_time =
+ProductionDeadlines {
+-- payment_deadline: |2003-01-01|
+-- payment_on_time: true
+}
+paid_late =
+ProductionDeadlines {
+-- payment_deadline: |2003-01-01|
+-- payment_on_time: false
+}
+liability_on_import =
+ProductionLiabilityDate {
+-- liability_date: |2002-12-05|
+}
+liability_of_producer =
+ProductionLiabilityDate {
+-- liability_date: |2002-12-07|
+}
+└─
+┌─[RESULT]─ TestDelegation ─
+minister_on_application = MayAdoptRegulation {
+-- may: true
+}
+minister_on_other_subject = MayAdoptRegulation {
+-- may: false
+}
+tax_administration_on_application = MayAdoptRegulation {
+-- may: false
+}
+└─
+┌─[RESULT]─ TestReference ─
+domestic_trade = AnswerDeadline {
+-- deadline: |2003-01-01|
+}
+imported_and_cleared = AnswerDeadline {
+-- deadline: |2003-01-31|
+}
+└─
+┌─[RESULT]─ TestProducerOffence ─
+pays_late = ProducerOffence {
+-- offence: true
+}
+pays_properly = ProducerOffence {
+-- offence: false
+}
+not_a_producer = ProducerOffence {
+-- offence: false
+}
+└─
+┌─[RESULT]─ TestProducerFine ─
+no_offence =
+ProducerFine {
+-- fine_from: $500.00
+-- fine_to: $50,000.00
+-- fine_in_range: true
+}
+fine_in_range =
+ProducerFine {
+-- fine_from: $500.00
+-- fine_to: $50,000.00
+-- fine_in_range: true
+}
+fine_too_low =
+ProducerFine {
+-- fine_from: $500.00
+-- fine_to: $50,000.00
+-- fine_in_range: false
+}
+└─
+┌─[RESULT]─ TestBuyerOffence ─
+did_not_report = UsedTradeOffence {
+-- offence: true
+}
+pays_on_time = UsedTradeOffence {
+-- offence: false
+}
+fine_in_range =
+UsedTradeFineInRange {
+-- fine_from: $500.00
+-- fine_to: $4,000.00
+-- fine_in_range: true
+}
+fine_too_high =
+UsedTradeFineInRange {
+-- fine_from: $500.00
+-- fine_to: $4,000.00
+-- fine_in_range: false
+}
+empty_range =
+UsedTradeFineInRange {
+-- fine_from: $500.00
+-- fine_to: $200.00
+-- fine_in_range: false
+}
+└─
+┌─[RESULT]─ TestRepeal ─
+before = InForce {
+-- old_act_in_force: true
+}
+on_the_day = InForce {
+-- old_act_in_force: false
+}
+after = InForce {
+-- old_act_in_force: false
+}
+└─
+┌─[RESULT]─ TestRegulation ─
+bank_transfer = PrescribedWayOfPayment {
+-- is_prescribed: true
+}
+postal_order = PrescribedWayOfPayment {
+-- is_prescribed: false
+}
+└─
+exit 0
+=== interpret -W -s TestPowerWithoutEstimate cijeli_zakon.catala_en (the power applies and the authority gave no estimate) ===
+┌─[ERROR]─
+
+Assertion failed: (true) && true
+
+├─➤ cijeli_zakon.catala_en:273.3-48:
+│
+273 │   assertion not power_applies or estimate_given
+│   ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾
+└─ Cijeli zakon kao kod: svaka izjava Zakona
+   └─ Članak 5.
+exit 123
+=== interpret -W -s TestDelegatedDetail cijeli_zakon.catala_en (the Act alone has no value for the prescribed way) ===
+┌─[ERROR]─
+
+During evaluation: no applicable rule to define this variable in this
+situation.
+
+├─➤ cijeli_zakon.catala_en:604.10-23:
+│
+604 │   output is_prescribed content boolean
+│          ‾‾‾‾‾‾‾‾‾‾‾‾‾
+└─ Cijeli zakon kao kod: svaka izjava Zakona
+   └─ Članak 13.
+exit 123
+=== interpret -W -s TestDelegatedDetail uredba_ministra.catala_en (the regulation gives the value) ===
+┌─[RESULT]─ TestDelegatedDetail ─
+postal_order = PrescribedWayOfPayment {
+-- is_prescribed: false
+}
+└─
+exit 0
+=== proof -s SourcesOfTheText cijeli_zakon.catala_en ===
+No errors found during the proof mode run.
+exit 0
+=== proof -s MakerOfTheText cijeli_zakon.catala_en ===
+No errors found during the proof mode run.
+exit 0
+=== proof -s TaxedOnImportOrProduction cijeli_zakon.catala_en ===
+No errors found during the proof mode run.
+exit 0
+=== proof -s TaxedOnUsedTrade cijeli_zakon.catala_en ===
+No errors found during the proof mode run.
+exit 0
+=== proof -s RevenueOfTheTaxes cijeli_zakon.catala_en ===
+No errors found during the proof mode run.
+exit 0
+=== proof -s IsCar cijeli_zakon.catala_en ===
+No errors found during the proof mode run.
+exit 0
+=== proof -s IsMotorcycle cijeli_zakon.catala_en ===
+No errors found during the proof mode run.
+exit 0
+=== proof -s IsVessel cijeli_zakon.catala_en ===
+No errors found during the proof mode run.
+exit 0
+=== proof -s IsAircraft cijeli_zakon.catala_en ===
+No errors found during the proof mode run.
+exit 0
+=== proof -s Taxpayers cijeli_zakon.catala_en ===
+No errors found during the proof mode run.
+exit 0
+=== proof -s BaseByEstimate cijeli_zakon.catala_en ===
+[BaseByEstimate.base] The translation to Z3 failed:
+[Z3 encoding] ErrorOnEmpty unsupported
+[BaseByEstimate.base] The translation to Z3 failed:
+[Z3 encoding] ErrorOnEmpty unsupported
+[BaseByEstimate.by_tax_administration] The translation to Z3 failed:
+[Z3 encoding] ErrorOnEmpty unsupported
+[BaseByEstimate.by_tax_administration] The translation to Z3 failed:
+[Z3 encoding] ErrorOnEmpty unsupported
+[BaseByEstimate.estimate_given] The translation to Z3 failed:
+[Z3 encoding] ErrorOnEmpty unsupported
+[BaseByEstimate.estimate_given] The translation to Z3 failed:
+[Z3 encoding] ErrorOnEmpty unsupported
+[BaseByEstimate.power_applies] The translation to Z3 failed:
+[Z3 encoding] ErrorOnEmpty unsupported
+[BaseByEstimate.power_applies] The translation to Z3 failed:
+[Z3 encoding] ErrorOnEmpty unsupported
+exit 0
+=== proof -s RefundRight cijeli_zakon.catala_en ===
+[RefundRight.has_right] The translation to Z3 failed:
+[Z3 encoding] ErrorOnEmpty unsupported
+[RefundRight.refund] The translation to Z3 failed:
+[Z3 encoding] ErrorOnEmpty unsupported
+exit 0
+=== proof -s MustReport cijeli_zakon.catala_en ===
+No errors found during the proof mode run.
+exit 0
+=== proof -s ProductionLiabilityDate cijeli_zakon.catala_en ===
+No errors found during the proof mode run.
+exit 0
+=== proof -s Collects cijeli_zakon.catala_en ===
+No errors found during the proof mode run.
+exit 0
+=== proof -s MayCollect cijeli_zakon.catala_en ===
+No errors found during the proof mode run.
+exit 0
+=== proof -s ProductionDeadlines cijeli_zakon.catala_en ===
+No errors found during the proof mode run.
+exit 0
+=== proof -s MayRegister cijeli_zakon.catala_en ===
+No errors found during the proof mode run.
+exit 0
+=== proof -s Supervises cijeli_zakon.catala_en ===
+No errors found during the proof mode run.
+exit 0
+=== proof -s ApplicableLaw cijeli_zakon.catala_en ===
+No errors found during the proof mode run.
+exit 0
+=== proof -s AnswerDeadline cijeli_zakon.catala_en ===
+No errors found during the proof mode run.
+exit 0
+=== proof -s MayAdoptRegulation cijeli_zakon.catala_en ===
+[MayAdoptRegulation.may] The translation to Z3 failed:
+[Z3 encoding] ErrorOnEmpty unsupported
+exit 0
+=== proof -s ProducerOffence cijeli_zakon.catala_en ===
+[ProducerOffence.offence] The translation to Z3 failed:
+[Z3 encoding] ErrorOnEmpty unsupported
+[ProducerOffence.offence] The translation to Z3 failed:
+[Z3 encoding] ErrorOnEmpty unsupported
+exit 0
+=== proof -s ProducerFine cijeli_zakon.catala_en ===
+No errors found during the proof mode run.
+exit 0
+=== proof -s UsedTradeOffence cijeli_zakon.catala_en ===
+[UsedTradeOffence.offence] The translation to Z3 failed:
+[Z3 encoding] ErrorOnEmpty unsupported
+[UsedTradeOffence.offence] The translation to Z3 failed:
+[Z3 encoding] ErrorOnEmpty unsupported
+exit 0
+=== proof -s UsedTradeFineInRange cijeli_zakon.catala_en ===
+No errors found during the proof mode run.
+exit 0
+=== proof -s PrescribedWayOfPayment cijeli_zakon.catala_en ===
+[PrescribedWayOfPayment.is_prescribed] This variable might return an empty error:
+exit 0
+=== proof -s InForce cijeli_zakon.catala_en ===
+No errors found during the proof mode run.
+exit 0
+=== proof -s PrescribedWayOfPayment uredba_ministra.catala_en ===
+No errors found during the proof mode run.
+exit 0
+=== typecheck plugin-limits/internal_variable.catala_en ===
+Unused variable: any does not contribute to computing any of scope LG
+Typechecking successful!
+exit 0
+=== proof -s LA plugin-limits/internal_variable.catala_en ===
+No errors found during the proof mode run.
+exit 0
+=== proof -s LB plugin-limits/internal_variable.catala_en ===
+No errors found during the proof mode run.
+exit 0
+=== proof -s LC plugin-limits/internal_variable.catala_en ===
+No errors found during the proof mode run.
+exit 0
+=== proof -s LD plugin-limits/internal_variable.catala_en ===
+No errors found during the proof mode run.
+exit 0
+=== proof -s LE plugin-limits/internal_variable.catala_en ===
+[LE.c] The translation to Z3 failed:
+[Z3 encoding] ErrorOnEmpty unsupported
+[LE.c] The translation to Z3 failed:
+[Z3 encoding] ErrorOnEmpty unsupported
+exit 0
+=== proof -s LF plugin-limits/internal_variable.catala_en ===
+No errors found during the proof mode run.
+exit 0
+=== proof -s LG plugin-limits/internal_variable.catala_en ===
+No errors found during the proof mode run.
+exit 0
+=== proof -s LH plugin-limits/internal_variable.catala_en ===
+[LH.x] The translation to Z3 failed:
+[Z3 encoding] ErrorOnEmpty unsupported
+[LH.x] The translation to Z3 failed:
+[Z3 encoding] ErrorOnEmpty unsupported
+exit 0
+=== proof -s LI plugin-limits/internal_variable.catala_en ===
+[LI.is_car] The translation to Z3 failed:
+[Z3 encoding] TDefault type not supported
+[LI.is_car] The translation to Z3 failed:
+[Z3 encoding] TDefault type not supported
+[LI.x] The translation to Z3 failed:
+[Z3 encoding] TDefault type not supported
+[LI.x] The translation to Z3 failed:
+[Z3 encoding] TDefault type not supported
+exit 0
+=== proof -s LJ plugin-limits/internal_variable.catala_en ===
+[LJ.x] The translation to Z3 failed:
+[Z3 encoding] ErrorOnEmpty unsupported
+exit 0
+=== proof -s LK plugin-limits/internal_variable.catala_en ===
+No errors found during the proof mode run.
+exit 0
+=== proof -s LL plugin-limits/internal_variable.catala_en ===
+No errors found during the proof mode run.
+exit 0
+=== proof -s LM plugin-limits/internal_variable.catala_en ===
+No errors found during the proof mode run.
+exit 0
+=== proof -s LN plugin-limits/internal_variable.catala_en ===
+No errors found during the proof mode run.
+exit 0

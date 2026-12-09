@@ -1,0 +1,24 @@
+# Uredba ministra financija: propis kao kod
+
+Test of 2026-12-08. Art. 12 of the Act lets the Minister of Finance adopt regulations on the
+application of the Act. This file stands for such a regulation. It includes the Act and adds a rule
+to a scope of the Act. The content of the rule is hypothetical. It is here only to test the mechanism.
+
+> Include: cijeli_zakon.catala_en
+
+```catala
+## Art. 13. (1), "in the prescribed way". The hypothetical regulation prescribes two ways.
+scope PrescribedWayOfPayment:
+  definition is_prescribed equals match method with pattern
+    -- BankTransfer : true
+    -- CashAtTheCounter : true
+    -- PostalOrder : false
+
+#[test] declaration scope TestRegulation:
+  context output bank_transfer content PrescribedWayOfPayment
+  context output postal_order content PrescribedWayOfPayment
+
+scope TestRegulation:
+  definition bank_transfer equals output of PrescribedWayOfPayment with { -- method: BankTransfer }
+  definition postal_order equals output of PrescribedWayOfPayment with { -- method: PostalOrder }
+```

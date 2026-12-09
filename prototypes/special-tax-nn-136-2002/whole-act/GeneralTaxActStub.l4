@@ -1,0 +1,9 @@
+-- Stub of the General Tax Act. The Act refers to that law in Art. 11. That law is not in L4.
+-- The value below is a placeholder. It is not the content of that law.
+-- The Catala stub is `answer_deadline equals event_date + 30 day` in drugi_zakoni_stub.catala_en.
+
+IMPORT daydate
+
+GIVEN `event date` IS A DATE
+GIVETH A DATE
+`answer deadline of the General Tax Act` `event date` MEANS `event date` PLUS 30

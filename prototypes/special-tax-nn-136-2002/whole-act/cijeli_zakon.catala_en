@@ -1,0 +1,830 @@
+# Cijeli zakon kao kod: svaka izjava Zakona
+
+> Include: ../catala/zakon_posebni_porezi.catala_en
+> Include: drugi_zakoni_stub.catala_en
+
+```catala-metadata
+## Test of 2026-12-08 and 2026-12-09. The main model holds the provisions of the Act that compute an amount or a date.
+## This file holds the other statements: the scope of the Act, the definitions, the parties, the duties, the powers,
+## the delegation, the references to other laws, the offences, and the repeal. Each block quotes the sentence that it holds.
+## Most statements are functions. Three are constants. Two give the meaning or the source of an input.
+## `verify_quotes.py --coverage` lists the statement of the Act that each block holds.
+## `run.sh` generates the log of the test in `../logs/catala-whole-act.log`.
+## `cijeli_zakon.l4` holds the same statements in L4. The test of that file is `run-l4.sh`.
+
+## The parties that the Act names. A taxpayer and an authority are values of one type.
+## "Acquirer" (stjecatelj) is in Art. 4 (2).
+declaration enumeration Party:
+  -- Producer
+  -- Importer
+  -- Buyer
+  -- Acquirer
+  -- CustomsOffice
+  -- CustomsAdministration
+  -- TaxOfficeBranch
+  -- TaxAdministration
+  -- MinisterOfFinance
+
+## Art. 2. The budget into which the taxes go.
+declaration enumeration Budget:
+  -- StateBudget
+
+## The preamble. The body that made the consolidated text, and the basis on which it did so.
+## Catala has no type for text, so each constant is a value of an enumeration.
+declaration enumeration BasisOfTheText:
+  -- Article59OfTheRulesOfProcedure
+
+declaration enumeration Maker:
+  -- LegislativeCommittee
+
+## The preamble. The published texts that the consolidated text is made of.
+declaration enumeration SourceText:
+  -- NN_139_1997
+  -- NN_105_1999
+  -- NN_55_2000
+  -- NN_127_2000
+  -- NN_107_2001
+```
+
+## Preamble
+
+Na temelju članka 59. Poslovnika Hrvatskoga sabora, Odbor za zakonodavstvo Hrvatskog sabora na 89. sjednici održanoj 14. studenoga 2002. godine, utvrdio je pročišćeni tekst Zakona o posebnim porezima na osobne automobile, ostala motorna vozila, plovila i zrakoplove.
+
+Pročišćeni tekst Zakona o posebnim porezima na osobne automobile, ostala motorna vozila, plovila i zrakoplove obuhvaća Zakon o posebnim porezima na osobne automobile, ostala motorna vozila, plovila i zrakoplove (»Narodne novine«, br. 139/97.) te njegove izmjene i dopune objavljene u »Narodnim novinama« br. 105/99., 55/00., 127/00. i 107/01. u kojima je naznačeno vrijeme njihova stupanja na snagu.
+
+```catala
+## The preamble. Two statements tell how the text was made. They are constants, and they give no function.
+## The Legislative Committee established the consolidated text on 14 November 2002.
+## The consolidated text is the Act and four amendments.
+declaration scope SourcesOfTheText:
+  output source_texts content list of SourceText
+
+scope SourcesOfTheText:
+  definition source_texts equals [ NN_139_1997; NN_105_1999; NN_55_2000; NN_127_2000; NN_107_2001 ]
+
+declaration scope MakerOfTheText:
+  output basis content BasisOfTheText
+  output maker content Maker
+  output adopted_on content date
+
+scope MakerOfTheText:
+  definition basis equals Article59OfTheRulesOfProcedure
+  definition maker equals LegislativeCommittee
+  definition adopted_on equals |2002-11-14|
+```
+
+## Članak 1.
+
+(1) Ovim se Zakonom uređuje plaćanje posebnog poreza na određene osobne automobile, ostala motorna vozila, plovila i zrakoplove koji se uvoze ili proizvode i prodaju u Republici Hrvatskoj.
+
+(2) Ovim se Zakonom uređuje i plaćanje posebnog poreza na promet upotrebljavanih osobnih automobila, ostalih motornih vozila, plovila i zrakoplova koje kupuju ili stječu pravne ili fizičke osobe.
+
+(3) Promet upotrebljavanih osobnih automobila, ostalih motornih vozila, plovila i zrakoplova iz stavka 2. ovoga članka oporezuje se po ovom Zakonu, ako se taj promet ili stjecanje ne oporezuju porezom na dodanu vrijednost prema posebnim propisima.
+
+```catala
+## Art. 1 (1). A statement of scope is a function of four facts.
+## "Određene" (certain) names no kind. The functions `IsCar`, `IsMotorcycle`, `IsVessel`, and `IsAircraft`
+## below decide whether the object is of a kind that the Act defines. That is a finding, so it is an input.
+## Reading of "se uvoze ili proizvode i prodaju": an import is taxable without a sale (Art. 8 (1)).
+declaration scope TaxedOnImportOrProduction:
+  input of_a_defined_kind content boolean
+  input imported content boolean
+  input produced_in_croatia content boolean
+  input sold_in_croatia content boolean
+  output taxed content boolean
+
+scope TaxedOnImportOrProduction:
+  label not_taxed
+  definition taxed equals false
+  exception not_taxed
+  definition taxed under condition of_a_defined_kind and (imported or (produced_in_croatia and sold_in_croatia)) consequence equals true
+
+## Art. 1 (2) and (3). The trade in used objects is taxable, unless the value added tax applies to it.
+## Every buyer is a legal or a physical person, so that clause excludes nothing.
+declaration scope TaxedOnUsedTrade:
+  input of_a_defined_kind content boolean
+  input used content boolean
+  input subject_to_vat content boolean
+  output taxed content boolean
+
+scope TaxedOnUsedTrade:
+  label not_taxed
+  definition taxed equals false
+  exception not_taxed
+  definition taxed under condition of_a_defined_kind and used and not subject_to_vat consequence equals true
+```
+
+## Članak 2.
+
+Posebni porezi iz članka 1. ovoga Zakona prihodi su državnog proračuna.
+
+```catala
+## Art. 2. A constant: the taxes are revenue of the state budget. It gives no function.
+declaration scope RevenueOfTheTaxes:
+  output budget content Budget
+
+scope RevenueOfTheTaxes:
+  definition budget equals StateBudget
+```
+
+## Članak 3.
+
+(1) Predmet oporezivanja su određeni osobni automobili, ostala motorna vozila, plovila i zrakoplovi koji se uvoze ili proizvode i prodaju u Republici Hrvatskoj, a u smislu ovoga Zakona pojedini izrazi imaju sljedeća značenja:
+
+1. osobni automobil – motorno vozilo namijenjeno prvenstveno za prijevoz putnika s najviše 9 sjedala (uračunano sjedalo vozača), koje može biti izvedeno i tako da ima pojačanu prohodnost ili kao »kombi-vozilo« kojemu se obaranjem ili vađenjem sjedala povećava prostor za utovar stvari, a izvedeno je iz koroserije osobnog automobila,
+
+Pod registracijom se razumijeva godišnja registracija.
+
+3. motocikl – motorno vozilo s dva kotača, s bočnom prikolicom i bez nje, i motorno vozilo na tri kotača ako njegova masa nije veća od 400 kg,
+
+4. plovilo – brod ili brodica (jahta) i čamac unutarnje plovidbe koje služi razonodi, športu ili rekreaciji,
+
+5. zrakoplov – svaka naprava koja se može održavati u atmosferi zbog reakcije zraka, osim reakcije zraka što se odbija od površine zemlje, koja služi za privatne svrhe.
+
+Predmet oporezivanja je promet ili drugi način stjecanja upotrebljavanih osobnih automobila, ostalih motornih vozila, plovila i zrakoplova iz članka 1. stavka 2. ovoga Zakona.
+
+```catala
+## Art. 3 (1), item 1. A definition is a function, and a finding is one of its inputs.
+## "Namijenjeno prvenstveno za prijevoz putnika" (intended mainly for the transport of passengers) is a finding.
+## The sentence also admits a design with more cargo space that comes from the body of a car. That adds no condition.
+declaration scope IsCar:
+  input mainly_for_passengers content boolean
+  input seats content integer
+  output is_car content boolean
+
+scope IsCar:
+  definition is_car equals mainly_for_passengers and seats <= 9
+
+## Art. 3 (1), item 3. "Masa nije veća od 400 kg" is a limit on a three-wheeled vehicle.
+## The wheels of the vehicle itself are counted. A sidecar adds none.
+declaration scope IsMotorcycle:
+  input wheels content integer
+  input mass_kg content decimal
+  output is_motorcycle content boolean
+
+scope IsMotorcycle:
+  label not_a_motorcycle
+  definition is_motorcycle equals false
+  exception not_a_motorcycle
+  definition is_motorcycle under condition wheels = 2 consequence equals true
+  exception not_a_motorcycle
+  definition is_motorcycle under condition wheels = 3 and mass_kg <= 400.0 consequence equals true
+
+## Art. 3 (1), item 4. "Služi razonodi, športu ili rekreaciji" (serves leisure, sport, or recreation) is a finding.
+declaration scope IsVessel:
+  input boat content boolean
+  input for_leisure_sport_or_recreation content boolean
+  output is_vessel content boolean
+
+scope IsVessel:
+  definition is_vessel equals boat and for_leisure_sport_or_recreation
+
+## Art. 3 (1), item 5. "Služi za privatne svrhe" (serves private purposes) is a finding.
+declaration scope IsAircraft:
+  input stays_in_air_by_reaction_of_air content boolean
+  input for_private_purposes content boolean
+  output is_aircraft content boolean
+
+scope IsAircraft:
+  definition is_aircraft equals stays_in_air_by_reaction_of_air and for_private_purposes
+```
+
+```catala
+## Art. 3 (1), item 2, sentence 2. This sentence fixes the meaning of one input, and it gives no function.
+## In `NewVehicle`, the input `ever_registered` means: there was an annual registration.
+## Art. 3 (2). The object of the tax on used objects is the trade or another way of acquisition.
+## `TaxedOnUsedTrade` holds that statement, and `UsedVehicleTax` in the main model holds the rate.
+```
+
+## Članak 4.
+
+(1) Porezni obveznik posebnih poreza iz članka 1. stavka 1. ovoga Zakona je uvoznik ili proizvođač.
+
+(2) Porezni obveznik posebnih poreza iz članka 1. stavka 2. ovoga Zakona je kupac ili stjecatelj.
+
+```catala
+## Art. 4 (1) and (2). Who pays is a function of the kind of tax. The Act names two candidates each time.
+declaration scope Taxpayers:
+  input tax_on_import_or_production content boolean
+  output first content Party
+  output second content Party
+
+scope Taxpayers:
+  label used_trade_first
+  definition first equals Buyer
+  label used_trade_second
+  definition second equals Acquirer
+
+  exception used_trade_first
+  definition first under condition tax_on_import_or_production consequence equals Importer
+  exception used_trade_second
+  definition second under condition tax_on_import_or_production consequence equals Producer
+```
+
+## Članak 5.
+
+2. plovilo ovisno o dužini mjereno u metrima i zrakoplov ovisno o broju sjedala.
+
+Tržišna vrijednost utvrđuje se na temelju isprava o stjecanju.
+
+```catala
+## Art. 5 (1), item 2. The base for a vessel is its length, and for an aircraft its number of seats.
+## `VesselTax` and `AircraftTax` in the main model are the functions of that base.
+
+## Art. 5 (2), sentence 2. This sentence gives the source of one input, and it gives no function.
+## `UsedVehicleTax` takes the market value as the input `declared_market_value`.
+## A person reads the value from the documents of acquisition.
+```
+
+Porezna uprava provjerava tržišnu vrijednost iskazanu u ispravama o stjecanju, pa ako utvrdi da ona nije realno iskazana poreznu osnovicu utvrđuje na temelju procjene.
+
+```catala
+## Art. 5 (3). The power. The estimate replaces the declared value only when two things hold:
+## the actor is the Tax Administration, and it found the declared value not realistic.
+## "Is the value realistic" is a finding of the authority, so it stays an input.
+## When the power applies, the authority must give an estimate. That duty is an assertion.
+declaration scope BaseByEstimate:
+  input actor content Party
+  input declared_market_value content money
+  input estimate content optional of money
+  input value_not_realistically_stated content boolean
+  internal by_tax_administration content boolean
+  internal power_applies content boolean
+  internal estimate_given content boolean
+  output base content money
+
+scope BaseByEstimate:
+  definition by_tax_administration equals match actor with pattern
+    -- TaxAdministration : true
+    -- Producer : false
+    -- Importer : false
+    -- Buyer : false
+    -- Acquirer : false
+    -- CustomsOffice : false
+    -- CustomsAdministration : false
+    -- TaxOfficeBranch : false
+    -- MinisterOfFinance : false
+
+  definition power_applies equals by_tax_administration and value_not_realistically_stated
+  definition estimate_given equals match estimate with pattern
+    -- Absent : false
+    -- Present content value : true
+
+  assertion not power_applies or estimate_given
+
+  label declared_value
+  definition base equals declared_market_value
+
+  exception declared_value
+  definition base under condition power_applies consequence equals match estimate with pattern
+    -- Absent : declared_market_value
+    -- Present content value : value
+```
+
+## Članak 7.
+
+Ako porezni obveznik iz članka 4. stavka 1. ovoga Zakona izveze proizvode na koje je plaćen posebni porez, u skladu s ovim Zakonom, ima pravo na povrat plaćenog posebnog poreza uz dokaz o izvozu i dokaz da je plaćanje iz inozemstva obavljeno u skladu s deviznim i vanjskotrgovačkim propisima.
+
+```catala
+## Art. 7 (3). The right to a refund. The actor is the taxpayer of Art. 4 (1), and three conditions hold.
+## "U skladu s deviznim i vanjskotrgovačkim propisima" (in accordance with the foreign exchange and the
+## foreign trade regulations) is a finding under other laws, so it is an input.
+declaration scope RefundRight:
+  input taxpayer content Party
+  input exported content boolean
+  input tax_paid content money
+  input proof_of_export content boolean
+  input payment_from_abroad_followed_the_rules content boolean
+  internal taxpayer_of_article_4_1 content boolean
+  output has_right content boolean
+  output refund content money
+
+scope RefundRight:
+  definition taxpayer_of_article_4_1 equals match taxpayer with pattern
+    -- Importer : true
+    -- Producer : true
+    -- Buyer : false
+    -- Acquirer : false
+    -- CustomsOffice : false
+    -- CustomsAdministration : false
+    -- TaxOfficeBranch : false
+    -- TaxAdministration : false
+    -- MinisterOfFinance : false
+
+  label no_right
+  definition has_right equals false
+  label no_refund
+  definition refund equals $0.00
+
+  exception no_right
+  definition has_right under condition taxpayer_of_article_4_1 and exported and proof_of_export and payment_from_abroad_followed_the_rules consequence equals true
+  exception no_refund
+  definition refund under condition taxpayer_of_article_4_1 and exported and proof_of_export and payment_from_abroad_followed_the_rules consequence equals tax_paid
+```
+
+## Članak 8.
+
+Porezna obveza posebnog poreza na proizvode iz članka 1. stavka 1. ovoga Zakona, pri uvozu nastaje s danom nastanka carinskoga duga, a kod proizvođača u trenutku isporuke.
+
+Porezni obveznik posebnog poreza na promet upotrebljavanih osobnih automobila, ostalih motornih vozila, plovila i zrakoplova mora nastanak porezne obveze prijaviti ispostavi Porezne uprave nadležnoj prema svom sjedištu ili prebivalištu u roku od 15 dana od dana kupnje ili stjecanja.
+
+```catala
+## Art. 8 (1). The day on which the liability arises for an import or a production.
+## On import, that day is the day of the customs debt. The Customs Act sets that day, so it is an input.
+## For the producer, it is the day of the delivery.
+declaration scope ProductionLiabilityDate:
+  input imported content boolean
+  input customs_debt_date content date
+  input delivery_date content date
+  output liability_date content date
+
+scope ProductionLiabilityDate:
+  label producer
+  definition liability_date equals delivery_date
+  exception producer
+  definition liability_date under condition imported consequence equals customs_debt_date
+
+## Art. 8 (3). The duty has an actor: the buyer of a used vehicle. "Must" is the name of the output.
+declaration scope MustReport:
+  input party content Party
+  output must content boolean
+
+scope MustReport:
+  definition must equals match party with pattern
+    -- Buyer : true
+    -- Producer : false
+    -- Importer : false
+    -- Acquirer : false
+    -- CustomsOffice : false
+    -- CustomsAdministration : false
+    -- TaxOfficeBranch : false
+    -- TaxAdministration : false
+    -- MinisterOfFinance : false
+```
+
+## Članak 9.
+
+(1) Posebni porez na proizvode iz članka 1. stavka 1. ovoga Zakona koji se uvoze ili proizvode i prodaju u Republici Hrvatskoj obračunava i naplaćuje carinarnica.
+
+Posebni porez na proizvode iz članka 1. stavka 1. ovoga Zakona koji se proizvode i prodaju u Republici Hrvatskoj porezni obveznik plaća u roku od trideset (30) dana od dana isporuke.
+
+(3) Posebni porez na promet upotrebljavanih osobnih automobila, ostalih motornih vozila, plovila i zrakoplova plaća se u roku od 15 dana od dana nastanka obveze. Posebni porez na promet obračunava i naplaćuje ispostava Porezne uprave nadležna prema sjedištu i prebivalištu poreznog obveznika.
+
+```catala
+## Art. 9 (1) and Art. 9 (3), sentence 2. Who calculates and collects the tax is a function of the kind of tax.
+declaration scope Collects:
+  input tax_on_import_or_production content boolean
+  output collector content Party
+
+scope Collects:
+  label domestic_trade
+  definition collector equals TaxOfficeBranch
+
+  exception domestic_trade
+  definition collector under condition tax_on_import_or_production consequence equals CustomsOffice
+
+## The permission follows from the competence. An authority may collect a case only if it is the collector.
+declaration scope MayCollect:
+  input tax_on_import_or_production content boolean
+  input party content Party
+  output may content boolean
+
+scope MayCollect:
+  definition may equals match party with pattern
+    -- TaxOfficeBranch : not tax_on_import_or_production
+    -- CustomsOffice : tax_on_import_or_production
+    -- Producer : false
+    -- Importer : false
+    -- Buyer : false
+    -- Acquirer : false
+    -- CustomsAdministration : false
+    -- TaxAdministration : false
+    -- MinisterOfFinance : false
+
+## Art. 9 (2). The producer pays within 30 days of the delivery. The Act does not say how the days are counted.
+declaration scope ProductionDeadlines:
+  input delivery_date content date
+  input payment_date content date
+  output payment_deadline content date
+  output payment_on_time condition
+
+scope ProductionDeadlines:
+  date round down
+  definition payment_deadline equals delivery_date + 30 day
+
+  rule payment_on_time under condition payment_date <= payment_deadline consequence fulfilled
+  rule payment_on_time under condition payment_deadline < payment_date consequence not fulfilled
+```
+
+(4) Bez dokaza o plaćenom posebnom porezu iz stavka 3. ovoga članka ne može se obaviti registracija.
+
+```catala
+## Art. 9 (4). A prohibition. The sentence does not name who registers, so the scope has no party.
+declaration scope MayRegister:
+  input proof_of_paid_tax content boolean
+  output may content boolean
+
+scope MayRegister:
+  definition may equals proof_of_paid_tax
+```
+
+## Članak 10.
+
+(1) Primjenu propisa te obračunavanja i plaćanje posebnog poreza iz članka 1. stavka 1. ovoga Zakona za proizvode koji se uvoze ili proizvode ili se prodaju u Republici Hrvatskoj nadzire Carinska uprava.
+
+(2) Obračunavanje i plaćanje posebnog poreza na promet upotrebljavanih osobnih automobila, ostalih motornih vozila, plovila i zrakoplova u tuzemstvu iz članka 1. stavka 2. ovoga Zakona nadzire Porezna uprava.
+
+```catala
+## Art. 10 (1) and (2). Who supervises is a function of the same kind of tax.
+declaration scope Supervises:
+  input tax_on_import_or_production content boolean
+  output supervisor content Party
+
+scope Supervises:
+  label domestic_trade
+  definition supervisor equals TaxAdministration
+
+  exception domestic_trade
+  definition supervisor under condition tax_on_import_or_production consequence equals CustomsAdministration
+```
+
+## Članak 11.
+
+(1) Glede žalbenog postupka, obnove postupka, zastare, obračunavanja, naplate i povrata poreza te vođenja prekršajnog postupka primjenjuju se odredbe Općega poreznog zakona.
+
+(2) Iznimno od odredbe stavka 1. ovoga članka na proizvode iz članka 1. stavka 1. ovoga Zakona koji su uvezeni te su bili predmet carinjenja primjenjuju se odredbe Carinskog zakona.
+
+```catala
+## Art. 11 (1) and (2). Which other law applies is a rule with one exception.
+declaration enumeration Law:
+  -- GeneralTaxAct
+  -- CustomsAct
+
+declaration scope ApplicableLaw:
+  input imported_and_cleared_by_customs content boolean
+  output law content Law
+
+scope ApplicableLaw:
+  label general_tax_act
+  definition law equals GeneralTaxAct
+
+  exception general_tax_act
+  definition law under condition imported_and_cleared_by_customs consequence equals CustomsAct
+
+## A reference is a call into the module of that law. The two modules here are stubs.
+declaration scope AnswerDeadline:
+  input event_date content date
+  input imported_and_cleared_by_customs content boolean
+  output deadline content date
+
+scope AnswerDeadline:
+  definition deadline equals match (output of ApplicableLaw with { -- imported_and_cleared_by_customs: imported_and_cleared_by_customs }).law with pattern
+    -- GeneralTaxAct : (output of GeneralTaxActStub with { -- event_date: event_date }).answer_deadline
+    -- CustomsAct : (output of CustomsActStub with { -- event_date: event_date }).answer_deadline
+```
+
+## Članak 12.
+
+Ministar financija može donositi propise kojima se podrobnije uređuje primjena odredbi ovoga Zakona.
+
+```catala
+## Art. 12. The delegation. Two things limit the power: the actor and the subject of the regulation.
+declaration enumeration Subject:
+  -- ApplicationOfThisAct
+  -- SomethingElse
+
+declaration scope MayAdoptRegulation:
+  input actor content Party
+  input subject content Subject
+  internal by_minister content boolean
+  internal on_application content boolean
+  output may content boolean
+
+scope MayAdoptRegulation:
+  definition by_minister equals match actor with pattern
+    -- MinisterOfFinance : true
+    -- Producer : false
+    -- Importer : false
+    -- Buyer : false
+    -- Acquirer : false
+    -- CustomsOffice : false
+    -- CustomsAdministration : false
+    -- TaxOfficeBranch : false
+    -- TaxAdministration : false
+
+  definition on_application equals match subject with pattern
+    -- ApplicationOfThisAct : true
+    -- SomethingElse : false
+
+  label no_power
+  definition may equals false
+
+  exception no_power
+  definition may under condition by_minister and on_application consequence equals true
+```
+
+## Članak 13.
+
+Porezni obveznik proizvođač iz članka 4. stavka 1. ovoga Zakona kaznit će se za prekršaj novčanom kaznom od 500,00 do 50.000,00 kuna, ako posebni porez ne obračuna, ne uplati, ne uplati u propisanom roku i ne uplati na propisani način.
+
+Porezni obveznik iz članka 4. stavka 2. ovoga Zakona kaznit će se za prekršaj novčanom kaznom u iznosu od 500,00 kuna do 20% porezne osnovice ako ne prijavi nastanak porezne obveze plaćanja posebno poreza na promet iz članka 1. stavka 2. ovoga Zakona ili taj porez ne uplati u propisanom roku.
+
+```catala
+## Art. 13 (1). The offence of a producer. The list of breaches is read as alternatives.
+declaration scope ProducerOffence:
+  input is_producer content boolean
+  input did_not_calculate content boolean
+  input did_not_pay content boolean
+  input paid_after_the_deadline content boolean
+  input paid_in_a_wrong_way content boolean
+  internal any_breach content boolean
+  output offence condition
+
+scope ProducerOffence:
+  definition any_breach equals did_not_calculate or did_not_pay or paid_after_the_deadline or paid_in_a_wrong_way
+
+  rule offence under condition is_producer and any_breach consequence fulfilled
+  rule offence under condition not (is_producer and any_breach) consequence not fulfilled
+
+## The fine. The Act sets a range. The amount in the range is a decision of the authority, so it is an input.
+declaration scope ProducerFine:
+  input offence content boolean
+  input fine content money
+  output fine_from content money
+  output fine_to content money
+  output fine_in_range condition
+
+scope ProducerFine:
+  definition fine_from equals $500.00
+  definition fine_to equals $50,000.00
+
+  rule fine_in_range under condition not offence or (fine_from <= fine and fine <= fine_to) consequence fulfilled
+  rule fine_in_range under condition offence and (fine < fine_from or fine_to < fine) consequence not fulfilled
+
+## Art. 13 (2). The offence of a buyer. The list of breaches is read as alternatives.
+declaration scope UsedTradeOffence:
+  input is_buyer content boolean
+  input did_not_report content boolean
+  input paid_after_the_deadline content boolean
+  internal any_breach content boolean
+  output offence condition
+
+scope UsedTradeOffence:
+  definition any_breach equals did_not_report or paid_after_the_deadline
+
+  rule offence under condition is_buyer and any_breach consequence fulfilled
+  rule offence under condition not (is_buyer and any_breach) consequence not fulfilled
+
+## Art. 13 (2). The range of the fine: from 500,00 kuna to 20% of the base.
+## When 20% of the base is less than 500,00 kuna, no amount is in the range. The Act does not say what applies then.
+declaration scope UsedTradeFineInRange:
+  input offence content boolean
+  input fine content money
+  input base content money
+  output fine_from content money
+  output fine_to content money
+  output fine_in_range condition
+
+scope UsedTradeFineInRange:
+  definition fine_from equals $500.00
+  definition fine_to equals base * 20%
+
+  rule fine_in_range under condition not offence or (fine_from <= fine and fine <= fine_to) consequence fulfilled
+  rule fine_in_range under condition offence and (fine < fine_from or fine_to < fine) consequence not fulfilled
+
+## Art. 13 (1), "in the prescribed way". The Act does not prescribe the way, so this scope has no rule.
+## The file uredba_ministra.catala_en holds a hypothetical regulation and adds the rule.
+declaration enumeration PaymentMethod:
+  -- BankTransfer
+  -- CashAtTheCounter
+  -- PostalOrder
+
+declaration scope PrescribedWayOfPayment:
+  input method content PaymentMethod
+  output is_prescribed content boolean
+```
+
+## Članak 14.
+
+Danom početka primjene Zakona o posebnim porezima na osobne automobile, ostala motorna vozila, plovila i zrakoplove (»Narodne novine«, br. 139/97.) prestaje važiti Zakon o posebnom porezu na uvoz automobila (»Narodne novine«, br. 51/94.).
+
+```catala
+## Art. 14. The repeal. The old Act is in force until the day on which the repealing Act enters into force.
+## This Act does not state that day, so the day is an input.
+declaration scope InForce:
+  input on_day content date
+  input entry_into_force_of_repealing_act content date
+  output old_act_in_force content boolean
+
+scope InForce:
+  definition old_act_in_force under condition on_day < entry_into_force_of_repealing_act consequence equals true
+  definition old_act_in_force under condition entry_into_force_of_repealing_act <= on_day consequence equals false
+```
+
+## Test cases
+
+```catala
+#[test] declaration scope TestData:
+  context output sources content SourcesOfTheText
+  context output maker content MakerOfTheText
+  context output revenue content RevenueOfTheTaxes
+
+scope TestData:
+  definition sources equals output of SourcesOfTheText with {}
+  definition maker equals output of MakerOfTheText with {}
+  definition revenue equals output of RevenueOfTheTaxes with {}
+
+#[test] declaration scope TestScopeOfTheAct:
+  context output imported_without_sale content TaxedOnImportOrProduction
+  context output produced_not_sold content TaxedOnImportOrProduction
+  context output produced_and_sold content TaxedOnImportOrProduction
+  context output not_a_defined_kind content TaxedOnImportOrProduction
+  context output used_trade content TaxedOnUsedTrade
+  context output used_trade_with_vat content TaxedOnUsedTrade
+
+scope TestScopeOfTheAct:
+  definition imported_without_sale equals output of TaxedOnImportOrProduction with { -- of_a_defined_kind: true -- imported: true -- produced_in_croatia: false -- sold_in_croatia: false }
+  definition produced_not_sold equals output of TaxedOnImportOrProduction with { -- of_a_defined_kind: true -- imported: false -- produced_in_croatia: true -- sold_in_croatia: false }
+  definition produced_and_sold equals output of TaxedOnImportOrProduction with { -- of_a_defined_kind: true -- imported: false -- produced_in_croatia: true -- sold_in_croatia: true }
+  definition not_a_defined_kind equals output of TaxedOnImportOrProduction with { -- of_a_defined_kind: false -- imported: true -- produced_in_croatia: false -- sold_in_croatia: false }
+  definition used_trade equals output of TaxedOnUsedTrade with { -- of_a_defined_kind: true -- used: true -- subject_to_vat: false }
+  definition used_trade_with_vat equals output of TaxedOnUsedTrade with { -- of_a_defined_kind: true -- used: true -- subject_to_vat: true }
+
+#[test] declaration scope TestDefinitions:
+  context output car_nine_seats content IsCar
+  context output car_ten_seats content IsCar
+  context output van_for_goods content IsCar
+  context output two_wheels content IsMotorcycle
+  context output three_wheels_light content IsMotorcycle
+  context output three_wheels_heavy content IsMotorcycle
+  context output four_wheels content IsMotorcycle
+  context output sailing_boat content IsVessel
+  context output fishing_boat content IsVessel
+  context output private_plane content IsAircraft
+  context output airliner content IsAircraft
+
+scope TestDefinitions:
+  definition car_nine_seats equals output of IsCar with { -- mainly_for_passengers: true -- seats: 9 }
+  definition car_ten_seats equals output of IsCar with { -- mainly_for_passengers: true -- seats: 10 }
+  definition van_for_goods equals output of IsCar with { -- mainly_for_passengers: false -- seats: 2 }
+  definition two_wheels equals output of IsMotorcycle with { -- wheels: 2 -- mass_kg: 200.0 }
+  definition three_wheels_light equals output of IsMotorcycle with { -- wheels: 3 -- mass_kg: 400.0 }
+  definition three_wheels_heavy equals output of IsMotorcycle with { -- wheels: 3 -- mass_kg: 401.0 }
+  definition four_wheels equals output of IsMotorcycle with { -- wheels: 4 -- mass_kg: 200.0 }
+  definition sailing_boat equals output of IsVessel with { -- boat: true -- for_leisure_sport_or_recreation: true }
+  definition fishing_boat equals output of IsVessel with { -- boat: true -- for_leisure_sport_or_recreation: false }
+  definition private_plane equals output of IsAircraft with { -- stays_in_air_by_reaction_of_air: true -- for_private_purposes: true }
+  definition airliner equals output of IsAircraft with { -- stays_in_air_by_reaction_of_air: true -- for_private_purposes: false }
+
+#[test] declaration scope TestTaxpayers:
+  context output on_import content Taxpayers
+  context output on_used_trade content Taxpayers
+
+scope TestTaxpayers:
+  definition on_import equals output of Taxpayers with { -- tax_on_import_or_production: true }
+  definition on_used_trade equals output of Taxpayers with { -- tax_on_import_or_production: false }
+
+#[test] declaration scope TestDutyActor:
+  context output buyer content MustReport
+  context output customs_office content MustReport
+  context output without_proof content MayRegister
+  context output with_proof content MayRegister
+
+scope TestDutyActor:
+  definition buyer equals output of MustReport with { -- party: Buyer }
+  definition customs_office equals output of MustReport with { -- party: CustomsOffice }
+  definition without_proof equals output of MayRegister with { -- proof_of_paid_tax: false }
+  definition with_proof equals output of MayRegister with { -- proof_of_paid_tax: true }
+
+#[test] declaration scope TestEstimatePower:
+  context output by_tax_administration content BaseByEstimate
+  context output by_customs_office content BaseByEstimate
+  context output realistic_value content BaseByEstimate
+  context output main_model_any_actor content UsedVehicleTax
+
+scope TestEstimatePower:
+  definition by_tax_administration equals output of BaseByEstimate with { -- actor: TaxAdministration -- declared_market_value: $20,000.00 -- estimate: Present content $10,000.00 -- value_not_realistically_stated: true }
+  definition by_customs_office equals output of BaseByEstimate with { -- actor: CustomsOffice -- declared_market_value: $20,000.00 -- estimate: Present content $10,000.00 -- value_not_realistically_stated: true }
+  definition realistic_value equals output of BaseByEstimate with { -- actor: TaxAdministration -- declared_market_value: $20,000.00 -- estimate: Present content $10,000.00 -- value_not_realistically_stated: false }
+  definition main_model_any_actor equals output of UsedVehicleTax with { -- declared_market_value: $20,000.00 -- tax_office_estimate: Present content $10,000.00 -- subject_to_vat: false -- first_order_successor: false -- mission_exempt: false }
+
+#[test] declaration scope TestRefund:
+  context output producer_with_proofs content RefundRight
+  context output producer_without_proof content RefundRight
+  context output buyer content RefundRight
+
+scope TestRefund:
+  definition producer_with_proofs equals output of RefundRight with { -- taxpayer: Producer -- exported: true -- tax_paid: $7,000.00 -- proof_of_export: true -- payment_from_abroad_followed_the_rules: true }
+  definition producer_without_proof equals output of RefundRight with { -- taxpayer: Producer -- exported: true -- tax_paid: $7,000.00 -- proof_of_export: false -- payment_from_abroad_followed_the_rules: true }
+  definition buyer equals output of RefundRight with { -- taxpayer: Buyer -- exported: true -- tax_paid: $1,000.00 -- proof_of_export: true -- payment_from_abroad_followed_the_rules: true }
+
+#[test] declaration scope TestCompetence:
+  context output collects_import content Collects
+  context output collects_domestic content Collects
+  context output supervises_import content Supervises
+  context output supervises_domestic content Supervises
+  context output customs_office_may_collect_import content MayCollect
+  context output customs_office_may_collect_domestic content MayCollect
+  context output tax_office_branch_may_collect_domestic content MayCollect
+
+scope TestCompetence:
+  definition collects_import equals output of Collects with { -- tax_on_import_or_production: true }
+  definition collects_domestic equals output of Collects with { -- tax_on_import_or_production: false }
+  definition supervises_import equals output of Supervises with { -- tax_on_import_or_production: true }
+  definition supervises_domestic equals output of Supervises with { -- tax_on_import_or_production: false }
+  definition customs_office_may_collect_import equals output of MayCollect with { -- tax_on_import_or_production: true -- party: CustomsOffice }
+  definition customs_office_may_collect_domestic equals output of MayCollect with { -- tax_on_import_or_production: false -- party: CustomsOffice }
+  definition tax_office_branch_may_collect_domestic equals output of MayCollect with { -- tax_on_import_or_production: false -- party: TaxOfficeBranch }
+
+#[test] declaration scope TestProduction:
+  context output paid_on_time content ProductionDeadlines
+  context output paid_late content ProductionDeadlines
+  context output liability_on_import content ProductionLiabilityDate
+  context output liability_of_producer content ProductionLiabilityDate
+
+scope TestProduction:
+  definition paid_on_time equals output of ProductionDeadlines with { -- delivery_date: |2002-12-02| -- payment_date: |2002-12-31| }
+  definition paid_late equals output of ProductionDeadlines with { -- delivery_date: |2002-12-02| -- payment_date: |2003-01-02| }
+  definition liability_on_import equals output of ProductionLiabilityDate with { -- imported: true -- customs_debt_date: |2002-12-05| -- delivery_date: |2002-12-07| }
+  definition liability_of_producer equals output of ProductionLiabilityDate with { -- imported: false -- customs_debt_date: |2002-12-05| -- delivery_date: |2002-12-07| }
+
+#[test] declaration scope TestDelegation:
+  context output minister_on_application content MayAdoptRegulation
+  context output minister_on_other_subject content MayAdoptRegulation
+  context output tax_administration_on_application content MayAdoptRegulation
+
+scope TestDelegation:
+  definition minister_on_application equals output of MayAdoptRegulation with { -- actor: MinisterOfFinance -- subject: ApplicationOfThisAct }
+  definition minister_on_other_subject equals output of MayAdoptRegulation with { -- actor: MinisterOfFinance -- subject: SomethingElse }
+  definition tax_administration_on_application equals output of MayAdoptRegulation with { -- actor: TaxAdministration -- subject: ApplicationOfThisAct }
+
+#[test] declaration scope TestReference:
+  context output domestic_trade content AnswerDeadline
+  context output imported_and_cleared content AnswerDeadline
+
+scope TestReference:
+  definition domestic_trade equals output of AnswerDeadline with { -- event_date: |2002-12-02| -- imported_and_cleared_by_customs: false }
+  definition imported_and_cleared equals output of AnswerDeadline with { -- event_date: |2002-12-02| -- imported_and_cleared_by_customs: true }
+
+#[test] declaration scope TestProducerOffence:
+  context output pays_late content ProducerOffence
+  context output pays_properly content ProducerOffence
+  context output not_a_producer content ProducerOffence
+
+scope TestProducerOffence:
+  definition pays_late equals output of ProducerOffence with { -- is_producer: true -- did_not_calculate: false -- did_not_pay: false -- paid_after_the_deadline: true -- paid_in_a_wrong_way: false }
+  definition pays_properly equals output of ProducerOffence with { -- is_producer: true -- did_not_calculate: false -- did_not_pay: false -- paid_after_the_deadline: false -- paid_in_a_wrong_way: false }
+  definition not_a_producer equals output of ProducerOffence with { -- is_producer: false -- did_not_calculate: true -- did_not_pay: false -- paid_after_the_deadline: false -- paid_in_a_wrong_way: false }
+
+#[test] declaration scope TestProducerFine:
+  context output no_offence content ProducerFine
+  context output fine_in_range content ProducerFine
+  context output fine_too_low content ProducerFine
+
+scope TestProducerFine:
+  definition no_offence equals output of ProducerFine with { -- offence: false -- fine: $100.00 }
+  definition fine_in_range equals output of ProducerFine with { -- offence: true -- fine: $1,000.00 }
+  definition fine_too_low equals output of ProducerFine with { -- offence: true -- fine: $100.00 }
+
+#[test] declaration scope TestBuyerOffence:
+  context output did_not_report content UsedTradeOffence
+  context output pays_on_time content UsedTradeOffence
+  context output fine_in_range content UsedTradeFineInRange
+  context output fine_too_high content UsedTradeFineInRange
+  context output empty_range content UsedTradeFineInRange
+
+scope TestBuyerOffence:
+  definition did_not_report equals output of UsedTradeOffence with { -- is_buyer: true -- did_not_report: true -- paid_after_the_deadline: false }
+  definition pays_on_time equals output of UsedTradeOffence with { -- is_buyer: true -- did_not_report: false -- paid_after_the_deadline: false }
+  definition fine_in_range equals output of UsedTradeFineInRange with { -- offence: true -- fine: $1,000.00 -- base: $20,000.00 }
+  definition fine_too_high equals output of UsedTradeFineInRange with { -- offence: true -- fine: $5,000.00 -- base: $20,000.00 }
+  definition empty_range equals output of UsedTradeFineInRange with { -- offence: true -- fine: $500.00 -- base: $1,000.00 }
+
+#[test] declaration scope TestRepeal:
+  context output before content InForce
+  context output on_the_day content InForce
+  context output after content InForce
+
+scope TestRepeal:
+  definition before equals output of InForce with { -- on_day: |1997-12-31| -- entry_into_force_of_repealing_act: |1998-01-01| }
+  definition on_the_day equals output of InForce with { -- on_day: |1998-01-01| -- entry_into_force_of_repealing_act: |1998-01-01| }
+  definition after equals output of InForce with { -- on_day: |1998-01-02| -- entry_into_force_of_repealing_act: |1998-01-01| }
+```
+
+```catala
+## The power applies and the Tax Administration gave no estimate. Run this scope with -s to see
+## the assertion fail. It has no test marker for the same reason.
+declaration scope TestPowerWithoutEstimate:
+  context output no_estimate content BaseByEstimate
+
+scope TestPowerWithoutEstimate:
+  definition no_estimate equals output of BaseByEstimate with { -- actor: TaxAdministration -- declared_market_value: $20,000.00 -- estimate: Absent -- value_not_realistically_stated: true }
+
+## The Act alone has no value for "the prescribed way". Run this scope with -s to see the gap.
+## It has no test marker, so that a test run of the Act alone does not stop here.
+declaration scope TestDelegatedDetail:
+  context output postal_order content PrescribedWayOfPayment
+
+scope TestDelegatedDetail:
+  definition postal_order equals output of PrescribedWayOfPayment with { -- method: PostalOrder }
+```

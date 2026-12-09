@@ -1,0 +1,22 @@
+# Zamjenski moduli drugih zakona
+
+Stubs. The Act refers to the General Tax Act and to the Customs Act. Those laws are not in Catala.
+Each stub below has a placeholder value. The values are not the content of those laws.
+
+```catala
+## Stub of the General Tax Act.
+declaration scope GeneralTaxActStub:
+  input event_date content date
+  output answer_deadline content date
+
+scope GeneralTaxActStub:
+  definition answer_deadline equals event_date + 30 day
+
+## Stub of the Customs Act.
+declaration scope CustomsActStub:
+  input event_date content date
+  output answer_deadline content date
+
+scope CustomsActStub:
+  definition answer_deadline equals event_date + 60 day
+```

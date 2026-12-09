@@ -1,0 +1,121 @@
+-- Uredba ministra financija: propis kao kod, u L4.
+-- Test of 2026-12-09 with L4 1.6.113 (l4-ide-build-113).
+-- Art. 12 of the Act lets the Minister of Finance adopt regulations on the application of the Act.
+-- This file stands for such a regulation. It imports the Act and gives a value for the regulation that
+-- the Act assumes. The content of the rule is hypothetical. It is here only to test the mechanism.
+-- In L4 a file that imports the Act cannot add a rule to a function of the Act. So the Act takes the
+-- regulation as an input of `is a prescribed way by` and of `producer pays the tax`, and this file
+-- passes its own regulation to them. `sam_zakon.l4` shows the error that the Act alone gives.
+
+IMPORT cijeli_zakon
+
+§ `Uredba`
+
+-- The rule of the regulation. A bank transfer and cash at the counter are prescribed ways. A postal
+-- order is not. These are examples, as in uredba_ministra.catala_en.
+GIVEN method IS A PaymentMethod
+GIVETH A BOOLEAN
+`way of the regulation` method MEANS
+    BRANCH
+      IF method EQUALS BankTransfer THEN TRUE
+      IF method EQUALS CashAtTheCounter THEN TRUE
+      OTHERWISE FALSE
+
+-- The regulation itself. The Minister of Finance adopted it, and its subject is the application of the Act.
+GIVETH A Regulation
+`the regulation of the minister` MEANS
+    Regulation WITH `adopted by` IS MinisterOfFinance, subject IS `application of this Act`, `is a prescribed way` IS `way of the regulation`
+
+-- Test (TestRegulation). The function of the Act, with the regulation as an input.
+-- TestRegulation.bank_transfer
+#EVAL `is a prescribed way by` `the regulation of the minister` BankTransfer
+-- TestRegulation.postal_order
+#EVAL `is a prescribed way by` `the regulation of the minister` PostalOrder
+
+-- Test of the link between the power and the rules (L4 only). Art. 12 gives the power to the Minister of
+-- Finance for the application of this Act. The Act reads two facts of a regulation for that: its maker
+-- and its subject. A regulation with another maker or with another subject is outside the power.
+-- The Act refuses such a regulation, and the refusal gives the reason.
+GIVETH A Regulation
+`a regulation of the Tax Administration` MEANS
+    Regulation WITH `adopted by` IS TaxAdministration, subject IS `application of this Act`, `is a prescribed way` IS `way of the regulation`
+
+GIVETH A Regulation
+`a regulation of the minister on another subject` MEANS
+    Regulation WITH `adopted by` IS MinisterOfFinance, subject IS `something else`, `is a prescribed way` IS `way of the regulation`
+
+-- TestPowerLink.minister
+#EVAL `regulation is within the power` `the regulation of the minister`
+-- TestPowerLink.other_maker
+#EVAL `regulation is within the power` `a regulation of the Tax Administration`
+-- TestPowerLink.other_subject
+#EVAL `regulation is within the power` `a regulation of the minister on another subject`
+-- TestPowerLink.other_maker_refused
+#EVAL `is a prescribed way by` `a regulation of the Tax Administration` BankTransfer
+-- TestPowerLink.other_maker_refused.reason
+#ASSERT REFUSED `is a prescribed way by` `a regulation of the Tax Administration` BankTransfer BECAUSE "the regulation acts outside the power of Art. 12"
+
+-- The limit of this link. L4 does not read the content of the rules of a regulation. A regulation of the
+-- minister with the right subject can hold any rule from a payment method to a boolean. The function
+-- `regulation is within the power` gives TRUE for it, also when its rule has nothing to do with this Act.
+-- Whether a rule regulates the application of this Act is a reading. A person must make it.
+GIVEN method IS A PaymentMethod
+GIVETH A BOOLEAN
+`a rule that does not regulate this Act` method MEANS method EQUALS PostalOrder
+
+GIVETH A Regulation
+`a regulation of the minister with that rule` MEANS
+    Regulation WITH `adopted by` IS MinisterOfFinance, subject IS `application of this Act`, `is a prescribed way` IS `a rule that does not regulate this Act`
+
+-- TestPowerLink.other_content
+#EVAL `regulation is within the power` `a regulation of the minister with that rule`
+
+-- Test of the duty of the producer with its consequence (L4 only). The delivery is on 2 December 2002.
+-- The Act alone cannot run these traces: the rule needs the regulation. The traces that need a breach
+-- first wait past the deadline, because of a limit of this build: in a chained rule, the event that shows
+-- the breach does not count for the consequence.
+-- TestProducerPaysRule.paid_in_time
+#TRACE (`producer pays the tax` `the regulation of the minister`) AT Day (Date 2 12 2002) WITH
+  PARTY Producer DOES `pay special tax` BankTransfer AT Day (Date 30 12 2002)
+-- TestProducerPaysRule.paid_in_a_wrong_way
+#TRACE (`producer pays the tax` `the regulation of the minister`) AT Day (Date 2 12 2002) WITH
+  PARTY Producer DOES `pay special tax` PostalOrder AT Day (Date 30 12 2002)
+  WAITUNTIL (Day (Date 2 1 2003))
+-- TestProducerPaysRule.not_paid
+#TRACE (`producer pays the tax` `the regulation of the minister`) AT Day (Date 2 12 2002) WITH
+  WAITUNTIL (Day (Date 2 1 2003))
+-- TestProducerPaysRule.late_then_a_fine
+#TRACE (`producer pays the tax` `the regulation of the minister`) AT Day (Date 2 12 2002) WITH
+  WAITUNTIL (Day (Date 2 1 2003))
+  PARTY Producer DOES `pay fine` 1000 AT Day (Date 15 1 2003)
+-- TestProducerPaysRule.late_then_a_fine_out_of_the_range
+#TRACE (`producer pays the tax` `the regulation of the minister`) AT Day (Date 2 12 2002) WITH
+  WAITUNTIL (Day (Date 2 1 2003))
+  PARTY Producer DOES `pay fine` 100 AT Day (Date 15 1 2003)
+  WAITUNTIL (Day (Date 20 1 2003))
+-- Art. 9 (2): 1 January 2003 is the thirtieth day after the delivery, so it is the last day.
+-- TestProducerPaysRule.paid_on_the_last_day
+#TRACE (`producer pays the tax` `the regulation of the minister`) AT Day (Date 2 12 2002) WITH
+  PARTY Producer DOES `pay special tax` BankTransfer AT Day (Date 1 1 2003)
+-- TestProducerPaysRule.paid_one_day_late
+#TRACE (`producer pays the tax` `the regulation of the minister`) AT Day (Date 2 12 2002) WITH
+  PARTY Producer DOES `pay special tax` BankTransfer AT Day (Date 2 1 2003)
+-- Art. 13 (1): the fine is from 500,00 to 50.000,00 kuna. A fine at each limit and one kuna outside it.
+-- TestProducerPaysRule.late_then_the_lowest_fine
+#TRACE (`producer pays the tax` `the regulation of the minister`) AT Day (Date 2 12 2002) WITH
+  WAITUNTIL (Day (Date 2 1 2003))
+  PARTY Producer DOES `pay fine` 500 AT Day (Date 15 1 2003)
+-- TestProducerPaysRule.late_then_the_highest_fine
+#TRACE (`producer pays the tax` `the regulation of the minister`) AT Day (Date 2 12 2002) WITH
+  WAITUNTIL (Day (Date 2 1 2003))
+  PARTY Producer DOES `pay fine` 50_000 AT Day (Date 15 1 2003)
+-- TestProducerPaysRule.late_then_a_fine_below_the_range
+#TRACE (`producer pays the tax` `the regulation of the minister`) AT Day (Date 2 12 2002) WITH
+  WAITUNTIL (Day (Date 2 1 2003))
+  PARTY Producer DOES `pay fine` 499 AT Day (Date 15 1 2003)
+  WAITUNTIL (Day (Date 20 1 2003))
+-- TestProducerPaysRule.late_then_a_fine_over_the_range
+#TRACE (`producer pays the tax` `the regulation of the minister`) AT Day (Date 2 12 2002) WITH
+  WAITUNTIL (Day (Date 2 1 2003))
+  PARTY Producer DOES `pay fine` 50_001 AT Day (Date 15 1 2003)
+  WAITUNTIL (Day (Date 20 1 2003))

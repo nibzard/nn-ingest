@@ -1,0 +1,18 @@
+-- Sam zakon: što Zakon sam ne može odgovoriti, u L4.
+-- Test of 2026-12-09 with L4 1.6.113 (l4-ide-build-113).
+-- This file imports the Act and asks for the prescribed way to pay the tax (Art. 13 (1)).
+-- The Act gives the power to prescribe that way (Art. 12), but it gives no rule for it. The Act holds
+-- the regulation as an assumed value. So each evaluation here stops with an error, and the exit code
+-- of the run is 1. `uredba_ministra.l4` passes a regulation, and there the same functions give a result.
+
+IMPORT cijeli_zakon
+
+-- TestDelegatedDetail.postal_order
+#EVAL `is a prescribed way by` `the regulation on the prescribed way` PostalOrder
+
+-- TestDelegatedDetail.bank_transfer
+#EVAL `is a prescribed way by` `the regulation on the prescribed way` BankTransfer
+
+-- TestProducerPaysRule.in_the_act_alone
+#TRACE (`producer pays the tax` `the regulation on the prescribed way`) AT Day (Date 2 12 2002) WITH
+  PARTY Producer DOES `pay special tax` BankTransfer AT Day (Date 30 12 2002)

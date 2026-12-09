@@ -5,7 +5,8 @@ Pročišćeni tekst obuhvaća Zakon (NN 139/97) i izmjene i dopune (NN 105/99, 5
 Izvori: https://narodne-novine.nn.hr/eli/sluzbeni/2002/136/2196 i https://narodne-novine.nn.hr/eli/sluzbeni/2003/44/573
 
 Tekst izvan blokova koda je citat iz Zakona. Neracunske odredbe (nadzor, ovlasti, postupak)
-nisu formalizirane. Tablice iz članka 6. stavka 1. točke 2. i 3. uzete su iz Ispravka, jer su u
+nisu formalizirane ovdje. Formalizirane su u whole-act/cijeli_zakon.catala_en, koja uključuje
+ovu datoteku. Tablice iz članka 6. stavka 1. točke 2. i 3. uzete su iz Ispravka, jer su u
 objavljenom pročišćenom tekstu pogrešne.
 
 ## Vrste podataka
@@ -213,11 +214,19 @@ smatraju novim u smislu članka 3. stavka 1. točke 2. ovoga Zakona povećava se
 ```catala
 ## Reading A: the 100% increase replaces the 50% increase for vehicles that are not new and
 ## have a large engine. A new vehicle with a large engine gets no increase.
+## Art. 7 (1) exempts a mission from the tax. The tax has two steps. The first step is the table
+## amount with the increase, in the internal variable tax_with_increase. The second step is the
+## exemption of a mission, which is the one exception to that first step.
+## The sweep of 2026-12-09 found a defect in the first form of this scope. The exemption was an
+## exception to the table amount only. For a used vehicle of a mission, Catala stopped with a
+## conflict between the increase and the exemption. A rule of Catala 1.3.2 can be an exception
+## to one label only, so the exemption needs the internal variable.
 declaration scope RoadVehicleTax:
   input vehicle content RoadVehicle
   input mission_exempt content boolean
   internal table_tax content money
   internal large_engine content boolean
+  internal tax_with_increase content money
   output tax content money
 
 scope RoadVehicleTax:
@@ -227,15 +236,18 @@ scope RoadVehicleTax:
     -- Motorcycle : 250 < vehicle.displacement
 
   label table_amount
-  definition tax equals table_tax
+  definition tax_with_increase equals table_tax
 
   label not_new exception table_amount
-  definition tax under condition not vehicle.is_new consequence equals table_tax * (100% + 50%)
+  definition tax_with_increase under condition not vehicle.is_new consequence equals table_tax * (100% + 50%)
 
   exception not_new
-  definition tax under condition not vehicle.is_new and large_engine consequence equals table_tax * (100% + 100%)
+  definition tax_with_increase under condition not vehicle.is_new and large_engine consequence equals table_tax * (100% + 100%)
 
-  exception table_amount
+  label with_exemption
+  definition tax equals tax_with_increase
+
+  exception with_exemption
   definition tax under condition mission_exempt consequence equals $0.00
 ```
 
@@ -504,6 +516,7 @@ scope TestVersions:
   context output used_small_car content money
   context output used_large_car content money
   context output used_large_motorcycle content money
+  context output used_large_car_of_a_mission content money
 
 scope TestIncrease:
   definition new_small equals RoadVehicle { -- kind: Car -- sale_price: $60,000.00 -- customs_base: Absent -- customs_duty: $0.00 -- displacement: 1596 -- is_new: true }
@@ -513,6 +526,8 @@ scope TestIncrease:
   definition used_small_car equals (output of RoadVehicleTax with { -- vehicle: used_small -- mission_exempt: false }).tax
   definition used_large_car equals (output of RoadVehicleTax with { -- vehicle: used_large -- mission_exempt: false }).tax
   definition used_large_motorcycle equals (output of RoadVehicleTax with { -- vehicle: RoadVehicle { -- kind: Motorcycle -- sale_price: $60,000.00 -- customs_base: Absent -- customs_duty: $0.00 -- displacement: 251 -- is_new: false } -- mission_exempt: false }).tax
+  ## Art. 7 (1) is an exception to the increase of Art. 6 (2): a used vehicle of a mission pays nothing.
+  definition used_large_car_of_a_mission equals (output of RoadVehicleTax with { -- vehicle: used_large -- mission_exempt: true }).tax
 ```
 
 ```catala
@@ -520,6 +535,7 @@ scope TestIncrease:
   context output nine_m_no_cabin content money
   context output nine_m_cabin content money
   context output thirteen_m_no_cabin content money
+  context output thirteen_m_cabin content money
   context output twenty_m_cabin content money
   context output seven_m_no_cabin_40_kw content money
   context output seven_m_cabin_40_kw content money
@@ -532,6 +548,7 @@ scope TestVesselTax:
   definition nine_m_no_cabin equals (output of VesselTax with { -- vessel: Vessel { -- length_m: 9.0 -- has_cabin: false -- engine_power_kw: 0.0 -- commercial_fishing: false } }).tax
   definition nine_m_cabin equals (output of VesselTax with { -- vessel: Vessel { -- length_m: 9.0 -- has_cabin: true -- engine_power_kw: 0.0 -- commercial_fishing: false } }).tax
   definition thirteen_m_no_cabin equals (output of VesselTax with { -- vessel: Vessel { -- length_m: 13.0 -- has_cabin: false -- engine_power_kw: 0.0 -- commercial_fishing: false } }).tax
+  definition thirteen_m_cabin equals (output of VesselTax with { -- vessel: Vessel { -- length_m: 13.0 -- has_cabin: true -- engine_power_kw: 0.0 -- commercial_fishing: false } }).tax
   definition twenty_m_cabin equals (output of VesselTax with { -- vessel: Vessel { -- length_m: 20.0 -- has_cabin: true -- engine_power_kw: 0.0 -- commercial_fishing: false } }).tax
   definition seven_m_no_cabin_40_kw equals (output of VesselTax with { -- vessel: Vessel { -- length_m: 7.0 -- has_cabin: false -- engine_power_kw: 40.0 -- commercial_fishing: false } }).tax
   definition seven_m_cabin_40_kw equals (output of VesselTax with { -- vessel: Vessel { -- length_m: 7.0 -- has_cabin: true -- engine_power_kw: 40.0 -- commercial_fishing: false } }).tax

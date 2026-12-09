@@ -1,0 +1,57 @@
+-- Facts of L4 1.6.113 that the model of the Act depends on. `run-l4.sh` runs this file.
+-- Test of 2026-12-09 with L4 1.6.113 (l4-ide-build-113).
+
+IMPORT daydate
+
+§ `NOT`
+
+-- NOT applies to the whole expression to its right, to the end of the chain. The first result is TRUE.
+-- TestNot.chain
+#EVAL NOT 5 AT MOST 8 AND FALSE
+-- TestNot.comparison_in_parentheses
+#EVAL NOT (5 AT MOST 8) AND FALSE
+-- TestNot.not_and_comparison_in_parentheses
+#EVAL (NOT 5 AT MOST 8) AND FALSE
+-- TestNot.not_and_comparison_in_two_parentheses
+#EVAL (NOT (5 AT MOST 8)) AND FALSE
+-- TestNot.chain_with_or
+#EVAL NOT 5 AT MOST 8 OR FALSE
+-- TestNot.chain_with_or_in_parentheses
+#EVAL (NOT 5 AT MOST 8) OR FALSE
+-- TestNot.last_operand
+#EVAL 5 AT MOST 8 AND NOT FALSE
+
+§ `Numbers`
+
+-- The numbers are exact fractions. A calculation in double precision gives other results for the first
+-- three cases. The log shows the number with at most 17 significant digits, so "1 / 3" is not equal to
+-- the digits that the log shows.
+-- TestNumbers.tenths
+#EVAL 0.1 PLUS 0.2
+-- TestNumbers.tenths_equal
+#EVAL 0.1 PLUS 0.2 EQUALS 0.3
+-- TestNumbers.tenths_again
+#EVAL 0.1 PLUS 0.7
+-- TestNumbers.third
+#EVAL 1 / 3
+-- TestNumbers.third_times_three
+#EVAL 1 / 3 TIMES 3
+-- TestNumbers.third_is_not_the_printed_digits
+#EVAL 1 / 3 EQUALS 0.3333333333333333
+-- TestNumbers.product_of_two_big_numbers
+#EVAL 12345678901234567890 TIMES 12345678901234567890
+-- TestNumbers.above_the_exact_range_of_a_double
+#EVAL 9007199254740993
+
+§ `Dates`
+
+-- A date that does not exist is not an error. L4 changes it to another date, and l4 check reports
+-- nothing. Catala reports such a date as an error.
+-- TestDates.february_29_of_a_common_year
+#EVAL Date 29 2 2001
+-- TestDates.april_31
+#EVAL Date 31 4 2001
+-- TestDates.day_zero
+#EVAL Date 0 1 2001
+-- TestDates.month_zero
+#EVAL Date 1 0 2001

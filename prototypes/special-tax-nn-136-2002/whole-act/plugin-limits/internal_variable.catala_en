@@ -1,0 +1,212 @@
+# Limit of the proof plugin: a rule that reads an internal variable
+
+Test of 2026-12-08 with the proof plugin 1.3.2. The plugin does not translate a rule or
+an exception whose condition reads an internal variable: "[Z3 encoding] ErrorOnEmpty
+unsupported". It does not translate an assertion that reads an internal variable either:
+"[Z3 encoding] TDefault type not supported". A rule or an assertion that reads an input
+or an output causes no problem. Each scope below has one of these forms. The result of
+each scope is in the log of the test, in `../../logs/catala-whole-act.log`.
+
+```catala
+declaration enumeration Kind2:
+  -- Car
+  -- Motorcycle
+
+declaration enumeration Kind8:
+  -- P1
+  -- P2
+  -- P3
+  -- P4
+  -- P5
+  -- P6
+  -- P7
+  -- P8
+
+## A. A plain definition of an internal variable. An output reads it. Result: no errors.
+declaration scope LA:
+  input a content boolean
+  input b content boolean
+  internal any content boolean
+  output x content boolean
+
+scope LA:
+  definition any equals a or b
+  definition x equals any
+
+## B. An output from a match on an enumeration of two constructors. Result: no errors.
+declaration scope LB:
+  input kind content Kind2
+  output large content boolean
+
+scope LB:
+  definition large equals match kind with pattern
+    -- Car : true
+    -- Motorcycle : false
+
+## C. An output from a match on an enumeration of eight constructors. Result: no errors.
+declaration scope LC:
+  input party content Kind8
+  output is_five content boolean
+
+scope LC:
+  definition is_five equals match party with pattern
+    -- P1 : false
+    -- P2 : false
+    -- P3 : false
+    -- P4 : false
+    -- P5 : true
+    -- P6 : false
+    -- P7 : false
+    -- P8 : false
+
+## D. An internal variable from a match. A plain definition reads it. Result: no errors.
+declaration scope LD:
+  input party content Kind2
+  internal is_car content boolean
+  output x content boolean
+
+scope LD:
+  definition is_car equals match party with pattern
+    -- Car : true
+    -- Motorcycle : false
+  definition x equals is_car
+
+## E. A condition output. The rules read the internal variable. Result: translation failed.
+declaration scope LE:
+  input a content boolean
+  internal any content boolean
+  output c condition
+
+scope LE:
+  definition any equals a
+  rule c under condition any consequence fulfilled
+  rule c under condition not any consequence not fulfilled
+
+## F. A condition output. The rules read the input. Result: no errors.
+declaration scope LF:
+  input a content boolean
+  output c condition
+
+scope LF:
+  rule c under condition a consequence fulfilled
+  rule c under condition not a consequence not fulfilled
+
+## G. A condition output. The rules read only the input. Result: no errors.
+declaration scope LG:
+  input a content boolean
+  internal any content boolean
+  output c condition
+
+scope LG:
+  definition any equals a
+  rule c under condition a consequence fulfilled
+  rule c under condition not a consequence not fulfilled
+
+## H. A content output. The definitions read the internal variable. Result: translation failed.
+declaration scope LH:
+  input a content boolean
+  internal any content boolean
+  output x content boolean
+
+scope LH:
+  definition any equals a
+  definition x under condition any consequence equals true
+  definition x under condition not any consequence equals false
+
+## I. An assertion reads an internal variable from a match. Result: translation failed for both variables.
+declaration scope LI:
+  input actor content Kind2
+  internal is_car content boolean
+  output x content boolean
+
+scope LI:
+  definition is_car equals match actor with pattern
+    -- Car : true
+    -- Motorcycle : false
+  assertion is_car
+  definition x equals is_car
+
+## J. Two internal variables. An exception reads one of them. Result: translation failed.
+declaration scope LJ:
+  input party content Kind8
+  input flag content boolean
+  internal is_five content boolean
+  internal applies content boolean
+  output x content boolean
+
+scope LJ:
+  definition is_five equals match party with pattern
+    -- P1 : false
+    -- P2 : false
+    -- P3 : false
+    -- P4 : false
+    -- P5 : true
+    -- P6 : false
+    -- P7 : false
+    -- P8 : false
+  definition applies equals is_five and flag
+
+  label base
+  definition x equals false
+
+  label not_base exception base
+  definition x under condition applies consequence equals true
+
+## K. A content output. An exception reads another output. Result: no errors.
+declaration scope LK:
+  input a content boolean
+  output lo content integer
+  output x content boolean
+
+scope LK:
+  definition lo equals 3
+
+  label base
+  definition x equals false
+
+  label not_base exception base
+  definition x under condition lo = 3 and a consequence equals true
+
+## L. A content output. An exception reads an input. Result: no errors.
+declaration scope LL:
+  input a content boolean
+  output x content boolean
+
+scope LL:
+  label base
+  definition x equals false
+
+  label not_base exception base
+  definition x under condition a consequence equals true
+
+## M. An assertion reads an output that comes from a match. Result: no errors.
+declaration scope LM:
+  input actor content Kind2
+  output is_car content boolean
+
+scope LM:
+  definition is_car equals match actor with pattern
+    -- Car : true
+    -- Motorcycle : false
+  assertion is_car
+
+## N. A plain definition of an internal variable reads another internal variable. Result: no errors.
+declaration scope LN:
+  input party content Kind8
+  internal is_five content boolean
+  internal applies content boolean
+  output x content boolean
+
+scope LN:
+  definition is_five equals match party with pattern
+    -- P1 : false
+    -- P2 : false
+    -- P3 : false
+    -- P4 : false
+    -- P5 : true
+    -- P6 : false
+    -- P7 : false
+    -- P8 : false
+  definition applies equals is_five
+  definition x equals applies
+```
