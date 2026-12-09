@@ -1,0 +1,6 @@
+# Ispravak Zakona o radu, NN 65/1995, act 1168. One instruction.
+source nn-65-1995-act-1168.corrigendum.md corrigendum
+title Ispravak Zakona o radu, NN 65/1995
+@0
+| U Članku 181. stavku 5. riječi: [q1] treba brisati.
+181.5 delete q1

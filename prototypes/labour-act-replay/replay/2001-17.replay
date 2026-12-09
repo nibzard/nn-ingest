@@ -1,0 +1,494 @@
+# Zakon o izmjenama i dopunama Zakona o radu, NN 17/2001, act 309. Seventy-seven own articles.
+# The compiler wrote the regular records. A person wrote the blocks with a line "manual".
+# The repairs correct defects of the official text that the dataset copies. Each one is a quote
+# that opens where it must close, or a quote that never closes.
+source nn-17-2001-act-309.amendment.md amendment
+title Zakon o izmjenama i dopunama Zakona o radu, NN 17/2001
+! 'takav rad.”' -> 'takav rad.'
+! 'prekovremenog rada, “.' -> 'prekovremenog rada, ”'
+! 'zbrinjavanja viška radnika, “.' -> 'zbrinjavanja viška radnika, ”'
+! 'U članku 229. točki 3. iza brojke: “199. “' -> 'U članku 229. točki 3. iza brojke: “199. ”'
+! 'U članku 230. točki 3. iza brojke: “199. “' -> 'U članku 230. točki 3. iza brojke: “199. ”'
+@1
+| U Zakonu o radu ([q1], br. 38/95., 54/95. i 65/95.) u članku 2. u zagradi iza riječi: [q2] dodaju se riječi: [q3].
+note the amending text quotes the word with a comma; the act has no comma there. The consolidated text of 2004 prints a comma in front of the new words
+2 after «zaposlenik» : +", " +q3
+
+@2
+| U članku 3. stavku 1. iza otvorene zagrade dodaju se riječi: [q1].
+3.1 after "(" : +q1
+| Iza stavka 1. dodaje se novi stavak 2. koji glasi: [q2]
+3 insert_para_after 1 = q2
+| Dosadašnji stavci 2. i 3. postaju stavci 3. i 4.
+3 renumber old 2, 3 -> 3, 4
+
+@3
+| U čanku 6. iza riječi: [q1] stavlja se zarez i dodaju riječi: [q2].
+6 after q1 : +"," +q2
+
+@4
+| U članku 7. stavku 1. iza riječi: [q1] briše se točka i dodaju se riječi: [q2].
+7.1 after q1 : -"." +q2
+
+@5
+| Iza članka 7. dodaje se podnaslov: [q1] i članak 7.a koji glasi: [q2]
+7 insert_article_after = q2 title q1
+
+@6
+| U članku 10. stavku 4. iza riječi: [q1] dodaju se riječi: [q2].
+10.4 after q1 : +q2
+
+@7
+| U članku 11. stavku 3. riječi: [q1] zamjenjuju se riječima: [q2].
+note the amending text quotes the act inexactly
+11.3 approx q1 with q2
+| Stavak 5. briše se.
+11.5 delete
+| Dosadašnji stavci 6. i 7. postaju stavci 5. i 6.
+11 renumber old 6, 7 -> 5, 6
+
+@8
+| Iza članka 12. dodaje se podnaslov: [q1]i članak 12.a koji glasi: [q2]
+12 insert_article_after = q2 title q1
+
+@9
+| U članku 16. stavku 6. riječi: [q1] zamjenjuju se riječima: [q2].
+note the amending text quotes the act inexactly
+16.6 approx q1 with q2
+
+@10
+| U članku 17. stavku 6. riječi: [q1] zamjenjuju se riječima: [q2].
+note the amending text quotes the act inexactly
+17.6 approx q1 with q2
+
+@11
+| U članku 30. stavku 1. i 2. riječi: [q1] zamjenjuju se riječima: [q2].
+30.1 replace q1 with q2
+30.2 replace q1 with q2
+
+@12
+| U članku 35. stavku 1. iza riječi: [q1] dodaju se riječi: [q2]
+35.1 after q1 : +q2
+| te iza riječi: [q3] dodaju se riječi: [q4].
+35.1 after q3 : +q4
+| Iza stavka 5. dodaju se novi stavci 6., 7., 8. i 9. koji glase: [q5]
+35 insert_para_after 5 = q5
+| Dosadašnji stavci 6. i 7. postaju stavci 10. i 11.
+35 renumber old 6, 7 -> 10, 11
+
+@13
+| U članku 42. stavak 2. mijenja se i glasi: [q1]
+42.2 = q1
+
+@14
+| U članku 43. stavku 1. podstavku 1. i 2. riječ: [q1] zamjenjuje se riječima: [q2].
+43.1/-1 replace q1 with q2
+43.1/-2 replace q1 with q2
+
+@15
+| U članku 48. stavku 3. brojka: [q1] zamjenjuje se brojkom: [q2].
+48.3 replace q1 with q2
+
+@16
+| U članku 49. dodaje se stavak 5. koji glasi: [q1]
+49 insert_para_after 4 = q1
+
+@17
+| Podnaslov iznad članka 63. mijenja se i glasi: [q1].
+title(63) = q1
+| U članku 63. stavak 1. mijenja se i glasi: [q2]
+63.1 = q2
+| U stavku 2. riječi: [q3] zamjenjuju se riječima: [q4], a riječ: [q5] zamjenjuje se riječju: [q6].
+note the amending text quotes the act inexactly
+63.2 approx q3 with q4
+63.2 replace q5 with q6
+
+@18
+| U članku 66. stavku 1. riječi: [q1] zamjenjuju se riječima: [q2].
+note the amending text quotes the act inexactly
+66.1 approx q1 with q2
+| Iza stavka 2. dodaje se novi stavak 3. koji glasi: [q3]
+66 insert_para_after 2 = q3
+| U dosadašnjem stavku 3. koji postaje stavak 4. riječi: [q4] zamjenjuju se riječima: [q5].
+66.3 replace old q4 with q5
+66 renumber old 3 -> 4
+| U dosadašnjem stavku 4. koji postaje stavak 5. brojka: [q6] zamjenjuje se brojkom: [q7].
+66.4 replace old q6 with q7
+66 renumber old 4 -> 5
+| Dosadašnji stavci 5. do 7. postaju stavci 6. do 8.
+66 renumber old 5, 6, 7 -> 6, 7, 8
+
+@19
+| U podnaslovu iznad članka 67. riječ: [q1] zamjenjuje se riječima: [q2].
+title(67) replace q1 with q2
+
+@20
+| U članku 67. dodaje se novi stavak 3. koji glasi: [q1]
+67 insert_para_after 2 = q1
+| Dosadašnji stavak 3. postaje stavak 4.
+67 renumber old 3 -> 4
+
+@21
+| U članku 69. stavku 2. riječi: [q1] zamjenjuju se riječima: [q2].
+69.2 replace q1 with q2
+| Iza stavka 2. dodaje se novi stavak 3. koji glasi: [q3]
+69 insert_para_after 2 = q3
+| Dosadašnji stavak 3. postaje stavak 4.
+69 renumber old 3 -> 4
+
+@22
+| U članku 70. stavak 2. mijenja se i glasi: [q1]
+70.2 = q1
+
+@23
+| U podnaslovu iznad članka 71. riječ: [q1] zamjenjuje se riječju: [q2].
+title(71) replace q1 with q2
+
+@24
+| U članku 71. stavcima 1., 2. i 3. riječ: [q1] zamjenjuje se riječju: [q2].
+71.1 replace q1 with q2
+71.2 replace q1 with q2
+71.3 replace q1 with q2
+| U stavku 3. riječi: [q3] zamjenjuju se riječju: [q4].
+71.3 replace q3 with q4
+
+@25
+| U članku 72. riječi: [q1] zamjenjuju se rječima: [q2], a riječi: [q3] zamjenjuju se riječima: [q4]
+72 replace q1 with q2
+72 replace q3 with q4
+
+@26
+| U članku 75. riječi: [q1] zamjenjuju se riječima: [q2].
+75 replace q1 with q2
+
+@27
+| U članku 77. stavku 1. riječi: [q1] zamjenjuju se riječima: [q2], a riječi: [q3] zamjenjuju se riječima: [q4].
+77.1 replace q1 with q2
+77.1 replace q3 with q4
+
+@28
+| U podnaslovu iznad članka 78. riječi: [q1] zamjenjuju se riječima: [q2].
+title(78) replace q1 with q2
+
+@29
+| U članku 78. stavku 1. riječi: [q1] zamjenjuju se riječima: [q2].
+78.1 replace q1 with q2
+| U stavku 3. riječi: [q3] zamjenjuju se riječima: [q4].
+78.3 replace q3 with q4
+
+@30
+| U članku 79. stavku 2. iza riječi: [q1] dodaju se riječi: [q2]
+79.2 after q1 : +q2
+
+@31
+| Članak 83. mijenja se i glasi: [q1]
+83 = q1
+
+@32
+| Iza članka 83. dodaje se podnaslov: [q1] i članak 83.a koji glasi: [q2]
+83 insert_article_after = q2 title q1
+
+@33
+| U podnaslovu iznad članka 87. riječ: [q1] zamjenjuje se riječju: [q2].
+title(87) replace q1 with q2
+
+@34
+| U članku 88. u četvrtom retku iza riječi: [q1] dodaju se riječi: [q2].
+note the locator names the fourth printed row; the word is in the article three times. The consolidated text of 2004 prints the new words after the third "plaće"
+88 after q1 #3 : +q2
+
+@35
+| U članku 95. stavku 1. riječ: [q1] zamjenjuje se riječju: [q2].
+95.1 replace q1 with q2
+| U stavku 2. riječ: [q3] zamjenjuje se riječju: [q4].
+95.2 replace q3 with q4
+
+@36
+| U članku 102. dodaje se stavak 3. koji glasi: [q1]
+102 insert_para_after 2 = q1
+
+@37
+| U članku 103. točki 3. iza zareza dodaju se riječi: [q1]
+103.1.3 after "," : +q1
+| U točki 4. iza riječi: [q2] dodaje se riječ: [q3].
+103.1.4 after q2 : +q3
+
+@38
+| U članku 106. stavku 5. riječ: [q1] zamjenjuje se riječju: [q2], a riječ: [q3] zamjenjuje se riječju: [q4].
+106.5 replace q1 with q2
+106.5 replace q3 with q4
+| U stavku 6. riječi: [q5] zamjenjuju se riječima: [q6].
+106.6 replace q5 with q6
+| Iza stavka 8. dodaje se stavak 9. koji glasi: [q7]
+106 insert_para_after 8 = q7
+
+@39
+| U članku 110. stavku 1. na kraju teksta umjesto točke stavlja se zarez i dodaju riječi: [q1].
+110.1 end : -"." +"," +q1
+
+@40
+| U članku 113. iza stavka 1. dodaje se novi stavak 2. koji glasi: [q1]
+113 insert_para_after 1 = q1
+| Dosadašnji stavci 2. do 5. postaju stavci 3. do 6.
+113 renumber old 2, 3, 4, 5 -> 3, 4, 5, 6
+
+@41
+| U članku 114. stavku 2. riječi: [q1] zamjenjuju se riječima: [q2].
+114.2 replace q1 with q2
+| Iza stavka 2. dodaju se stavci 3. i 4. koji glase: [q3]
+114 insert_para_after 2 = q3
+
+@42
+| U članku 118. dodaje se stavak 3. koji glasi: [q1]
+118 insert_para_after 2 = q1
+
+@43
+| U članku 126. iza stavka 2. dodaje se novi stavak 3. koji glasi: [q1]
+126 insert_para_after 2 = q1
+| Dosadašnji stavak 3. postaje stavak 4.
+126 renumber old 3 -> 4
+| U dosadašnjem stavku 4. koji postaje stavak 5. riječi: [q2] zamjenjuju se riječima: [q3].
+126.4 replace old q2 with q3
+126 renumber old 4 -> 5
+
+@44
+| Članak 129. mijenja se i glasi: [q1]
+129 = q1
+
+@45
+| U članku 137. stavku 2. riječi: [q1] brišu se.
+note the amending text quotes the act inexactly
+137.2 approx q1
+
+@46
+| U članku 139. stavku 6. umjesto točke stavlja se zarez i dodaju riječi: [q1]
+139.6 end : -"." +"," +q1
+
+@47
+| U članku 140. stavku 2. umjesto točke stavlja se zarez i dodaju riječi: [q1].
+140.2 end : -"." +"," +q1
+
+@48
+| U članku 141. dodaje se stavak 6. koji glasi: [q1]
+141 insert_para_after 5 = q1
+
+@49
+| U članku 142. dodaje se stavak 7. koji glasi: [q1]
+142 insert_para_after 6 = q1
+
+@50
+| U članku 143. stavku 1. iza riječi: [q1] stavlja se zarez i dodaje riječ: [q2].
+143.1 after q1 : +"," +q2
+| U stavku 2. iza riječi: [q3] dodaju se riječi: [q4]
+143.2 after q3 : +q4
+| U stavku 3. riječ: [q5] zamjenjuje se riječju: [q6].
+note the official text of 1995 prints "naplale"; the amending text quotes the correct form
+143.3 approx q5 with q6
+
+@51
+| U članku 144. iza podstavka 3. dodaje se novi podstavak 4. koji glasi: [q1]
+144.1/-3 insert_dash_after = q1
+| Podstavci 4. i 5. postaju podstavci 5. i 6.
+skip the items with a dash have no number in the text of the act, so the new order needs no record
+| Dodaje se stavak 2. koji glasi: [q2]
+144 insert_para_after 1 = q2
+
+@52
+| U članku 145. stavku 2. iza podstavka 2. dodaje se novi podstavak 3. koji glasi: [q1].
+145.2/-2 insert_dash_after = q1
+| Dosadašnji podstavci 3. do 9. postaju podstavci 4. do 10.
+skip the items with a dash have no number in the text of the act, so the new order needs no record
+| U stavku 8. iza riječi: [q2] dodaju se riječi: [q3].
+145.8 after q2 : +q3
+| U stavku 9. riječi: [q4] zamjenjuju se riječima: [q5].
+note the amending text quotes the act inexactly
+145.9 approx q4 with q5
+| U stavku 11. riječ: [q6] zamjenjuje se riječju: [q7].
+145.11 replace q6 with q7
+
+@53
+| U članku 146. stavku 1. iza podstavka 4. dodaju se novi podstavci 5. i 6. koji glase: [q1]
+146.1/-4 insert_dash_after = q1
+| Dosadašnji podstavci 5. i 6. postaju podstavci 7. i 8.
+skip the items with a dash have no number in the text of the act, so the new order needs no record
+| U stavku 3. iza riječi: [q2] stavlja se zarez, a riječi: [q3] brišu se.
+skip paragraph 3 of Article 146 has no word "dužan" in the official text of 1995, and the consolidated text of 2004 shows no trace of this change
+
+| Iza stavka 3. dodaje se novi stavak 4. koji glasi: [q4]
+146 insert_para_after 3 = q4
+| Dosadašnji stavak 4. postaje stavak 5.
+146 renumber old 4 -> 5
+
+@54
+| U članku 150. dodaju se stavci 3. do 6. koji glase: [q1]
+150 insert_para_after 2 = q1
+
+@55
+| Iza članka 158. dodaje se podnaslov: [q1]i članak 158.a koji glasi: [q2]
+158 insert_article_after = q2 title q1
+
+@56
+| U članku 165. stavku 2. riječi: [q1] zamjenjuju se riječima: [q2]
+165.2 replace q1 with q2
+
+@57
+| U članku 171. stavku 1. iza riječi: [q1] dodaju se riječi: [q2].
+171.1 after q1 : +q2
+
+@58
+| U članku 173. iza stavka 2. dodaju se novi stavci 3. i 4. koji glase: [q1]
+173 insert_para_after 2 = q1
+| Dosadašnji stavak 3. briše se.
+173.3 delete old
+
+@59
+| U članku 182. stavak 1. mijenja se i glasi: [q1]
+182.1 = q1
+
+@60
+| Iza članka 182. dodaje se podnaslov: [q1] i članak 182.a koji glasi: [q2]
+182 insert_article_after = q2 title q1
+
+@61
+| U članku 183. stavku 1. točki 2. riječi: [q1] brišu se.
+183.1.2 delete q1
+
+@62
+| U članku 186. stavci 3. i 4. mijenjaju se i glase: [q1]
+186.3..4 = q1
+| Stavci 5. do 9. brišu se.
+186.5..9 delete
+| Dosadašnji stavak 10. postaje stavak 5.
+186 renumber old 10 -> 5
+
+@63
+| Članak 196. mijenja se i glasi: [q1]
+196 = q1
+
+@64
+| Podnaslov iznad članka 197. i članak 197. mijenjaju se i glase: [q1]
+197 = q1 title
+
+@65
+| Članak 199. mijenja se i glasi: [q1]
+199 = q1
+
+@66
+| U članku 210. stavku 1. briše se točka i dodaju se riječi: [q1].
+210.1 end : -"." +q1
+
+@67
+| U članku 217. stavku 1. briše se točke i dodaju riječi: [q1].
+217.1 end : -"." +q1
+| U stavku 2. riječi: [q2] zamjenjuju se riječima: [q3].
+217.2 replace q2 with q3
+| U stavku 3. riječi: [q4] zamjenjuju se riječima: [q5].
+217.3 replace q4 with q5
+| U stavku 5. riječi: [q6] zamjenjuju se riječima: [q7].
+217.5 replace q6 with q7
+
+@68
+| U članku 228. stavku 1. u uvodnoj rečenici brojka: [q1] zamjenjuje se brojkom: [q2], a brojka [q3] zamjenjuje se brojkom: [q4], a iza riječi: [q5] dodaju se riječi: [q6].
+228.1 replace q1 with q2
+228.1 replace q3 with q4
+228.1 after q5 : +q6
+| Iza točke 1. dodaje se točka 1.a koja glasi: [q7]
+228.1.1 insert_item_after = q7
+| Iza točke 4. dodaje se točka 4.a koja glasi: [q8]
+228.1.4 insert_item_after = q8
+| U točki 5. riječi: [q9] zamjenjuju se riječima: [q10].
+228.1.5 replace q9 with q10
+| U točki 6. brojka: [q11] zamjenjuje se brojkom: [q12].
+228.1.6 replace q11 with q12
+| Iza točke 7. dodaje se točka 7.a koja glasi: [q13]
+228.1.7 insert_item_after = q13
+| Iza točke 12. dodaje se točka 12.a koja glasi: [q14]
+228.1.12 insert_item_after = q14
+| Iza točke 14. dodaje se točka 14.a koja glasi: [q15]
+228.1.14 insert_item_after = q15
+| Iza točke 27. dodaju se točke 27.a, 27.b i 27.c koje glase: [q16]
+228.1.27 insert_item_after = q16
+| U točki 28. brojka: [q17] zamjenjuje se brojkom: [q18].
+228.1.28 replace q17 with q18
+| Iza točke 33. dodaje se točka 33.a koja glasi: [q19]
+228.1.33 insert_item_after = q19
+| U točki 48. riječi: [q20] zamjenjuju se riječima: [q21].
+228.1.48 replace q20 with q21
+| U točki 49. brojka: [q22] zamjenjuje se brojkom: [q23].
+228.1.49 replace q22 with q23
+| U točki 51. iza brojke: [q24] dodaju se riječi: [q25].
+228.1.51 after q24 : +q25
+| Iza točke 51. dodaje se točka 51.a koja glasi: [q26]
+228.1.51 insert_item_after = q26
+| Iza točke 52. dodaje se točka 52.a koja glasi: [q27]
+228.1.52 insert_item_after = q27
+| Iza točke 53. dodaju se točke 53.a, 53.b, 53.c, 53.d i 53.e koje glase: [q28]
+228.1.53 insert_item_after = q28
+| U točki 54. iza riječi: [q29] dodaju se riječi: [q30], a iza brojke: [q31] dodaju se riječi: [q32].
+228.1.54 after q29 : +q30
+228.1.54 after q31 : +q32
+| Iza točke 54. dodaje se točka 54.a koja glasi: [q33]
+228.1.54 insert_item_after = q33
+| Iza točke 63. dodaje se točka 63.a koja glasi: [q34]
+228.1.63 insert_item_after = q34
+| Točka 65. se mijenja i glasi: [q35]
+228.1.65 = q35
+| Iza točke 65. dodaju se točke 65.a i 65.b koje glase: [q36]
+228.1.65 insert_item_after = q36
+| Iza točk 66. dodaje se točka 66.a koja glasi: [q37]
+228.1.66 insert_item_after = q37
+| Iza točke 67. dodaje se točka 67.a koja glasi: [q38]
+228.1.67 insert_item_after = q38
+| U točki 69. iza broja: [q39] dodaju se riječi: [q40].
+228.1.69 after q39 : +q40
+| Točke 74., 75. i 76. brišu se.
+228.1.74 delete
+228.1.75 delete
+228.1.76 delete
+| Dosadašnja točka 77. postaje točka 74.
+228.1 relabel old 77 -> 74
+| Dodaje se novi stavak 2. koji glasi: [q41]
+228 insert_para_after 1 = q41
+| Dosadašnji stavak 2. postaje stavak 3.
+228 renumber old 2 -> 3
+| Iza stavka 3. dodaje se stavak 4. koji glasi. [q42]
+228 insert_para_after 3 = q42
+
+@69
+| U članku 229. točki 3. iza brojke: [q1] dodaju se riječi: [q2].
+229.1.3 after q1 : +q2
+
+@70
+| U članku 230. točki 3. iza brojke: [q1] dodaju se riječi: [q2].
+230.1.3 after q1 : +q2
+
+@71
+| Podnaslovi iznad članka i članci 231. do 241. brišu se.
+231..241 delete
+
+@72
+| U članku 242. stavak 1. mijenja se i glasi: [q1]
+242.1 = q1
+
+@73
+| Iza članka 242. dodaju se podnaslovi i članci 242.a, 242.b, 242.c, 242.d i 242.e koji glase: [q1]
+242 insert_article_after = q1
+
+@74
+| Podnaslovi iznad članka i članci 243. i 244. brišu se.
+title(243) delete
+243 delete
+244 delete
+
+@75
+| U naslovima, podnaslovima i člancima 2. do 242. riječ: [q1] u određenom padežu zamjenjuje se riječju: [q2], u odgovarajućem padežu; riječi: [q3] i [q4] u određenom padežu zamjenjuju se riječju: [q5] u odgovarajućem padežu; riječi: [q6] u određenom padežu zamjenjuju se riječima: [q7] u odgovarajućem padežu.
+manual a person wrote the forms of the pairs from the six quoted words: the plural of the noun and the adjective have another end
+note the instruction says "in all cases". The noun "zaposlenik" and the phrase "zaposlena žena" change in each case; the participle "zaposlen" and the noun "zaposlenje" stay. The consolidated text of 2004 confirms each pair.
+2..242 inflect pairs "zaposlena žena", "radnica" "zaposlene žene", "radnice" "zaposlenim ženama", "radnicama" "zaposlenu ženu", "radnicu" "zaposlenik", "radnik" "zaposlenic", "radnic" "zaposleničk", "radničk" "zaposlena", "radnica" headings
+
+@76
+nothing this Article gives a committee of the Parliament the authority to issue a consolidated text
+
+@77
+nothing this Article is the entry into force of the amending Act
+

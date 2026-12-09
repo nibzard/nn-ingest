@@ -1,0 +1,418 @@
+# The editorial pass: the words. The program editorial.py writes this file from the consolidated text,
+# NN 137/2004: it compares each unit of the replay with the consolidated text, and writes one record
+# for each span of words that differs. The line of "|" above the records is the unit in the
+# consolidated text. A record has the flag "#N" when its old text is in the unit more than once.
+source nn-137-2004-act-2415.consolidated.md text
+title Pročišćeni tekst Zakona o radu, NN 137/2004
+@0
+| Zabranjena je izravna ili neizravna diskriminacija osobe koja traži zaposlenje i osobe koja se zaposli (radnik, namještenik, službenik ili drugi radnik (u daljnjem tekstu: radnik) na temelju rase, boje kože, spola, spolnog opredjeljenja, bračnoga stanja, porodičnih obveza, dobi, jezika, vjere, političkog ili drugog uvjerenja, nacionalnog ili socijalnog podrijetla, imovnog stanja, rođenja, društvenog položaja, članstva ili nečlanstva u političkoj stranci, članstva ili nečlanstva u sindikatu te tjelesnih ili duševnih poteškoća.
+2.1 replace "(zaposlenik," with "(radnik,"
+| Izravna diskriminacija, u smislu ovoga Zakona, znači svako postupanje uvjetovano nekim od temelja iz stavka 1. ovoga članka kojim se osoba iz stavaka 1. ovoga članka stavlja ili je bila stavljena ili bi mogla biti stavljena u nepovoljniji položaj od druge osobe u usporedivoj situaciji.
+2.2 replace "osoba iz stavka 1. ovoga" with "osoba iz stavaka 1. ovoga"
+| napredovanje u poslu,
+2.4.2 replace "napredovanje na poslu," with "napredovanje u poslu,"
+| Uređivanje kolektivnim ugovorom obveze radnika na plaćanje doprinosa solidarnosti prema odredbama članka 197. ovoga Zakona ne smatra se diskriminacijom na temelju nečlanstva u sindikatu iz stavka 1. ovoga članka.
+2.6 replace "ovoga članka" with "ovoga članka."
+| Ne smatra se diskriminacijom pravljenje razlike, isključenje ili davanje prvenstva u odnosu na određeni posao kada je priroda posla takva ili se posao obavlja u takvim uvjetima da karakteristike povezane s nekim od temelja iz članka 2. stavka 1. ovoga Zakona predstavljaju stvari i odlučujući uvjet obavljanja posla, pod uvjetom da je svrha koja se time želi postići opravdana i uvjet odmjeren.
+3.1 replace "stvarni" with "stvari"
+| Naknada štete zbog diskriminacije
+title(5) replace "Štete" with "štete"
+| Teret dokazivanja u slučaju spora
+title(6) replace "sluČaju sporA" with "slučaju spora"
+| Osoba koja zapošljava (u daljnjem tekstu: poslodavac) obvezna je u radnom odnosu radniku dati posao te mu za obavljeni rad isplatiti plaću, a radnik je obvezan prema uputama poslodavca datim u skladu s naravi i vrstom rada, osobno obavljati preuzeti posao.
+7.1 replace "plaću" with "plaću,"
+| Poslodavac u smislu ovoga Zakona je fizička ili pravna osoba za koju radnik u radnom odnosu obavlja određene poslove.
+8.2 replace "pravna i osoba" with "pravna osoba"
+| Poslodavac, radnik i radničko vijeće te sindikati i udruge poslodavaca, mogu ugovoriti uvjete rada koji su za radnika povoljniji od uvjeta određenih ovim Zakonom ili drugim zakonom.
+11.1 replace "zakonom" with "zakonom."
+| Poslodavac ne smije sklopiti jedan ili više uzastopnih ugovora o radu na određeno vrijeme na temelju kojih se radni odnos na istim poslovima zasniva za neprekinuto razdoblje duže od tri godine, osim u slučaju zamjene privremeno nenaznačenog radnika ili ako je to zakonom ili kolektivnim ugovorom dopušteno.
+15.2 replace "nenazočnog" with "nenaznačenog"
+| Ako poslodavac u roku iz stavka 3. ovoga članka ne sklopi s radnikom ugovor o radu u pisanom obliku ili mu ne izda pisanu potvrdu o sklopljenom ugovoru, smatra se da je s radnikom sklopio ugovor o radu na neodređeno vrijeme.
+16.4 replace "sklopi sa radnikom" with "sklopi s radnikom"
+16.4 replace "je sa radnikom" with "je s radnikom"
+| – nazivu, naravi ili vrsti rada na koji se radnik zapošljava ili
+17.1.3 replace "-" with "–"
+| trajanju redovitoga radnog dana ili tjedna.
+17.1.9 replace "redovitog" with "redovitoga"
+| U slučaju sklapanja ugovora iz stavka 1. ovoga članka, obveznik prijave na produženo osiguranje i uplate doprinosa za produženo osiguranje prema propisima o mirovinskom osiguranju je poslodavac.
+18.2 replace "osiugranje" with "osiguranje"
+| roku u kojem je radnik dužan izjasniti se o ponudi iz točke 2. ovoga stavka, a koji rok ne može biti kraći od osam dana.
+18.3.3 replace "se izjasniti" with "izjasniti se"
+| Osoba mlađa od petnaest godina smije iznimno, uz prethodno odobrenje inspektora rada, uz naplatu sudjelovati u snimanju filmova, pripremanju i izvođenju umjetničkih, scenskih ili drugih sličnih djela, na način, u opsegu i na poslovima koji ne ugrožavaju njezino zdravlje, ćudorednost, školovanje ili razvoj.
+21.2 replace "mlada" with "mlađa"
+| Na zahtjev malodobnika, njegova roditelja, odnosno skrbnika, radničkog vijeća, sindikata ili inspektora rada, poslodavac je, u slučaju iz stavaka 1. ovoga članka, dužan malodobnom radniku ponuditi sklapanje ugovora o radu za obavljanje drugih odgovarajućih poslova, a ako takvih poslova nema, može mu otkazati na način i pod uvjetima propisanima ovim Zakonom.
+23.6 replace "stavka" with "stavaka"
+| Ako posumnja da poslovi koje obavlja malodobnik ugrožavaju njegovo zdravlje ili razvoj, inspektor rada može u bilo koje vrijeme zahtijevati od poslodavca da ovlašteni liječnik pregleda malodobnoga posloprimca te da u nalazu i mišljenju ocijeni da li poslovi koje malodobnik obavlja, ugrožavaju njegovo zdravlje ili razvoj.
+24.1 replace "radnika" with "posloprimca"
+| Pravilnikom iz stavka 2. ovoga članka utvrdit će se način utvrđivanja zdravstvene sposobnosti, rokovi u kojima se mora ponoviti utvrđivanje zdravstvene sposobnosti, sadržaj i način izdavanja svjedodžbe o zdravstvenoj sposobnosti te druga pitanja važna za utvrđivanje zdravstvene sposobnosti za obavljanje poslova iz stavka 2. ovoga članka.
+25.3 replace "kojima,se" with "kojima se"
+| Poslodavac je dužan osposobiti radnika za rad na način koji osigurava zaštitu života i zdravlja radnika te spriječava nastanak nesreća.
+28.3 replace "sprječava" with "spriječava"
+| Osobni podaci radnika smiju se prikupljati, obrađivati, koristiti i dostavljati trećim osobama samo ako je to određeno ovim ili drugim zakonom ili ako je to potrebno radi ostvarivanja prava i obveza iz radnoga odnosa, odnosno u svezi s radnim odnosom.
+29.1 replace "radnog" with "radnoga"
+| Ako postoje okolnosti zbog kojih nije opravdano očekivati da će poslodavac zaštititi dostojanstvo radnika, radnik nije dužan dostaviti pritužbu poslodavcu i ima pravo prekinuti rad, pod uvjetom da je zatražio zaštitu pred nadležnim sudom i o tome obavijestiti poslodavca u roku od osam dana od dana prekida rada.
+30.8 replace "obavijestio" with "obavijestiti"
+| Radi osposobljavanja za samostalni rad, pripravnika se može privremeno uputiti na rad kod drugoga poslodavca.
+34.2 replace "drugog" with "drugoga"
+| Trajanje pripravničkoga staža
+title(35) replace "pripravničkog" with "pripravničkoga"
+| Ako sadržaj i način polaganja stručnog ispita nije određen zakonom, drugim propisom ili kolektivnim ugovorom, sadržaj i način polaganja stručnog ispita određuju se pravilnikom o radu.
+36.2 replace "propisima" with "propisom"
+| Poslovi iz stavka 1. ovoga članka te trajanje radnoga vremena na takvim poslovima, utvrđuju se kolektivnim ugovorom ili pravilnikom o radu.
+40.2 replace "radnog" with "radnoga"
+| U slučaju više sile, izvanrednoga povećanja opsega rada i u drugim sličnim slučajevima prijeke potrebe, radnik na zahtjev poslodavca mora raditi duže od punoga radnog vremena (prekovremeni rad), najviše 10 sati tjedno.
+41.1 replace "najviše do 10" with "najviše 10"
+| Ako prekovremeni rad određenoga radnika traje duže od četiri tjedna neprekidno ili više od dvanaest tjedana tijekom kalendarske godine, odnosno ako prekovremeni rad svih radnika određenoga poslodavca prelazi 10 posto ukupnoga radnog vremena u određenome mjesecu, o prekovremenom radu mora se obavijestiti inspektor rada.
+41.2 replace "određenom" with "određenome"
+| Inspektor rada zabranit će rad u preraspodijeljenom punom radnom vremenu malodobnika i osobe iz stavka 8. ovoga članka koja nije dala pisanu izjavu o dobrovoljnom pristanku na rad u preraspodijeljenom punom radnom vremenu.
+43.9 replace "preraspodjeljenom" with "preraspodijeljenom"
+| Ako poslovi iz stavka 3. ovoga članka te najkraće trajanje godišnjeg odmora na takvim poslovima nije utvrđeno kolektivnim ugovorom ili pravilnikom o radu, ministar nadležan za rad može na prijedlog osobe koja prema ovom Zakonu može biti stranka kolektivnog ugovora, a uz suglasnost ministra nadležnog za zdravstvo, donijeti pravilnik kojim se uređuju ta pitanja.
+47.5 replace "bit" with "biti"
+| Trajanje godišnjeg odmora duže od najkraćega propisanog člankom 39. ovoga Zakona može se odrediti kolektivnim ugovorom, pravilnikom o radu ili ugovorom o radu.
+48.1 replace "člankom 47. ovoga" with "člankom 39. ovoga"
+| Radnik koji se prvi put zaposli ili koji ima prekid rada između dva radna odnosa duži od osam dana, stječe pravo na godišnji odmor nakon šest mjeseci neprekidnoga rada.
+50.1 replace "neprekidnog" with "neprekidnoga"
+| Radnik ima pravo na jednu dvanaestinu godišnjeg odmora, određenog na način propisan člankom 40. ovoga Zakona, za svakih navršenih mjesec dana rada u slučaju:
+51.1 replace "člankom 48. ovoga" with "člankom 40. ovoga"
+| ako u kalendarskoj godini u kojoj je zasnovao radni odnos, zbog neispunjenja šestomjesečnoga roka iz članka 50. stavka 1. ovoga Zakona, nije stekao pravo na godišnji odmor,
+51.1/-1 replace "šestomjesečnog" with "šestomjesečnoga"
+| Članom uže obitelji iz stavka 1. ovoga članka smatraju se: suprug, srodnici po krvi u pravoj liniji i njihovi supruzi, braća i sestre, pastorčad i posvojenici, djeca bez roditelja uzeta na uzdržavanje, očuh i maćeha, posvojitelj i osoba koju je radnik dužan po zakonu uzdržavati te osoba koja s radnikom živi u vanbračnoj zajednici.
+57.2 replace "koja sa radnikom" with "koja s radnikom"
+| Zbog potrebe boljeg iskorištavanja sredstava za rad, povećanja zaposlenosti ili sličnih važnih gospodarskih ili socijalnih razloga, ministar nadležan za rad može odlučiti da se noćnim radom smatra vrijeme različito od vremena propisanog u članku 59. ovoga Zakona, odnosno da se od zabrane noćnoga rada izuzmu žene:
+61.1 replace "noćnog" with "noćnoga"
+| kod jednog ili više poslodavaca, koji nisu obuhvaćeni odlukom iz točke 1. ovoga stavka, pod uvjetom:
+61.1.2 replace "poslodavaca,koji" with "poslodavaca, koji"
+| da je o tome zatraženo mišljenje radničkog vijeća te udruge poslodavaca i sindikata industrijske grane ili djelatnosti, odnosno određenog zanimanja,
+61.2/-1 replace "određenoga" with "određenog"
+| da odobrenje važi za određeno ograničeno razdoblje koje nije duže od dvije godine te da se može obnoviti u postupku i pod uvjetima propisanim za njegovo donošenje.
+61.2/-3 replace "propisanima" with "propisanim"
+| Za malodobnike zaposlene izvan industrije rad u vremenu između 20 sati uvečer i 6 sati ujutro idućeg dana, smatra se noćnim radnom.
+62.2 replace "idućega" with "idućeg"
+| Zabranjen je noćni rad malodobnika, osim ako je takav rad prijeko potreban zbog više sile.
+62.3 replace "taka," with "takav"
+| Zabrana noćnoga rada iz stavka 3. ovoga članka može se u slučaju ozbiljne opasnosti, zbog zaštite nacionalnih interesa, privremeno ukinuti odlukom ministra nadležnog za rad.
+62.4 replace "interesa" with "interesa,"
+| Odredbe članka 64. ovoga Zakona ne sprječavaju privremeni premještaj trudnice ili žene koja doji dijete, na druge poslove na temelju njezina osobnoga zahtjeva ili po odluci poslodavca, ako to zahtijeva njezino zdravstveno stanje, koje je utvrdio ovlašteni liječnik.
+65.1 replace "sprečavaju" with "sprječavaju"
+| Za blizance, treće i svako sljedeće dijete radnica može koristiti rodiljni dopust do navršene treće godine djetetova života.
+66.4 replace "zaposlena žena" with "radnica"
+| Ako djetetov otac koristi pravo iz stavka 8. ovoga članka u trajanju od najmanje tri mjeseca, rodiljni dopust iz stavka 2. i 4. ovoga članka produžuje se za dva mjeseca.
+66.9 replace "stavka 2 i" with "stavka 2. i"
+| Kad je obvezni rodiljni dopust iz članka 66. stavka 5. ili 6. ovoga Zakona prošao, radnica ima pravo raditi polovicu radnoga vremena do navršene jedne godine djetetova života, odnosno za blizance, treće i svako sljedeće dijete može raditi polovicu radnoga vremena do navršene treće godine djetetova života.
+67.1 replace "stavaka" with "stavka"
+67.1 replace "radnog" with "radnoga"
+| Za vrijeme korištenja rodiljnog dopusta, radnik koji ga koristi ima pravo na naknadu plaće prema posebnim propisima.
+72.1 replace "rodiljnoga" with "rodiljnog"
+| Jedan od roditelja djeteta s težim smetnjama u razvoju (djeteta s težim tjelesnim ili mentalnim oštećenjem ili težom psihičkom bolesti) ima pravo na dopust za njegu djeteta ili pravo raditi polovicu punoga radnog vremena do navršene sedme godine djetetova života.
+73.1 replace "punog" with "punoga"
+| Nakon prestanka korištenja prava iz stavka 1. ovoga članka jedan od roditelja djeteta s težim smetnjama u razvoju ima pravo raditi polovicu punoga radnog vremena.
+73.2 replace "punog" with "punoga"
+| Ako je dijete starije od dobi predviđene ovim Zakonom, za korištenje prava iz stavka 1. ovoga članka, jedan od posvojitelja djeteta mlađeg od dvanaest godina ima pravo na posvojiteljski dopust od 270 dana neprekidno, od dana posvojenja, pod uvjetom da supružnik posvojitelja nije roditelj djeteta.
+74.2 replace "Zakonom" with "Zakonom,"
+| Osoba iz stavka 1. ovoga članka ima pravo na rodiljni ili posvojiteljski dopust u ukupnom trajanju od najmanje 270 dana.
+74.3 replace "rodiljni i posvojiteljski" with "rodiljni ili posvojiteljski"
+| Radnik koji namjerava koristiti pravo na rodiljni dopust, posvojiteljski dopust ili pravo na mirovanje ugovora o radu do treće godine života djeteta, dužan je što je moguće prije, a najmanje mjesec dana ranije, obavijestiti o svojoj namjeri poslodavca.
+76.1 replace "mogućeg" with "moguće"
+| Radnik može prestati koristiti pravo iz stavka 1. ovoga članka, a poslodavac ga je dužan primiti na rad i rasporediti na poslove na kojima je radio prije korištenja prava iz stavka 1. ovoga članka u roku mjesec dana od dana kada ga je radnik obavijestio o prestanku korištenja tih prava.
+76.2 replace "rasporedit" with "rasporediti"
+| Okolnosti iz stavka 1. ovoga članka ne sprječavaju prestanak ugovora o radu sklopljenog na određeno vrijeme, istekom vremena na koje je sklopljen taj ugovor.
+77.3 replace "sprečavaju" with "sprječavaju"
+| Ozljeda na radu, odnosno profesionalna bolest, ne smije štetno utjecati na napredovanje radnika ili ostvarenje drugih prava i pogodnosti iz radnog odnosa ili u svezi s radnim odnosom.
+81.1 replace "radnika i ostvarenje" with "radnika ili ostvarenje"
+| Radnik koji je privremeno bio nesposoban za rad zbog ozljede ili ozljede na radu, bolesti ili profesionalne bolesti, a za kojega nakon liječenja, odnosno oporavka, ovlaštena osoba, odnosno tijelo, utvrdi da je sposoban za rad, ima se pravo vratiti na poslove na kojima je prethodno radio, a ako je prestala potreba za obavljanje tih poslova, poslodavac mu je dužan ponuditi sklapanje ugovora o radu za obavljanje drugih odgovarajućih poslova.
+82.1 replace "radio" with "radio,"
+82.1 replace "tih poslova poslodavac" with "tih poslova, poslodavac"
+| Ako zbog opravdanoga razloga radnik nije mogao ispuniti obvezu iz stavka 1. ovoga članka, dužan je to učiniti što je moguće prije, a najkasnije u roku tri dana od dana prestanka razloga koji ga je u tome onemogućavao.
+83.3 replace "toku" with "roku"
+| Ako ovlaštena osoba, odnosno tijelo, ocijeni da kod radnika postoji profesionalna nesposobnost za rad ili neposredna opasnost od nastanka invalidnosti, poslodavac je dužan, uzimajući u obzir nalaz i mišljenje ovlaštene osobe, odnosno tijela, ponuditi sklapanje ugovora o radu za obavljanje poslova za koje je on sposoban, koji, što je više moguće, moraju odgovarati poslovima na kojima je radnik prethodno radio.
+84.1 replace "radniku" with ""
+| Radi osiguranja takvih poslova poslodavac je dužan prilagoditi poslove sposobnostima radnika, izmijeniti raspored radnoga vremena, odnosno poduzeti sve što je u njegovoj moći da radniku iz stavka 1. ovoga članka osigura odgovarajuće poslove.
+84.2 replace "radnog" with "radnoga"
+| Ako plaća nije određena na način određen u stavku 1. i 2. ovoga članka, a ugovor o radu ne sadrži dovoljno podataka na temelju kojih bi se ona mogla odrediti, poslodavac je dužan isplatiti radniku primjerenu plaću.
+88.3 replace "odrediti" with "odrediti,"
+| U smislu stavka 1. ovoga članka dvije osobe različitog spola obavljaju jednak rad i jednake vrijednosti ako:
+89.2 replace "i rad jednake" with "i jednake"
+| ako obavljaju isti posao u istim ili sličnim uvjetima ili bi mogle jedna drugu zamijeniti u odnosu na posao koji obavljaju,
+89.2/-1 replace "obavljaju isti" with "ako obavljaju isti"
+| Plaća se isplaćuje nakon obavljenoga rada.
+90.1 replace "obavljenog" with "obavljenoga"
+| Ako ovim ili drugim zakonom, drugim propisom, kolektivnim ugovorom, pravilnikom o radu ili ugovorom o radu nije drukčije određeno, radnik ima pravo na naknadu plaće u visini prosječne plaće isplaćene mu u prethodna tri mjeseca.
+93.5 replace "propisom" with "propisom,"
+| O svojem izumu koji nije ostvaren na radu ili u svezi s radom, radnik je dužan obavijestiti poslodavca, ako je izum u svezi s djelatnošću poslodavca, te mu pismeno ponuditi ustupanje prava u svezi s tim izumom.
+97.1 replace "djelatnošću poslodavca te" with "djelatnošću poslodavca, te"
+| Tehničko unaprjeđenje
+title(98) replace "unapređenje" with "unaprjeđenje"
+| Ako poslodavac prihvati primijeniti tehničko unaprjeđenje koje je predložio radnik, dužan mu je isplatiti nadoknadu utvrđenu kolektivnim ugovorom, ugovorom o radu ili posebnim ugovorom.
+98.1 replace "unapređenje" with "unaprjeđenje"
+| Najmanje trajanje otkaznoga roka
+title(120) replace "otkaznog" with "otkaznoga"
+| Ako radnik na zahtjev poslodavca prestane raditi prije isteka propisanog ili ugovorenoga otkaznog roka, poslodavac mu je dužan ispatiti naknadu plaće i priznati sva ostala prava kao da je radio do isteka otkaznoga roka.
+120.4 replace "isplatiti" with "ispatiti"
+| U slučaju otkaza iz stavka 1. ovoga članka rok iz članka 133. stavak 1. ovoga Zakona teče od dana kada je radnik priopćio poslodavcu svoje odbijanje ponude za sklapanje ugovora o radu po izmijenjenim uvjetima ili ako se radnik nije očitovao o primljenoj ponudi ili se očitovao nakon isteka ostavljenog mu roka, onda od dana isteka roka koji je za očitovanje o dostavljenoj ponudi odredio poslodavac.
+121.4 replace "pod" with "po"
+| Namjeru da otkaže određeni ugovor o radu poslodavac je dužan priopćiti radničkom vijeću te je dužan o toj odluci savjetovati se s radničkim vijećem, u slučaju, na način i pod uvjetima propisanima ovim Zakonom.
+124.1 replace "se sa radničkim" with "se s radničkim"
+124.1 replace "propisanim" with "propisanima"
+| Pri izradi programa iz stavka 1. ovoga članka, poslodavac je dužan na način i pod uvjetima propisanim ovim Zakonom, savjetovati se s radničkim vijećem i nadležnom službom zapošljavanja.
+126.2 replace "se sa radničkim" with "se s radničkim"
+| Poslodavac je dužan radničkom vijeću i nadležnoj službi zapošljavanja pravovremeno dostaviti u pisanom obliku odgovarajuće podatke, uključujući i razloge za namjeravane otkaze, o broju i vrsti radnika koji će vjerojatno biti obuhvaćeni te o roku u kojem namjerava otkazati ugovore o radu.
+126.3 replace "zapošljavanja," with "zapošljavanja"
+| Prilikom utvrđivanja programa iz stavka 1. i 2. ovoga članka, poslodavac je dužan izjasniti se o mišljenjima i prijedlozima radničkoga vijeća i nadležne službe zapošljavanja u svezi s mjerama koje treba poduzeti da bi se spriječili ili na najmanju mjeru ograničili očekivani otkazi ugovora o radu te o mjerama ublažavanja štetnih posljedica otkaza ugovora o radu.
+126.5 replace "zapošljavanja," with "zapošljavanja"
+| Ukoliko mjerama iz stavka 1. ovoga članka nije moguće zaposlenicima osigurati zaposlenje, može im se, pod uvjetima i na način propisan ovim Zakonom, otkazati ugovor o radu.
+127.2 replace "radnicima" with "zaposlenicima"
+| O donošenju pravilnika o radu poslodavac se mora savjetovati s radničkim vijećem, u slučaju, na način i pod uvjetima propisanim ovim Zakonom.
+131.1 replace "savjetovati sa radničkim" with "savjetovati s radničkim"
+| Ako je u poduzeću ili dijelu poduzeća koji se prenosi sklopljen sporazum između radničkog vijeća i poslodavca on se nastavlja primjenjivati do sklapanja novog sporazuma, a najduže godinu dana.
+136.9 replace "poslodavca," with "poslodavca"
+| Ako se poduzeće ili dio poduzeća prenosi na novog poslodavca samo za određeno vrijeme, poslodavac koji prenosi poduzeće ili dio poduzeća, solidarno s novim poslodavcem odgovara za obveze prema radnicima nastale nakon dana prenošenja poduzeća ili dijela poduzeća do visine vrijednosti imovine prenese za određeno vrijeme na novog poslodavca.
+136.10 replace "oduzeće" with "poduzeće"
+136.10 replace "prenesene" with "prenese"
+| Pravo na izbor radničkog vijeća
+title(140) replace "radničkoga" with "radničkog"
+| Na sklapanje, valjanost, prestanak ili drugo pitanje u svezi s ugovorom o radu, kolektivnim ugovorom ili sporazumom sklopljenim između radničkog vijeća i poslodavca, a koje nije uređeno ovim ili drugim zakonom, primjenjuju se u skladu s naravi toga ugovora opći propisi obveznoga prava.
+title(141) replace "radničkoga" with "radničkog"
+| Broj članova radničkog vijeća utvrđuje se prema broju radnika zaposlenih kod određenoga poslodavca i to kako slijedi:
+141.1 replace "određenog" with "određenoga"
+| Pravo iz stavka 1. ovoga članka nemaju članovi upravnih i nadzornih tijela i članovi njihovih porodica te radnici ovlašteni da zastupaju poslodavca u odnosu na treće osobe ili u odnosu na kod njega zaposlene radnike.
+144.2 replace "na kod" with "na treće osobe ili u odnosu na kod"
+| Odbredba stavka 2. ovoga članka ne odnosi se na predstavnike radnika u nadzornim, odnosno drugim odgovarajućim tijelima.
+144.3 replace "Odredba" with "Odbredba"
+| Izborni se odbor brine o zakonitosti izbora i objavljuje rezultate izbora, a prije objave rezultata izbor može odlučiti da se zbog utvrđenih nepravilnosti dio ili cijeli izborni postupak ponovi.
+147.2 replace "rezultata izbora može" with "rezultata izbor može"
+| U slučaju da se bira tri ili više predstavnika, broj predstavnika koji je izabran sa svake liste utvrđuje se na sljedeći način: Ukupan broj glasova koje je dobila svaka lista (biračka masa liste) dijeli se s brojevima od 1 do, zaključno, broja predstavnika koji se bira. Svi tako dobiveni rezultati redaju se od najvećeg do najmanjeg, a rezultat koji po redu odgovara broju predstavnika koji se bira, je zajednički djelitelj. Svaka lista dobit će onoliko mjesta koliko puta ukupni broj njezinih dobivenih glasova (biračka masa liste) sadrži cijeli broj zajedničkog djelitelja. Ako su glasovi tako podijeljeni da se ne može utvrditi koja bi između dviju ili više lista dobila koje mjesto, ono će pripasti onoj listi koja je dobila više glasova.
+149.3 replace "zaključno" with "zaključno,"
+| Podatke o provedenim izborima izborni odbor dostavlja poslodavcu i sindikatima koji su podnijeli listu kandidata.
+149.7 replace "sinidkatima" with "sindikatima"
+| Radničko vijeće pazi da li poslodavac uredno i točno ispunjava obveze glede obračunavanja i uplaćivanja doprinosa za socijalno osiguranje te u tu svrhu ima pravo uvida u odgovarajuću dokumentaciju.
+150.3 replace "vijećc" with "vijeće"
+| očekivanim pravnim, gospodarskim i socijalnim posljedicama koje za radnike mogu proizaći u slučajevima iz članka 136. ovoga Zakona,
+152.2/-3 replace "Zakona." with "Zakona,"
+| nadoknadama za izume i tehničko unaprjeđenje,
+152.2/-9 replace "unapređenje," with "unaprjeđenje,"
+| Podaci o namjeravanoj odluci moraju se dostaviti radničkom vijeću potpuno i pravovremeno, tako da mu se omogući da daje primjedbe i prijedloge, kako bi rezultati rasprave stvarno mogli utjecati na donošenje odluke.
+152.3 replace "dade" with "daje"
+| Ako sporazumom poslodavca sa zaposleničkim vijećem nije drukčije određeno, radničko vijeće je dužno u roku osam dana, a u slučaju izvanrednog otkaza u roku tri dana, dostaviti svoje očitovanje o namjeravanoj odluci poslodavcu.
+152.4 replace "radničkim" with "zaposleničkim"
+152.4 replace "roku od osam" with "roku osam"
+152.4 replace "od pet" with "tri"
+| Ako se radničko vijeće protivi izvanrednom otkazu, a radnik u sudskom sporu osporava dopuštenost otkaza i zatraži od poslodavca da ga zadrži na radu, poslodavac je dužan radnika vratiti na rad u roku od osam dana od obavijesti o podnijetoj tužbi i zadržati ga na radu do okončanja sudskog spora.
+152.8 replace "otkazu" with "otkazu,"
+152.8 replace "za traži" with "zatraži"
+| Ako je protivljenje radničkog vijeća izvanrednom otkazu očito neutemeljeno na odredbama ovoga Zakona, poslodavac može od suda tražiti da ga privremeno, do okončanja sudskog spora, oslobodi obveze vraćanja radnika na rad i isplate naknade plaće.
+152.9 replace "rad isplate" with "rad i isplate"
+| Ako poslodavac izvanredno otkazuje radni odnos zbog osobito teške povrede obveze iz radnog odnosa, može radnika privremeno udaljiti s posla do okončanja sudskog spora o dopuštenosti otkaza, uz obvezu isplate mjesečne naknade plaće u visini polovice prosječne plaće isplaćene tom radniku u prethodna tri mjeseca.
+152.10 replace "spora dopuštenosti" with "spora o dopuštenosti"
+152.10 replace "radniku prethodna" with "radniku u prethodna"
+| Odluka poslodavca donesena protivno odredbama ovoga Zakona o obvezi savjetovanja sa radničkim vijećem ništava je.
+152.11 replace "vijeće" with "vijećem"
+| otkazu kandidatu za člana radničkog vijeća koji nisu izabrani te članu izbornog odbora za razdoblje od tri mjeseca nakon ustanovljenja izbornih rezultata,
+153.1/-2 replace "nije izabran" with "nisu izabrani"
+| uvrštavanje osoba iz članka 77. stavka 1. ovoga Zakona u program zbrinjavanja viška radnika,
+153.1/-6 replace "uvrštavanju" with "uvrštavanje"
+| imenovanju osobe koja je ovlaštena nadzirati da li se osobni podaci radnika prikupljaju, obrađuju, koriste i dostavljaju trećim osobama u skladu s odredbama ovoga Zakona.
+153.1/-8 replace "li osobni" with "li se osobni"
+153.1/-8 replace "prikupljaju" with "prikupljaju,"
+| Ako se radničko vijeće u roku od osam dana ne izjasni o davanju ili uskrati suglasnosti, smatra se da je suglasno s odlukom poslodavca.
+153.2 replace "suglasno odlukom" with "suglasno s odlukom"
+| O sazivanju skupa iz stavka 5. ovoga članka poslodavac se mora savjetovati s radničkim vijećem.
+157.6 replace "savjetovati sa radničkim" with "savjetovati s radničkim"
+| Ako broj raspoloživih radnih sati to dozvoljava, poslovi predsjednika ili člana radničkog vijeća mogu se obavljati u punom radnom vremenu.
+159.4 replace "dozvoljava" with "dozvoljava,"
+| Čuvanja poslovne tajne
+title(162) replace "Čuvanje" with "Čuvanja"
+| Sporazum radničkog vijeća s poslodavcem
+title(163) replace "radničkoga" with "radničkog"
+| U trgovačkom društvu u kojem je zaposleno više od 200 radnika, kao i u trgovačkom društvu koje je preko 25% u vlasništvu Republike Hrvatske ili jedinice lokalne i područne (regionalne) samouprave te u javnim ustanovama, neovisno o broju zaposlenih radnika u tom društvu, odnosno ustanovi jedan član nadzornog odbora, odnosno drugog odgovarajućeg tijela, mora biti predstavnik radnika.
+166.1 replace "ustanovi," with "ustanovi"
+166.1 replace "tijela" with "tijela,"
+| Udruga može biti stranka kolektivnog ugovora samo ako je utemeljena i registrirana u skladu s odredbama ovoga Zakona.
+171.1 replace "sam" with "samo"
+| Udruga može u radnim sporovima kod poslodavca, pred sudom, arbitražom i državnim tijelima zastupati svoje članove.
+171.2 replace "pre" with "pred"
+| Udruge mogu radi ostvarivanja svojih ciljeva i zadataka, predviđenih statutom ili pravilima, utemeljiti druge pravne osobe u skladu s posebnim propisima.
+172.1 replace "zadatak" with "zadataka,"
+| Sindikat mogu utemeljiti najmanje deset punoljetnih i poslovno sposobnih fizičkih osoba.
+173.1 replace "punoljetnih poslovno" with "punoljetnih i poslovno"
+| Udrugu više razine mogu utemeljiti najmanje dvije udruge iz stavka 1. ili 2. ovoga članka.
+173.3 replace "dvije i udruge" with "dvije udruge"
+| Udruga, odnosno udruga više razine, mora imati statut utemeljen i donesen na načelima demokratskoga zastupanja i demokratskog očitovanja volje članova.
+174.1 replace "razine;" with "razine,"
+174.1 replace "zastupanja demokratskog" with "zastupanja i demokratskog"
+| Statutom udruge utvrđuje se svrha udruge; naziv; sjedište; područje djelovanja; znak; tijela udruge; način izbora i opoziv tih tijela; ovlaštenja tijela udruge; postupak učlanjivanja i prestanak članstva; način donošenja i izmjene statuta; pravila i drugih općih akata; te prestanak djelovanja udruge.
+174.2 replace "opoziva" with "opoziv"
+174.2 replace "statuta," with "statuta;"
+| Statut udruge mora sadržavati odredbe o tijelima ovlaštenima za sklapanje kolektivnog ugovora te uvjetima i postupku organiziranja industrijskih akcija.
+174.3 replace "postupka" with "postupku"
+| Ako tijelo ovlašteno za registraciju utvrdi da priloženi statut nije u skladu s ovim Zakonom ili da podneseni zahtjev ne sadrži dokaze o ispunjenju uvjeta predviđenih ovim Zakonom za utemeljenje udruge, pozvat će podnositelje zahtjeva da usklade statut sa Zakonom ili podnesu odgovarajuće dokaze te im za to odrediti rok koji ne može biti kraći od osam dana niti duži od petnaest dana.
+179.1 replace "zakonom" with "Zakonom"
+179.1 replace "osam niti" with "osam dana niti"
+| Ukoliko ovlašteno tijelo ne donese rješenje u roku iz stavka 1. ovoga članka, smatrat će se da je udruga registrirana idućega dana nakon što je taj rok prošao.
+180.2 replace "donose" with "donese"
+| Ako se udruga razdijeli ili se znatniji dio članstva izdvoji u novu udrugu, imovina udruge dijeli se među udrugama razmjerno broju članova, ako statutom udruge, ugovorom ili drugim sporazumom nije drukčije određeno.
+184.1 replace "udrugama," with "udrugama"
+| Poslodavci i njihove udruge ne smiju imati nadzor nad utemeljenjem i djelovanjem sindikata odnosno njihovih udruga više razine, niti u cilju ostvarenja takvoga nadzora smiju financirati ili na drugi način podupirati sindikate, odnosno njihove udruge više razine.
+185.1 replace "sindikata," with "sindikata"
+| U stavku 1. ovoga članka opisana zabrana nadzora nad drugom stranom primjenjuje se i na odnos sindikata, odnosno njihovih udruga više razine prema poslodavcima i njihovim udrugama.
+185.2 replace "sindikata" with "sindikata,"
+| Članstvo u sindikatu i sudjelovanje u djelatnostima sindikata na smije biti okolnost na kojoj poslodavac temelji odluku o sklapanju ugovora o radu, promjeni poslova koje radnik obavlja, odnosno mjesta rada, stručnom obrazovanju, napredovanju, plaćanju, socijalnim davanjima i prestanku ugovora o radu.
+188.2 replace "sindikata ne smije" with "sindikata na smije"
+| Sindikalni predstavnik, odnosno sindikalni povjerenik mora pravo iz stavka 3. ovoga članka ostvarivati i na način koji ne šteti djelotvornosti poslovanja poslodavca.
+189.6 replace "ostvarivati na" with "ostvarivati i na"
+| ako je od održavanja sjednice najvišeg tijela udruge proteklo dvostruko duže vrijeme od vremena za koje je statutom određeno da se takva sjednica mora održati,
+192.1.2 replace "određdeno" with "određeno"
+| ako se broj članova udruge smanji ispod broja određenog ovim Zakonom za utemeljenje udruge,
+192.1.3 replace "određeni" with "određenog"
+| Odluku o prestanku djelovanja udruge u slučajevima iz točke 2. do 4. stavka 1. ovoga članka, donosi nadležni sud.
+192.2 replace "slučajevima točke" with "slučajevima iz točke"
+| Ako je na području za koje se sklapa kolektivni ugovor zastupljeno više sindikata, odnosno udruga sindikata više razine, poslodavac ili više poslodavaca, udruga poslodavaca ili udruga poslodavaca više razine, može o sklapanju kolektivnog ugovora pregovarati samo s pregovaračkim odborom sastavljenim od zastupnika sindikata.
+195.1 replace "samo sa pregovaračkim" with "samo s pregovaračkim"
+| Osobe koje prema ovom Zakonu mogu biti stranke kolektivnog ugovora, dužne su u dobroj vjeri pregovarati o sklapanju kolektivnog ugovora u svezi s pitanjima koja prema ovom Zakonu mogu biti predmet kolektivnog ugovora.
+198.1 replace "svezi sa pitanjima" with "svezi s pitanjima"
+| Osobe koje zastupaju stranke kolektivnog ugovora, moraju imati pisanu punomoć za kolektivo pregovaranje i sklapanje kolektivnog ugovora.
+203.1 replace "kolektivno" with "kolektivo"
+| U slučajevima iz članka 136. ovoga Zakona, na radnike se do sklapanja novog kolektivnog ugovora, a najduže godinu dana, nastavlja primjenjivati kolektivni ugovor koji se na njih primjenjivao u vrijeme promjene poslodavca.
+207.1 replace "novoga" with "novog"
+| Ministarstvu nadležnom za rad dostavlja se kolektivni ugovor ili promjena kolektivnog ugovora u kojem je kao područje primjene navedeno područje Republike Hrvatske ili područje dvije ili više županija, a svi ostali kolektivni ugovori ili njihove promjene dostavljaju se županijskim uredima nadležnim za poslove rada.
+208.2 replace "nove" with "njihove"
+208.2 replace "nadležnim," with "nadležnim"
+| Kolektivni ugovor ili promjenu kolektivnog ugovora dostavlja nadležnom tijelu stranka koja je prva navedena u tom ugovoru, odnosno stranka koja otkazuje kolektivni ugovor.
+208.3 replace "stavlja" with "dostavlja"
+| Ministar nadležan za rad pravilnikom će propisati postupak dostave kolektivnih ugovora ili njihovih promjena nadležnom državnom tijelu te način vođenja evidencije o dostavljenim kolektivnim ugovorima i njihovim promjenama.
+208.5 replace "dostavnim" with "dostavljenim"
+| Izjava o pristupanju kolektivnom ugovoru mora se dostaviti svim strankama koje su sklopile kolektivni ugovor te svim osobama koje su mu naknadno pristupile.
+210.2 replace "staviti" with "dostaviti"
+210.2 replace "te s osobama" with "te svim osobama"
+| U slučaju spora o sklapanju, izmjeni ili obnovi kolektivnog ugovora ili drugoga sličnoga spora koji može dovesti do štrajka ili drugog oblika industrijske akcije te neisplate plaće odnosno naknade plaće iz članka 213. stavka 1. (kolektivni radni spor), ako stranke spora nisu dogovorile neki drugi način njegovoga mirnog rješavanja, mora se provesti postupak mirenja propisan ovim Zakonom.
+214.1 replace "stavak" with "stavka"
+| Mirenje iz stavka 1. ovoga članka provodi osoba koju stranke u sporu izaberu s liste koju utvrđuje Gospodarsko-socijalno vijeće ili koju sporazumno odredi (miritelj).
+214.2 replace "odrede" with "odredi"
+| Stranke spora mogu rješavanje kolektivnoga radnog spora sporazumno povjeriti arbitraži.
+218.1 replace "kolektivnog" with "kolektivnoga"
+| Imenovanje arbitra ili arbitražnoga vijeća te druga pitanja arbitražnoga postupka, mogu se urediti kolektivnim ugovorom ili sporazumom stranaka sklopljenim nakon nastanka spora.
+218.2 replace "spora:" with "spora."
+| Pravila iz stavka 1. ovoga članka sadrže osobito odredbe o poslovima i broju radnika koji na njima moraju raditi za vrijeme štrajka ili isključenja s rada, a s ciljem omogućivanja obnavljanja rada neposredno nakon završetka štrajka (proizvodno održavajući poslovi), odnosno s ciljem obavljanja poslova koji su prijeko potrebni radi sprječavanja ugrožavanja života, osobne sigurnosti ili zdravlja pučanstva (nužni poslovi).
+222.2 replace "sprečavanja" with "sprječavanja"
+| Ako se sindikat i poslodavac ne sporazumiju, u roku od 15 dana od dana dostave sindikatu prijedloga poslodavca, o određivanju poslova iz stavka 1. ovoga članka, poslodavac ili sindikat mogu u roku od daljnjih 15 dana tražiti da o tim poslovima odluči arbitraža.
+222.4 replace "može" with "mogu"
+| Ako se sindikat i poslodavac ne mogu sporazumijeti o imenovanju predsjednika arbitražnog vijeća, a ta pitanja nisu drukčije uređena kolektivnim ugovorom ili sporazumom stranaka, njega će imenovati predsjednik suda nadležnost kojeg se određuje prema odredbama ovoga Zakona o određivanju nadležnosti u prvom stupnju za zabranu štrajka ili isključenja s rada.
+222.6 replace "sporazumjeti" with "sporazumijeti"
+| Sindikat može zahtijevati naknadu štete koju su on ili radnici pretrpjeli zbog isključenja s rada koje nije organizirano i poduzeto u skladu s odredbama zakona.
+226.2 replace "koju je on" with "koju su on"
+| Ako štrajk, odnosno isključenje s rada, obuhvaća područje samo jedne županije, o zabrani štrajka, odnosno isključenja s rada, u prvom stupnju odlučuje nadležni županijski sud u vijeću sastavljenom od tri suca.
+227.1 replace "suca" with "suca."
+| Radi utvrđivanja i ostvarivanja usklađenih djelatnosti s ciljem zaštite i promicanja gospodarskih i socijalnih prava, odnosno interesa radnika i poslodavaca, vođenja usklađene gospodarske, socijalne i razvojne politike, poticanja sklapanja i primjene kolektivnih ugovora te njihovoga usklađivanja s mjerama gospodarske, socijalne i razvojne politike, može se osnovati Gospodarsko-socijalno vijeće.
+229.1 replace "prava" with "prava,"
+| Sporazumom o osnivanju Gospodarsko-socijalnoga vijeća pobliže se određuju njegova ovlaštenja.
+229.5 replace "Gospodarsko-socijalnog" with "Gospodarsko-socijalnoga"
+| Ako se Gospodarsko-socijalno vijeće ne osnuje ili ako ono u roku trideset dana od dana podnošenja prijedloga ne utvrdi listu miritelja, listu arbitara, odnosno članove arbitražnog vijeća ili ako u tom roku ne donese pravilnik o načinu izbora miritelja i postupku mirenja, ova će pitanja urediti ministar nadležan za rad u daljnjem roku od trideset dana.
+229.9 replace "članova" with "članove"
+| Sporazumom o osnivanju Gospodarsko-socijalnoga vijeća određuje se njegov sastav.
+230.1 replace "Gospodarsko-socijalnog" with "Gospodarsko-socijalnoga"
+| Pri utvrđivanju sastava Gospodarsko-socijalnoga vijeća mora se voditi računa o odgovarajućoj zastupljenosti sindikata i poslodavaca iz gospodarstva i javnih djelatnosti.
+230.2 replace "Gospodarsko-socijalnog" with "Gospodarsko-socijalnoga"
+| Agencija može obavljati poslove ustupanja radnika korisnicima samo u zemlji, pod uvjetom da te poslove obavlja kao jedinu djelatnost, da je registrirana prema propisima o trgovačkim društvima i evidentirana pri ministarstvu nadležnom za poslove rada (u daljnjem tekstsu: ministarstvo).
+231.2 replace "tekstu:" with "tekstsu:"
+| Ograničenje vremena ustupanja radnika
+title(235) replace "OgraniČenje" with "Ograničenje"
+| Agencija je dužna radnika usavršavati i upoznavati s novim tehnologijama rada za obavljanje poslova za koje je ugovoreno da će se radnik ustupati osim ako sporazumom o ustupanju tu obvezu nije preuzeo korisnik.
+236.4 replace "ustupati," with "ustupati"
+| Naknada štete zbog diskriminacije Članak 5.
+title(238) replace "Štete" with "štete"
+| Ministar nadležan za rad pravilnikom će urediti sadržaj, postupak izdavanja, način upisivanja podataka, postupak zamjene i izdavanja novih radnih knjižica, način vođenja registra izdatih radnih knjižica, oblik i način izrade te prodaje radnih knjižica.
+242.2 replace "izdanih" with "izdatih"
+| Poslodavac koji nakon prestanka ugovora o radu nije u mogućnosti radniku vratiti radnu knjižicu, dužan je dostaviti radnu knjižicu uredu državne uprave u županiji nadležnom za poslove rada, prema mjestu prebivališta radnika, a ako je prebivalište radnika nepoznato, onda uredu državne uprave u županiji nadležnom za poslove rada prema mjestu izdavanja radne knjižice.
+243.5 replace "knjižicu županijskom uredu nadležnom" with "knjižicu uredu državne uprave u županiji nadležnom"
+243.5 replace "županijskom uredu" with "uredu državne uprave u županiji"
+| Radnika koji je dao izjavu u smislu stavka 2. ovoga članka, poslodavac je dužan rasporediti na poslove na kojima je radio prije stupanja u vojnu obvezu, a ako je prestala potreba za obavljanjem tih poslova, poslodavac mu je dužan ponuditi sklapanje ugovora o radu za obavljanje drugih odgovarajućih poslova.
+244.3 replace "za obavljanje tih" with "za obavljanjem tih"
+| Ako u slučaju iz stavka 3. ovoga članka poslodavac ne može vratiti radnika na rad, dužan mu je isplatiti naknadu plaće za razdoblje propisanoga ili ugovorenoga otkaznog roka, te ako su za to ispunjeni uvjeti, pripadajuću otpremninu.
+244.4 replace "propisanog" with "propisanoga"
+| O korištenju dopusta iz stavka 1. do 3. ovoga članka, radnik mora obavijestiti poslodavaca najmanje 24 sata ranije.
+245.4 replace "poslodavca" with "poslodavaca"
+| Lakši prekršaji poslodavca
+title(246) replace "LakŠi prekrŠaji" with "Lakši prekršaji"
+| ako u slučaju, koji nije predviđen zakonom ili kolektivnim ugovorom, sklopi ugovor o radu na određeno vrijeme (članak 15. stavci 1. i 2.),
+246.1.3 replace "stavak" with "stavci"
+| ako ugovor o radu pomorca i ribara ne registrira pri županijskom uredu nadležnom za poslove na radu (članak 16. stavak 5.),
+246.1.4 replace "rada" with "na radu"
+| ako radniku ne uruči ugovor o radu ili pisanu potvrdu o sklopljenom ugovoru o radu ili primjerak prijave na mirovinsko i zdravstveno osiguranje prije upućivanja na rad u inozemstvu, odnosno ako ugovor ili potvrda ne sadrži podatke propisane ovim Zakonom (članak 20. stavci 1. i 3.),
+246.1.7 replace "inozemstvo," with "inozemstvu,"
+246.1.7 replace "stavak" with "stavci"
+| Teži prekršaji poslodavca
+title(247) replace "TeŽi prekrŠaji" with "Teži prekršaji"
+| ako ne imenuje osobu koja je osim njega ovlaštena primati i rješavati pritužbe vezane za zaštitu dostojanstva radnika ili ako otkrije podatke utvrđene u postupku rješavanja pritužba (članak 30. stavci 5. i 10.),
+247.1.5 replace "rješavanja pritužbe (članak" with "rješavanja pritužba (članak"
+247.1.5 replace "stavak" with "stavci"
+| ako radniku ne omogućiti korištenje dnevnog odmora na način i pod uvjetima propisanima ovim Zakonom (članak 45.),
+247.1.8 replace "omogući" with "omogućiti"
+| ako posvojitelju djeteta ili osobi kojoj je rješenjem tijela nadležnog za poslove socijalne skrbi dijete povjereno na čuvanje i odgoj, ne omogući korištenje prava utvrđenih ovim Zakonom, radi zaštite majčinstva i podizanje djece (članak 74. stavak 1.),
+247.1.14 replace "podizanja" with "podizanje"
+| ako radniku kod kojeg postoji profesionalna nesposobnost za rad ili neposredna opasnost od nastanka invalidnosti ne ponudi sklapanje ugovora o radu za obavljanje poslova za koje je sposoban, a u mogućnosti je radniku osigurati obavljanje takvih poslova za koje je radnik sposoban (članci 84. i 85.)
+247.1.17 replace "(članak" with "(članci"
+247.1.17 replace "85.)," with "85.)"
+| ako prije isteka roka od šest mjeseci zaposli drugog radnika na poslovima za koje je utvrdio da je prestala potreba za njihovim obavljanjem i ako nije ponudio sklapanje ugovora o radu radniku kojem je otkazao iz poslovno uvjetovanih razloga (članak 113. stavci 7. i 8.),
+247.1.19 replace "stavak" with "stavci"
+| ako u propisanom roku o programu zbrinjavanja viška radnika ne obavijesti radnike i službu zapošljavanja (članak 127. stavci 3. i 4.),
+247.1.22 replace "stavak" with "stavci"
+| ako u slučaju, koji nije predviđen zakonom ili kolektivnim ugovorom, sklopi ugovor o radu na određeno vrijeme (članak 15. stavci 1. i 2.), 4.
+247.1.37 replace "stavak" with "stavci"
+| ako u pravnom prometu ne navodi broj pod kojim je kao agencija upisan u evidenciju ministarstva (članak 239.).
+247.1.43 replace "200.i)." with "239.)."
+| Za prekršaj iz stavka 1. ovoga članka poslodavcu pravnoj osobi može se izreći novčana kazna na mjestu izvršenja prekršaja u iznosu od 10.000,00, a poslodavcu fizičkoj osobi i odgovornoj osobi pravne osobe u iznosu od 3.000,00 kuna.
+247.5 replace "10.000,00 kuna," with "10.000,00,"
+| Najteži prekršaji poslodavca
+title(248) replace "NajteŽi prekrŠaji" with "Najteži prekršaji"
+| ako u slučaju kad ugovor o radu nije sklopljen u pisanom obliku, prije početka rada ne uruči radniku pisanu potvrdu o sklopljenom ugovoru ili ako radniku ne uruči primjerak prijave na obvezno mirovinsko i zdravstveno osiguranje u propisanom roku (članak 16. stavci 3. i 5.),
+248.1.1 replace "rada," with "rada"
+248.1.1 replace "stavak" with "stavci"
+| ako sklopi ugovor o radu na izdvojenom mjestu rada koji ne sadrži podatke propisane ovim Zakonom ili ga sklopi za poslove za koje ga ne smije sklopiti (članak 19. stavci 1. i 4.),
+248.1.2 replace "stavak" with "stavci"
+| ako ne postupi po nalogu inspektora rada kojim se zabranjuje rad malodobnoga radnika na određenim poslovima (članak 25. stavak 4.),
+248.1.9 replace "(članak 24. stavak" with "(članak 25. stavak"
+| ako malodobniku ne ponudi sklapanje ugovora o radu za obavljanje drugih odgovarajućih poslova (članak 25. stavak 6.),
+248.1.10 replace "(članak 24. stavak" with "(članak 25. stavak"
+| ako od radnika zahtijeva da na poslovima na kojima, uz primjenu mjera zaštite na radu, nije moguće zaštititi radnika od štetnih utjecaja, radi duže od skraćenoga radnoga vremena ili da radi prekovremeno (članak 40. stavci 1. i 4.),
+248.1.12 replace "stavak" with "stavci"
+| ako ne obavijesti inspektora rada o prekovremenom radu o kojem ga je dužan obavijestiti (članak 41. stavak 2.)
+248.1.14 replace "2.)," with "2.)"
+| ako je preraspodijeljeno radno vrijeme duže od zakonom utvrđenog (članak 43. stavci 4. i 5.),
+248.1.19 replace "stavak" with "stavci"
+| ako majci ili ocu djeteta ne omogući korištenje rodiljnog dopusta ili rad u skraćenom radnom vremenu pod uvjetima propisanima ovim Zakonom (članci 66. i 67.),
+248.1.30 replace "rodiljnoga" with "rodiljnog"
+248.1.30 replace "(članak" with "(članci"
+| ako radnici koja rodi mrtvo dijete ili čije dijete umre prije kraja osnovnog, odnosno dodatnog porodnog dopusta, ne omogući korištenje porodnoga dopusta u trajanju propisanom ovim Zakonom (članak 71.),
+248.1.33 replace "rodiljnog" with "porodnog"
+248.1.33 replace "rodiljnoga" with "porodnoga"
+| ako jednom od roditelja djeteta s težim smetnjama u razvoju ne omogući korištenje dopusta ili rad u polovici punoga radnog vremena (članak 73. stavci 1., 2. i 3.),
+248.1.34 replace "stavak" with "stavci"
+| ako posvojitelju djeteta ne omogući korištenje posvojiteljskog dopusta (članak 74. stavci 2. i 3.),
+248.1.37 replace "posvojiteljskoga" with "posvojiteljskog"
+248.1.37 replace "stavak" with "stavci"
+| ako radnika ne primi na rad nakon prestanka korištenja prava na rodiljni dopust, posvojiteljski dopust ili prava na mirovanje ugovora o radu do treće godine života djeteta ili mu ne ponudi sklapanje ugovora o radu za obavljanje drugih odgovarajućih poslova (članak 76. stavci 2. i 3.),
+248.1.38 replace "stavak" with "stavci"
+| ako za vrijeme trudnoće, korištenja rodiljnoga dopusta, korištenja prava na rad u skraćenom radnom vremenu roditelja, odnosno posvojitelja, korištenje posvojiteljskog dopusta i dopusta za njegu djeteta s težim smetnjama u razvoju, otkaže trudnici, odnosno osobi koja se koristi nekim od spomenutih prava (članak 77. stavak 1.),
+248.1.39 replace "posvojitelja, korištenja posvojiteljskog" with "posvojitelja, korištenje posvojiteljskog"
+| ako otkaz ne obrazloži ili ako ga ne dostavi radniku (članak 118. stavci 2. i 3.),
+248.1.43 replace "stavak" with "stavci"
+| ako uputi radnika korisniku bez ugovora o radu, odnosno uputnice ili ako uputnica ne sadrži podatke propisane ovim Zakonom (članak 236. stavci 1. i 2.),
+248.1.48 replace "stavak" with "stavci"
+| ako radniku odbije vratiti radnu knjižicu kad je to dužan učiniti (članak 243. stavci 3. i 4.).
+248.1.49 replace "stavak" with "stavci"
+| ako u roku trideset dana od dana nastale promjene ne prijavi promjenu naziva udruge, sjedišta, područja djelovanja, naziva tijela, osoba ovlaštenih za zastupanje, te prestanak djelovanja, odnosno ovlaštenja u pravnom prometu (članak 182. stavak 2.),
+249.1.1 replace "podrućja" with "područja"
+| ako kolektivni ugovor ne objavi na propisan način (članak 209. stavci 1. i 2.),
+249.1.3 replace "propisani" with "propisan"
+249.1.3 replace "stavak" with "stavci"
+| ako započne štrajk prije provođenja postupka mirenja, predviđenog ovim Zakonom, odnosno prije provođenja drugoga postupka mirnoga rješavanja spora o kojem su se stranke sporazumjele (članak 213. stavak 3.),
+249.1.6 replace "postupka," with "postupka"
+| ako u pismu kojim se štrajk najavljuje ne naznači razloge za štrajk, mjesto, dan i vrijeme početka štrajka (članak 213. stavak 5.).
+249.1.7 replace "5.)," with "5.)."
+| ako u roku trideset dana od dana nastale promjene ne prijavi promjenu naziva udruge, sjedišta, područja djelovanja, naziva tijela, osoba ovlaštenih za zastupanje, te prestanak djelovanja, odnosno ovlaštenja u pravnom prometu (članak 182. stavak 2.).
+250.1.1 replace "stavak 2)," with "stavak 2.)."
+| ako, onda kad je to dužna učiniti, ne dostavi kolektivni ugovor te popis poslodavaca koje obvezuje ugovor ili promjenu kolektivnog ugovora ministarstvu nadležnom za rad ili županijskom uredu nadležnom za poslove rada (članak 208. stavci 3. i 4.),
+250.1.2 replace "ili promjenu kolektivnog ugovora" with ""
+250.1.2 replace "ugovor ministarstvu" with "ugovor ili promjenu kolektivnog ugovora ministarstvu"
+250.1.2 replace "stavak" with "stavci"
+| ako u slučaju, koji nije predviđen zakonom ili kolektivnim ugovorom, sklopi ugovor o radu na određeno vrijeme (članak 15. stavci 1. i 2.), 4.
+250.1.3 replace "stavak" with "stavci"

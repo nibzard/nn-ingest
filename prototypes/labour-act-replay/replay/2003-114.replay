@@ -1,0 +1,506 @@
+# Zakon o izmjenama i dopunama Zakona o radu, NN 114/2003, act 1574. Eighty-six own articles.
+# The compiler wrote the regular records. A person wrote the blocks with a line "manual".
+# The repairs correct defects of the official text that the dataset copies: a quote that closes
+# where it must open.
+source nn-114-2003-act-1574.amendment.md amendment
+title Zakon o izmjenama i dopunama Zakona o radu, NN 114/2003
+! 'riječi:« koji je stranka' -> 'riječi:»koji je stranka'
+! 'riječi:«ovlaštenju' -> 'riječi:»ovlaštenju'
+@1
+| U Zakonu o radu ([q1], br. 38/95., 54/95., 65/95., 17/01. i 82/01.) podnaslov iznad članka 2. i članak 2. mijenjaju se i glase: [q2].
+2 = q2 title
+
+@2
+| Iza članka 2. dodaju se podnaslovi i članci 2.a, 2.b, 2.c i 2.d koji glase: [q1]
+2 insert_article_after = q1
+
+@3
+| U članku 3. stavak 2. briše se.
+3.2 delete
+| Dosadašnji stavci 3. i 4. postaju stavci 2. i 3.
+3 renumber old 3, 4 -> 2, 3
+
+@4
+| Članak 8. mijenja se i glasi: [q1]
+8 = q1
+
+@5
+| Članak 10. mijenja se i glasi: [q1]
+10 = q1
+
+@6
+| U članku 11. stavku 4. iza riječi: [q1] umjesto zareza stavlja se točka, a ostatak rečenice briše se.
+11.4 after q1 : -"," +"." cut_rest
+| Iza stavka 4. dodaje se novi stavak 5. koji glasi: [q2]
+11 insert_para_after 4 = q2
+| Dosadašnji stavci 5. i 6. postaju stavci 6. i 7.
+11 renumber old 5, 6 -> 6, 7
+
+@7
+| Iza članka 12.a dodaje se podnaslov: [q1] i članak 12.b koji glasi: [q2]
+12.a insert_article_after = q2 title q1
+
+@8
+| U članku 13. dodaje se stavak 3. koji glasi: [q1]
+13 insert_para_after 2 = q1
+
+@9
+| Naziv Glave III. mijenja se i glasi: [q1].
+chapter(=III) = q1
+
+@10
+| Iza članka 22. dodaje se podnaslov: [q1] i članak 22.a koji glasi: [q2]
+22 insert_article_after = q2 title q1
+
+@11
+| U članku 33. iza stavka 2. dodaje se novi stavak 3. koji glasi: [q1]
+33 insert_para_after 2 = q1
+| Dosadašnji stavci 3. do 6. postaju stavci 4. do 7.
+33 renumber old 3, 4, 5, 6 -> 4, 5, 6, 7
+
+@12
+| U članku 35. stavku 9. brojka: [q1] zamjenjuje se brojkom: [q2].
+35.9 replace q1 with q2
+
+@13
+| Članak 36. stavak 1. mijenja se i glasi: [q1]
+36.1 = q1
+
+@14
+| U članku 52. stavku 4. riječ: [q1] zamjenjuje se riječju: [q2].
+52.4 replace q1 with q2
+
+@15
+| U članku 53. stavku 1. točki 2. iza riječi: [q1] zarez se zamjenjuje točkom.
+53.1.2 after q1 : -"," +"."
+| U stavku 1. točka 3. briše se.
+53.1.3 delete
+| Iza stavka 1. dodaje se novi stavak 2. koji glasi: [q2]
+53 insert_para_after 1 = q2
+| Dosadašnji stavak 2. postaje stavak 3.
+53 renumber old 2 -> 3
+| Iza stavka 3. dodaje se stavak 4. koji glasi: [q3]
+53 insert_para_after 3 = q3
+
+@16
+| U članku 58. dodaje se stavak 9. koji glasi: [q1]
+58 insert_para_after 8 = q1
+
+@17
+| U članku 59. stavku 1. na kraju teksta umjesto točke stavlja se zarez i dodaju riječi: [q1]
+59.1 end : -"." +"," +q1
+
+@18
+| U članku 62. riječ: [q1] zamjenjuje se riječju: [q2].
+62 replace q1 with q2
+
+@19
+| Podnaslov iznad članka 63. i članak 63. brišu se.
+63 delete
+
+@20
+| U članku 66. stavku 1. iza riječi: [q1] dodaju se riječi: [q2].
+66.1 after q1 : +q2
+| U stavku 3. na kraju rečenice točka se zamjenjuje zarezom i dodaju riječi: [q3].
+66.3 end : -"." +"," +q3
+| U stavku 8. riječi: [q4] zamjenjuju se riječima: [q5].
+66.8 replace q4 with q5
+
+@21
+| U članku 82. iza stavka 1. dodaju se novi stavci 2. i 3. koji glase: [q1]
+82 insert_para_after 1 = q1
+| Dosadašnji stavak 2. postaje stavak 4.
+82 renumber old 2 -> 4
+
+@22
+| U članku 83. dodaje se stavak 5. koji glasi: [q1]
+83 insert_para_after 4 = q1
+
+@23
+| U članku 83.a stavku 3. riječ: [q1] zamjenjuje se riječju: [q2].
+83.a.3 replace q1 with q2
+
+@24
+| Podnaslov iznad članka 86. i članak 86. brišu se.
+86 delete
+
+@25
+| U članku 106. stavak 5. briše se.
+106.5 delete
+| Dosadašnji stavak 6. koji postaje stavak 5. mijenja se i glasi: [q1]
+106.6 = old q1
+106 renumber old 6 -> 5
+| Dosadašnji stavci 7. do 9. postaju stavci 6. do 8.
+106 renumber old 7, 8, 9 -> 6, 7, 8
+
+@26
+| U članku 108. dodaje se stavak 3. koji glasi: [q1]
+108 insert_para_after 2 = q1
+
+@27
+| U članku 113. stavak 1. mijenja se i glasi: [q1]
+113.1 = q1
+| Dodaje se novi stavak 2. koji glasi: [q2]
+113 insert_para_after 1 = q2
+| U dosadašnjem stavku 2. koji postaje stavak 3. iza brojke: [q3] dodaju se riječi: [q4]
+113.2 after old q3 : +q4
+113 renumber old 2 -> 3
+| Dosadašnji stavci 3. do 6. postaju stavci 4. do 7.
+113 renumber old 3, 4, 5, 6 -> 4, 5, 6, 7
+
+@28
+| U članku 118. stavku 1. riječi:[q1] brišu se.
+note the amending text quotes the act inexactly
+118.1 approx q1
+| Stavak 2. i 3. mijenjaju se i glase: [q2]
+118.2..3 = q2
+
+@29
+| U članku 119. stavak 1. mijenja se i glasi: [q1]
+119.1 = q1
+| Stavak 2. briše se.
+119.2 delete
+| U stavku 3. koji postaje stavak 2. riječi: [q2] brišu se, a na kraju teksta briše se točka i dodaju riječi: [q3].
+119.3 delete old q2
+119 renumber old 3 -> 2
+119.2 end : -"." +q3
+| U stavku 4. koji postaje stavak 3. iza riječi: [q4] dodaju se riječi: [q5].
+119.4 after old q4 : +q5
+119 renumber old 4 -> 3
+| Iza stavka 3. dodaje se novi stavak 4. koji glasi: [q6]
+119 insert_para_after 3 = q6
+| U stavku 5. iza riječi: [q7] dodaju se riječi: [q8].
+119.5 after q7 : +q8
+| Stavak 6. briše se.
+119.6 delete
+
+@30
+| U članku 122. stavak 1. mijenja se i glasi: [q1]
+122.1 = q1
+
+@31
+| U članku 123. stavku 1. iza riječi: [q1] stavlja se zarez i dodaju riječi: [q2].
+123.1 after q1 : +"," +q2
+
+@32
+| U članku 126. dodaje se novi stavak 3. koji glasi: [q1]
+126 insert_para_after 2 = q1
+| Dosadašnji stavci 3. i 4. postaju stavci 4. i 5.
+126 renumber old 3, 4 -> 4, 5
+| U dosadašnjem stavku 5. koji postaje stavak 6. brojka: [q2] zamjenjuje se brojkom: [q3].
+126.5 replace old q2 with q3
+126 renumber old 5 -> 6
+| Iza stavka 6. dodaje se stavak 7. koji glasi: [q4]
+126 insert_para_after 6 = q4
+
+@33
+| U članku 132. riječ: [q1] briše se.
+132 delete q1
+
+@34
+| U članku 137. iza stavka 2. dodaje se novi stavak 3. koji glasi: [q1]
+137 insert_para_after 2 = q1
+| Dosadašnji stavak 3. postaje stavak 4.
+137 renumber old 3 -> 4
+
+@35
+| U članku 141. stavak 1. mijenja se i glasi: [q1]
+141.1 = q1
+| Stavak 3. briše se.
+141.3 delete
+| Dosadašnji stavci 4. do 6. postaju stavci 3. do 5.
+141 renumber old 4, 5, 6 -> 3, 4, 5
+
+@36
+| U članku 144. stavku 1. iza podstavka 4. dodaje se novi podstavak 5. koji glasi: [q1].
+144.1/-4 insert_dash_after = q1
+| Dosadašnji podstavci 5. i 6. postaju podstavci 6. i 7.
+skip the items with a dash have no number in the text of the act, so the new order needs no record
+
+@37
+| U članku 145. stavku 4. riječ: [q1] zamjenjuje se riječju: [q2].
+145.4 replace q1 with q2
+
+@38
+| U članku 146. stavak 3. mijenja se i glasi: [q1]
+146.3 = q1
+
+@39
+| Članak 147. mijenja se i glasi: [q1]
+147 = q1
+
+@40
+| U članku 148. stavak 3. mijenja se i glasi: [q1]
+148.3 = q1
+| U stavku 4. iza riječi: [q2] dodaje se zarez i riječi: [q3], a riječi:[q4] zamjenjuju se riječima: [q5].
+148.4 after q2 : +"," +q3
+148.4 replace q4 with q5
+
+@41
+| Podnaslov iznad članka 158. i članak 158. mijenjaju se i glase: [q1]
+158 = q1 title
+
+@42
+| U članku 158.a stavak 1. mijenja se i glasi: [q1]
+158.a.1 = q1
+| U stavku 3. iza riječi: [q2] zarez i riječi: [q3] brišu se.
+158.a.3 after q2 : -","
+158.a.3 delete q3
+
+@43
+| U članku 165. dodaje se stavak 4. koji glasi: [q1]
+165 insert_para_after 3 = q1
+
+@44
+| U članku 166. stavak 2. mijenja se i glasi: [q1]
+166.2 = q1
+| Stavak 4. briše se.
+166.4 delete
+| Dosadašnji stavci 5. i 6. postaju stavci 4. i 5.
+166 renumber old 5, 6 -> 4, 5
+
+@45
+| U članku 167. stavak 3. mijenja se i glasi: [q1]
+167.3 = q1
+
+@46
+| U članku 168. stavku 1. riječi: [q1] zamjenjuju se riječima: [q2].
+168.1 replace q1 with q2
+| Stavak 3. briše se.
+168.3 delete
+| U stavku 4. koji postaje stavak 3. nakon riječi: [q3] umjesto zareza stavlja se točka, a ostali tekst briše se.
+168.4 after old q3 : -"," +"." cut_rest
+168 renumber old 4 -> 3
+| Dosadašnji stavak 5. postaje stavak 4.
+168 renumber old 5 -> 4
+
+@47
+| U članku 173. stavku 3. riječi: [q1] zamjenjuju se riječima: [q2].
+173.3 replace q1 with q2
+
+@48
+| U članku 174. stavku 1. riječi: [q1] brišu se
+174.1 delete q1
+| a iza riječi: [q2] umjesto zareza stavlja se točka, a ostali tekst briše se.
+174.1 after q2 : -"," +"." cut_rest
+
+@49
+| U članku 181. dodaje se novi stavak 3. koji glasi: [q1]
+181 insert_para_after 2 = q1
+| Dosadašnji stavci 3. do 6. postaju stavci 4. do 7.
+181 renumber old 3, 4, 5, 6 -> 4, 5, 6, 7
+| Iza novog stavka 7. dodaje se novi stavak 8. koji glasi: [q2]
+181 insert_para_after 7 = q2
+
+@50
+| U članku 182. stavci 3. i 4. mijenjaju se i glase: [q1]
+182.3..4 = q1
+
+@51
+| U podnaslovu iznad članka 182.a iza riječi: [q1] dodaju se riječi: [q2].
+title(182.a) after q1 : +q2
+| U članku 182.a dodaje se stavak 2. koji glasi: [q3]
+182.a insert_para_after 1 = q3
+
+@52
+| U članku 186. stavku 1. riječ: [q1] briše se.
+186.1 delete q1
+| U stavku 2. iza riječi: [q2], briše se točka i dodaju riječi: [q3].
+186.2 after q2 : -"." +q3
+| Stavak 3. mijenja se i glasi: [q4]
+186.3 = q4
+| Iza stavka 3. dodaje se novi stavak 4. koji glasi: [q5]
+186 insert_para_after 3 = q5
+| U dosadašnjem stavku 4. koji postaje stavak 5. riječi: [q6], zamjenjuju se riječima: [q7].
+186.4 replace old q6 with q7
+186 renumber old 4 -> 5
+| Dosadašnji stavak 5. postaje stavak 6.
+186 renumber old 5 -> 6
+
+@53
+| Iza članka 187. dodaje se podnaslov: [q1] i članak 187.a koji glasi: [q2]
+187 insert_article_after = q2 title q1
+
+@54
+| U članku 193. dodaje se stavak 3. koji glasi: [q1]
+193 insert_para_after 2 = q1
+
+@55
+| U članku 198. iza stavka 3. dodaje se novi stavak 4. koji glasi: [q1]
+198 insert_para_after 3 = q1
+| Dosadašnji stavak 4. postaje stavak 5.
+198 renumber old 4 -> 5
+
+@56
+| Iznad članka 203. naziv Glave XXI. mijenja se i glasi: [q1].
+chapter(203) = q1
+
+@57
+| Iznad članka 203. naslov: [q1] briše se.
+section(203) delete
+
+@58
+| Iza novog naziva glave XXI. dodaje se podnaslov: [q1] i članak 202.a koji glasi: [q2]
+note the locator names the new name of chapter XXI, which stands above Article 203. The new article is the first article of the chapter, so the heading goes above it. The consolidated text of 2004 prints the same order.
+202 insert_article_after = q2 title q1
+203 give_headings 202.a
+
+@59
+| U članku 203. stavku 1. iza riječi: [q1] dodaju se riječi: [q2]
+203.1 after q1 : +q2
+| Stavak 2. mijenja se i glasi: [q3]
+203.2 = q3
+
+@60
+| Podnaslov iznad članka 204. mijenja se i glasi: [q1].
+title(204) = q1
+
+@61
+| U članku 204. stavak 1. briše se.
+204.1 delete
+| U stavku 2. koji postaje stavak 1. riječi: [q1] brišu se, a riječi: [q2] zamjenjuju se riječima: [q3].
+204.2 delete old q1
+204 renumber old 2 -> 1
+204.1 replace q2 with q3
+| Stavak 3. koji postaje stavak 2. mijenja se i glasi: [q4]
+204.3 = old q4
+204 renumber old 3 -> 2
+| Stavak 4. briše se.
+204.4 delete
+| Stavak 5. koji postaje stavak 3. mijenja se i glasi: [q5]
+204.5 = old q5
+204 renumber old 5 -> 3
+
+@62
+| U članku 206. riječi: [q1] zamjenjuju se riječju: [q2].
+206 replace q1 with q2
+
+@63
+| Iznad članka 207. naslov: [q1] briše se.
+section(207) delete
+
+@64
+| Glava: [q1], podnaslov: [q2] i članak 210. brišu se.
+chapter(210) delete
+title(210) delete
+210 delete
+
+@65
+| Iznad članka 219. redni broj glave: [q1] zamjenjuje se rednim brojem: [q2]
+chapter(219) replace q1 with q2
+
+@66
+| U članku 219. stavku 3. podstavku 6. riječi: [q1] brišu se.
+219.3/-6 delete q1
+| U podstavku 8. riječi: [q2] zamjenjuju se riječima: [q3].
+219.3/-8 replace q2 with q3
+| Stavak 9. mijenja se i glasi: [q4]
+219.9 = q4
+
+@67
+| Iza članka 220. dodaje se nova Glava XXIII., podnaslovi i članci 220.a do 220. i, koji glase: [q1]
+220 insert_article_after = q1
+
+@68
+| U članku 221. stavku 1. na kraju teksta točka se zamjenjuje zarezom i dodaju riječi: [q1].
+221.1 end : -"." +"," +q1
+
+@69
+| U naslovu iznad članka 225. riječ: [q1] zamjenjuje se riječju: [q2], a u podnaslovu iznad članka 225. riječ: [q3] zamjenjuje se riječju: [q4].
+section(225) replace q1 with q2
+title(225) replace q3 with q4
+
+@70
+| U članku 225. stavku 1. riječi: [q1] zamjenjuju se riječima: [q2].
+225.1 replace q1 with q2
+| U stavku 3. iza riječi: [q3] stavlja se zarez, a riječi: [q4] zamjenjuju se riječima: [q5]
+225.3 after q3 : +","
+225.3 replace q4 with q5
+| Stavak 10. briše se.
+225.10 delete
+| U stavku 2., 3., 6., 7. i 8. riječ: [q6] u određenom padežu zamjenjuje se riječju: [q7] u odgovarajućem padežu.
+note the instruction says "in a case": the noun "služba" becomes "obveza" with the same end in each paragraph
+225.2 inflect q6 -> q7 stems 5,5
+225.3 inflect q6 -> q7 stems 5,5
+225.6 inflect q6 -> q7 stems 5,5
+225.7 inflect q6 -> q7 stems 5,5
+225.8 inflect q6 -> q7 stems 5,5
+
+@71
+| U članku 226. stavku 2. riječi: [q1] brišu se.
+226.2 delete q1
+
+@72
+| Podnaslov iznad članka 227. i članak 227. brišu se.
+227 delete
+
+@73
+| Podnaslov iznad članka 228. i članak 228. mijenjaju se i glase: [q1]
+228 = q1 title
+
+@74
+| Iza članka 228. dodaju se podnaslovi i članci 228.a i 228.b koji glase: [q1]
+228 insert_article_after = q1
+
+@75
+| U članku 229. stavku 1. točki 1. riječi: [q1] brišu se.
+229.1.1 delete q1
+| U točki 4. brojka: [q2] zamjenjuje se brojkom: [q3].
+229.1.4 replace q2 with q3
+| U točki 5. i 6. brojka: [q4] zamjenjuje se brojkom: [q5].
+229.1.5 replace q4 with q5
+229.1.6 replace q4 with q5
+| U točki 7. brojka: [q6] zamjenjuje se brojkom: [q7], a brojka: [q8] brojkom: [q9].
+229.1.7 replace q6 with q7
+229.1.7 replace q8 with q9
+| Točka 8. briše se.
+229.1.8 delete
+
+@76
+| U članku 230. stavku 1. točki 1. riječi: [q1] brišu se.
+230.1.1 delete q1
+| U točki 2. iza riječi: [q2] dodaju se riječi: [q3], a iza brojke: [q4] dodaju se riječi: [q5].
+230.1.2 after q2 : +q3
+230.1.2 after q4 : +q5
+| U točki 4. brojka: [q6] zamjenjuje se brojkom: [q7].
+230.1.4 replace q6 with q7
+
+@77
+| Podnaslovi iznad članka 242. i 242.a do 242.e i članci 242. i 242.a do 242.e brišu se.
+title(242) delete
+242..242.e delete
+
+@78
+| (1) Postupci ostvarivanja i zaštite prava radnika, započeti prije stupanja na snagu ovoga Zakona, dovršit će se po odredbama Zakona o radu ([q1], br. 38/95., 54/95., 65/95.,17/01. i 82/01.), ako ovim Zakonom određeno pravo nije za radnika povoljnije. (2) Radnik koji je prije stupanja na snagu ovoga Zakona otpočeo koristiti pravo na porodni dopust iz članka 58. stavka 4. ili pravo na rad s polovicom radnog vremena iz članka 59. stavka 1. Zakona o radu ([q2], br. 38/95., 54/95., 65/95.,17/01. i 82/01.) može koristiti pravo na rad s polovicom radnog vremena prema uvjetima utvrđenim člankom 17. ovoga Zakona.
+nothing a transitional provision of the amending Act; it changes no article of the Act. The editor of the consolidated text of 2004 puts it into the last chapter (editorial.replay)
+
+@79
+| (1) Sastav nadzornog odbora, odnosno drugoga odgovarajućeg tijela, uskladit će se s odredbama ovoga Zakona u roku od godine dana od dana stupanja na snagu ovoga Zakona. (2) Predstavnik radnika koji je, u skladu s odredbom članka 158.a Zakona o radu ([q1], br. 38/95., 54/95., 65/95.,17/01. i 82/01.), imenovan u nadzorni odbor ostaje član nadzornog odbora za vrijeme za koje je imenovan i nakon stupanja na snagu ovoga Zakona.
+nothing a transitional provision of the amending Act; it changes no article of the Act. The editor of the consolidated text of 2004 puts it into the last chapter (editorial.replay)
+
+@80
+| Postupci izdavanja odobrenja za noćni rad žena i postupci registracije podružnica ili drugih oblika unutarnjeg organiziranja udruga započeti prije stupanja na snagu ovoga Zakona dovršit će se prema propisima koji su važili do dana stupanja na snagu ovoga Zakona.
+nothing a transitional provision of the amending Act; it changes no article of the Act. The editor of the consolidated text of 2004 puts it into the last chapter (editorial.replay)
+
+@81
+| Poslodavci su dužni uskladiti pravilnike o radu s odredbama ovoga Zakona u roku od šest mjeseci od dana stupanja na snagu ovoga Zakona.
+nothing a transitional provision of the amending Act; it changes no article of the Act. The editor of the consolidated text of 2004 puts it into the last chapter (editorial.replay)
+
+@82
+| (1) Gospodarsko-socijalno vijeće će donijeti pravilnik iz članka 187.a stavka 4. ovoga Zakona u roku od šest mjeseci od dana stupanja na snagu ovoga Zakona. (2) Ako Gospodarsko-socijalno vijeće nije osnovano, na prijedlog osobe koja prema ovome Zakonu može biti stranka kolektivnog ugovora, pravilnik iz stavka 1. ovoga članka donijet će ministar nadležan za rad u roku tri mjeseca.
+nothing a transitional provision of the amending Act; it changes no article of the Act. The editor of the consolidated text of 2004 puts it into the last chapter (editorial.replay)
+
+@83
+| (1) Ministar nadležan za rad donijet će propise za provedbu ovoga Zakona, odnosno uskladit će važeće propise za provedbu Zakona o radu ([q1], br. 38/95., 54/95., 65/95.,17/01. i 82/01.), s odredbama ovoga Zakona u roku od šest mjeseci od dana stupanja na snagu ovoga Zakona. (2) Prije donošenja propisa iz stavka 1. ovoga članka ministar nadležan za rad zatražit će mišljenje sindikata i udruga poslodavaca. (3) Do donošenja propisa iz stavka 1. ovoga članka primjenjivat će se: – Pravilnik o sadržaju i načinu registracije ugovora o radu pomoraca i ribara ([q2], br. 8/96.), – Pravilnik o poslovima na kojima se ne smije zaposliti malodobnik i o poslovima na kojima može raditi samo nakon prethodnog utvrđivanja zdravstvene sposobnosti ([q3], br. 59/02.), – Pravilnik o poslovima na kojima radnik može raditi samo nakon prethodnog utvrđivanja zdravstvene sposobnosti ([q4], br. 59/02.), – Pravilnik o djelatnostima koje se smatraju industrijom ([q5], br. 8/96.), – Pravilnik o poslovima na kojima ne smije raditi žena ([q6], br. 44/96.), – Pravilnik o uvjetima i postupku za stjecanje prava na dopust trudnice ili žene koja doji dijete ([q7], br. 103/96.), – Pravilnik o uvjetima i postupku ostvarivanja prava na stanku za dojenje djeteta ([q8], br. 103/96.), – Pravilnik o uvjetima i postupku stjecanja prava na rad u skraćenom radnom vremenu radi njege djeteta kojem je potrebna pojačana briga i njega (([q9], br. 64/98.), – Pravilnik o potvrdi o privremenoj nesposobnosti za rad ([q10], br. 11/96.), – Pravilnik o načinu objave pravilnika o radu ([q11], br. 8/96.), – Pravilnik o provođenju izbora za radničko vijeće ([q12], br. 12/02.), – Pravilnik o registraciji udruga ([q13], br. 14/96.), – Pravilnik o vođenju evidencije i objavi kolektivnih ugovora ([q14], br. 14/96. i 76/01.), – Pravilnik o radnoj knjižici ([q15], br. 14/96.), – Pravilnik o pravima roditelja djeteta s težim smetnjama u razvoju na dopust ili na rad s polovicom punog radnog vremena radi njege djeteta ([q16], br. 92/03.).
+nothing a transitional provision of the amending Act; it changes no article of the Act. The editor of the consolidated text of 2004 puts it into the last chapter (editorial.replay)
+
+@84
+| (1) Danom stupanja na snagu ovoga Zakona prestaje važiti Zakon o zaštiti građana na privremenom radu u inozemstvu ([q1], br. 34/91., 26/93. i 29/94.). (2) Postupci koji su prema odredbama Zakona iz stavka 1. ovoga članka započeti prije stupanja na snagu ovoga Zakona dovršit će se prema odredbama toga Zakona.
+nothing a transitional provision of the amending Act; it changes no article of the Act. The editor of the consolidated text of 2004 puts it into the last chapter (editorial.replay)
+
+@85
+nothing this Article gives a committee of the Parliament the authority to issue a consolidated text
+
+@86
+nothing this Article is the entry into force of the amending Act
+

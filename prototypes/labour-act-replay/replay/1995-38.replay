@@ -1,0 +1,7 @@
+# Zakon o radu, NN 38/1995, act 758. The base act.
+# This file holds only the repairs of the dataset text of the base act. The official text of 1995 prints
+# the heading of chapter III in the same form as the other chapters. The dataset prints it as a topic
+# heading, so it does not belong to Article 21 as a chapter.
+source nn-38-1995-act-758.base.md base
+title Zakon o radu, NN 38/1995
+! '#### III. ZAŠTITA ŽIVOTA' -> 'III. ZAŠTITA ŽIVOTA'

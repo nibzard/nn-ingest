@@ -1,0 +1,33 @@
+# Ispravak Zakona o izmjenama i dopunama Zakona o radu, NN 142/2003, act 2089.
+# A corrigendum of an amendment edits the instructions of that amendment. This one edits six own
+# articles of NN 114/2003. Each record applies the corrected instruction to the act after NN 114/2003.
+# The file 2003-114.replay stays the text as printed, so two records cancel a change of that text.
+#
+# The official text has three defects of typography, and the dataset copies them. The first correction
+# has a line break after "U članku" (the reader accepts it). The quote of the second correction does not
+# close. The first number of the list in the fourth correction has no closing quote. Two repairs fix
+# the last two.
+source nn-142-2003-act-2089.corrigendum-of-amendment.md corrigendum
+title Ispravak Zakona o izmjenama i dopunama Zakona o radu, NN 142/2003
+! "brojkom: »7.«." -> "brojkom: »7.««."
+! "»42., »43.«" -> "»42.«, »43.«"
+@0
+| U članku 18. iza slova: [q1] trebaju stajati riječi: [q2].
+note the own Article 18 of NN 114/2003 reads with this correction: "U podnaslovu iznad članka 62. i u članku 62. riječ: «tri» zamjenjuje se riječju: «dvije»". The record for the article is in 2003-114.replay
+title(62) replace "tri"@2003-114:18:q1 with "dvije"@2003-114:18:q2
+| U članku 25., na kraju članka, treba stajati stavak koji glasi: [q3].
+note the own Article 25 of NN 114/2003 renumbers the paragraphs of Article 106. The new paragraph 8 is the old paragraph 9
+106.8 replace "8." with "7."
+| U članku 67. u novom članku 220.f u stavku 1. umjesto brojke: [q6] treba stajati brojka [q7], umjesto brojke: [q8] treba stajati brojka: [q9], a u stavku 2. umjesto riječi: [q10] trebaju stajati riječi: [q11].
+220.f.1 replace q6 with q7
+220.f.1 replace q8 with q9
+220.f.2 replace q10 with q11
+| U članku 74. u novom članku 228.a u stavku 1. u točki 40. umjesto brojke: [q12] treba stajati brojka: [q13], a umjesto rednih brojeva: [q14], [q15] i [q16] trebaju stajati brojevi: [q17], [q18] i [q19].
+228.a.1.40 replace q12 with q13
+228.a.1 relabel old q14, q15, q16 -> q17, q18, q19
+| U članku 74. u novom članku 228.b u stavku 1. u točki 38. umjesto riječi: [q20] treba stajati riječ: [q21].
+228.b.1.38 replace q20 with q21
+| U članku 75. stavku 4. umjesto brojke: [q22] treba stajati brojka: [q23].
+note the own Article 75 of NN 114/2003 reads with this correction: "U točki 7. brojka: «210.» zamjenjuje se brojkom: «202.a»". As printed, the instruction changed the digits "10." inside "210." of item 7, and the item read "2202.a". The first record cancels that change
+229.1.7 replace "202.a"@2003-114:75:q7 with "10."@2003-114:75:q6
+229.1.7 replace q23 with "202.a"@2003-114:75:q7

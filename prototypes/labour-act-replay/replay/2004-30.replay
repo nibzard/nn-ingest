@@ -1,0 +1,28 @@
+# Zakon o izmjenama Zakona o radu, NN 30/2004, act 825. Eight own articles.
+source nn-30-2004-act-825.amendment.md amendment
+title Zakon o izmjenama Zakona o radu, NN 30/2004
+@1
+| U Zakonu o radu ([q1], br. 38/95., 54/95., 65/95., 102/98., 17/01., 82/01., 114/03., 123/03. i 142/03.) u članku 58. stavak 4. mijenja se i glasi: [q2]
+58.4 = q2
+@2
+| U članku 59. stavku 1. riječi: [q1] zamjenjuju se riječima: [q2], a riječ: [q3] zamjenjuje se riječju: [q4].
+59.1 replace q1 with q2
+59.1 replace q3 with q4
+@3
+| U podnaslovu iznad članka 62. i u članku 62. riječ: [q1] zamjenjuje se riječju: [q2].
+title(62) replace q1 with q2
+62 replace q1 with q2
+@4
+| U članku 228.b stavku 1. točki 32. riječ: [q1] zamjenjuje se riječju: [q2].
+228.b.1.32 replace q1 with q2
+| U točki 38. riječ: [q3] zamjenjuje se riječju: [q4].
+228.b.1.38 replace q3 with q4
+@5
+nothing a transitional provision; the consolidated text of 2004 takes it into its Article 251 (editorial.replay)
+@6
+| U cijelom tekstu Zakona o radu ([q1], br. 38/95., 54/95., 65/95., 102/98., 17/01., 82/01., 114/03., 123/03. i 142/03.) riječ: [q2] u određenom rodu, broju i padežu zamjenjuje se riječju: [q3] u odgovarajućem rodu, broju i padežu.
+act inflect q2 -> q3 headings stems 6,7
+@7
+nothing the authority to issue a consolidated text
+@8
+nothing this Article is the entry into force of the amending Act

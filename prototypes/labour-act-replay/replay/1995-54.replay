@@ -1,0 +1,58 @@
+# Ispravak Zakona o radu, NN 54/1995, act 1068. A corrigendum has one block, with the number 0.
+source nn-54-1995-act-1068.corrigendum.md corrigendum
+title Ispravak Zakona o radu, NN 54/1995
+# A defect of the dataset: "i" stands where the opening quote must be.
+! 'riječi: i"stupanja' -> 'riječi: "stupanja'
+@0
+manual a person wrote all the records of this block. One record uses a literal that no instruction has: the corrigendum quotes the form "postodavaca" for Article 219, and the dataset of the base act has "poslodavaca"
+| U članku 10 stavka 1. alineji 4. ispred riječi: [q1]treba brisati slovo: [q2].
+10.1/-4 before q1 : -"o "
+| U članku 39. stavku 2. umjesto riječi [q3] treba stajati riječ: [q4], a u stavku 5. umjesto riječi: [q5] treba stajati riječ: [q6].
+skip paragraph 2: the dataset of the base act has "dvadeset četiri"; the corrigendum prints the defective form "dvadesetčetri"
+39.5 replace q5 with q6
+| U članku 53. stavku 1. točki 2. alineji 1. umjesto riječi: [q7] treba stajati riječ: [q8]
+53.1.2/-1 replace q7 with q8
+| U članku 56. stavku 2. iza riječi: [q9] treba brisati zarez.
+56.2 after q9 : -","
+| U članku 70. stavku 2. umjesto riječi: [q10] treba stajati riječ: [q11].
+70.2 replace q10 with q11
+| U članku 82. stavku 1. umjesto riječi [q12] trebaju stajati riječi [q13].
+82.1 replace q12 with q13
+| U članku 115. stavku. 1. iza riječi: [q14] treba brisali riječ: [q15].
+115.1 after q14 : -"se "
+| U članku 116. stavku 1. umjesto riječi: [q16] treba stajati riječ: [q17].
+116.1 replace q16 with q17
+| U članku 130. stavku 2. umjesto riječi: [q18] i treba stajati riječ: [q19]
+130.2 replace q18 with q19
+| U članku 144. alineji 3., 4. i 5. treba brisati slovo [q20].
+144.1/-3 delete q20
+144.1/-4 delete q20
+144.1/-5 delete q20
+| U članku 145. stavku 1. umjesto riječi: [q21] treba stajati riječ: [q22].
+skip the base text in the dataset already has the correct word "podatke" (Article 145 paragraph 1)
+| U članku 146. stavku 1. alineji 2. umjesto riječi: [q23] trebaju stajati riječi: [q24].
+146.1/-2 replace q23 with q24
+| U članku 166. stavka 2. iza riječi: [q25] treba stajati točta - zatez.
+166.2 after q25 : -"," +";"
+note the corrigendum prints "točta - zatez", on the official page too. The record reads "točka-zarez", a semicolon. NN 114/2003 replaces the paragraph (2003-114.replay, own article 44), so the consolidated text of 2004 does not show the reading
+| U članku 185. umjesto riječi: [q26] treba stajati riječ: [q27].
+185 replace q26 with q27
+| U članku 212. stavku 4. umjesto riječi: [q28] treba stajati riječ: [q29].
+212.4 replace q28 with q29
+| U članku 219. stavku 1. iza riječi: [q30] treba stajati zarez.
+note the dataset of the base act has "poslodavaca" where the corrigendum quotes the form "postodavaca"
+219.1 after "poslodavaca" : +","
+| U članku 228. točki 35. umjesto riječi: [q31] treba stajati riječ: [q32], u točki 45. umjesto riječi: [q33] treba stajati riječ: [q34], a u točki 55. umjesto riječi: [q35] treba stajati riječ: [q36].
+228.1.35 replace q31 with q32
+228.1.45 replace q33 with q34
+228.1.55 replace q35 with q36
+| U članku 231. stavku 2. iza riječi: [q37] treba stajati riječ: [q38]:
+231.2 after q37 : +q38
+| U podnaslovu iznad članka 232. umjesto riječi: [q39] treba stajati riječ: [q40].
+title(232) replace q39 with q40
+| U članku 232. iza riječi: [q41] treba stajati riječ: [q42].
+232 after q41 : +q42
+| U članku 238. stavku 1. umješto riječi: [q43] treba stajati riječ: [q44].
+238.1 replace q43 with q44
+| U članku 240. stavku 3. umjesto riječi: [q45] treba stajati riječ: [q46].
+240.3 replace q45 with q46
